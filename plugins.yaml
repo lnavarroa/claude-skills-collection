@@ -32,6 +32,14 @@ marketplaces:
   #   - Requiere Node 18+; ffmpeg opcional (vistas previas GIF/MP4).
   - repo: patch-gg/pixelfx
     plugins: [pixelfx]
+  # ECC (Affaan Mustafa, MIT): sistema de trabajo de ingeniería completo para Claude Code.
+  #   - Ciclo planificar → test → implementar → revisar → verificar → recordar.
+  #   - 72 agentes, 328 skills y 99 comandos: TDD, code review, seguridad, docs, frontend, datos, ML, ops.
+  #   - Hooks de calidad y seguridad (perfil minimal / standard / strict), memoria y aprendizaje continuo.
+  #   - Ojo: es muy grande y se solapa con gstack (ambos traen review, QA y hooks); conviene usar uno de los dos.
+  #   - Requiere Node 18+ y git. Alternativa oficial con asistente: npx ecc-universal@latest setup
+  - repo: affaan-m/ECC
+    plugins: [ecc]
 
 skills:
   - repo: sarpstar/cinecode   # películas hechas con código (MIT); requiere Node 22+, Python 3 y ffmpeg
