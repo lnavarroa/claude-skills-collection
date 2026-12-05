@@ -10,7 +10,7 @@ Colección personal de skills (formato Agent Skills) de Luis. El mismo `skills/<
 - `.claude-plugin/marketplace.json` — **generado**; no editarlo a mano.
 - `external-skills.yaml` — links de GitHub a skills de terceros; `scripts/sync_external.py` las copia a `external/<nombre>/` y fija el commit en `external-skills.lock.json`.
 - `external/` — **generado** por `sync_external.py`; no editar a mano (los cambios se pierden al sincronizar). Para modificar una skill externa, cópiala a `skills/` con otro nombre.
-- `plugins.yaml` — marketplaces de plugins (propios y de terceros) que `scripts/setup.sh` y `scripts/setup.ps1` instalan en cada equipo.
+- `plugins.yaml` — marketplaces de plugins y skills de terceros clonadas en `~/.claude/skills/` que `scripts/setup.sh` y `scripts/setup.ps1` instalan en cada equipo.
 - `scripts/` — `setup.sh`, `setup.ps1`, `validate.py`, `build_marketplace.py`, `sync_external.py`, `install.sh`, `package.sh`.
 
 ## Convenciones

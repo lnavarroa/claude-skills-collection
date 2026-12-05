@@ -1,18 +1,27 @@
-# Marketplaces de plugins que quiero en todos mis equipos.
+# Plugins y skills de terceros que quiero en todos mis equipos.
 #
 # Para instalarlos o actualizarlos en un equipo:
 #   Linux / macOS:  bash scripts/setup.sh
 #   Windows:        powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 #   (o sin clonar el repo, ver README → "Configurar un equipo nuevo")
 #
-# Formato de cada entrada:
-#   - repo: dueño/repo           # repo de GitHub que trae .claude-plugin/marketplace.json
+# marketplaces: repos que traen .claude-plugin/marketplace.json
+#   - repo: dueño/repo
 #     plugins: [plugin1, plugin2]
 #
-# Las skills sueltas (un SKILL.md sin .claude-plugin/) van en external-skills.yaml.
+# skills: repos que son UNA skill (SKILL.md en la raíz) y que su autor recomienda
+#   instalar con git clone. Se clonan en ~/.claude/skills/<name> y el setup les hace git pull.
+#   - repo: dueño/repo
+#     name: carpeta          # opcional; por defecto, el nombre del repo
+#
+# Skills sueltas que quiero copiar dentro de mi colección (también para claude.ai)
+# van en external-skills.yaml.
 
 marketplaces:
   - repo: lnavarroa/claude-skills-collection   # mi colección
     plugins: [all]
   - repo: lemomo-ai/lemo-opuscar
     plugins: [lemo-opuscar]
+
+skills:
+  - repo: sarpstar/cinecode   # películas hechas con código (MIT); requiere Node 22+, Python 3 y ffmpeg
