@@ -17,6 +17,23 @@ Mi colección personal de **skills para Claude**. Cada skill vive una sola vez e
 | [`crear-skill`](skills/crear-skill/SKILL.md) | core | Crear o revisar skills de esta colección siguiendo sus convenciones |
 | [`skill-creator`](external/skill-creator/SKILL.md) | core | Externa ([anthropics/skills](https://github.com/anthropics/skills)): crear, evaluar y mejorar skills |
 
+## Configurar un equipo nuevo
+
+`plugins.yaml` lista los marketplaces y plugins que quiero en todos mis equipos (esta colección y plugins de terceros como `lemo-opuscar`). Con Claude Code y git instalados, un comando deja el equipo listo, y volver a correrlo actualiza todo:
+
+```bash
+# Linux / macOS
+curl -fsSL https://raw.githubusercontent.com/lnavarroa/claude-skills-collection/main/scripts/setup.sh | bash
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/lnavarroa/claude-skills-collection/main/scripts/setup.ps1 | iex
+```
+
+Desde el repo clonado: `bash scripts/setup.sh` o `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1`.
+Para agregar un plugin de terceros, suma su repo a `plugins.yaml` y haz push; en cada equipo, vuelve a correr el setup.
+
 ## 1. Como plugin de Claude Code (recomendado)
 
 El repo es un *marketplace* de plugins. Cada categoría es un plugin, y `all` las trae todas:
@@ -118,7 +135,8 @@ external-skills.yaml              # links de GitHub a skills de terceros
 external-skills.lock.json         # commit fijado de cada skill externa
 external/<nombre>/                # generado: copias de las skills externas
 templates/SKILL.template.md
-scripts/  validate.py · build_marketplace.py · sync_external.py · install.sh · package.sh
+plugins.yaml                      # marketplaces/plugins a instalar en cada equipo
+scripts/  setup.sh · setup.ps1 · validate.py · build_marketplace.py · sync_external.py · install.sh · package.sh
 .github/workflows/ci.yml          # valida, comprueba el marketplace y empaqueta
 .github/workflows/update-external.yml  # PR semanal con actualizaciones de las externas
 ```
