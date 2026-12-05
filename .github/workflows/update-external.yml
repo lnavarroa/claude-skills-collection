@@ -1,0 +1,36 @@
+name: Actualizar skills externas
+
+# Cada lunes trae la última versión de las skills de external-skills.yaml
+# y abre un PR si algo cambió. También se puede lanzar a mano.
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Sincronizar con lo último de cada repo
+        run: |
+          python3 scripts/sync_external.py --update
+          python3 scripts/build_marketplace.py
+
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/update-external-skills
+          commit-message: "chore(external): actualiza skills externas"
+          title: "Actualiza skills externas"
+          body: "Cambios traídos por `scripts/sync_external.py --update`. Revisa el diff antes de mergear."

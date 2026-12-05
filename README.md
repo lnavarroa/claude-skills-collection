@@ -15,6 +15,7 @@ Mi colección personal de **skills para Claude**. Cada skill vive una sola vez e
 | Skill | Categoría | Para qué |
 | --- | --- | --- |
 | [`crear-skill`](skills/crear-skill/SKILL.md) | core | Crear o revisar skills de esta colección siguiendo sus convenciones |
+| [`skill-creator`](external/skill-creator/SKILL.md) | core | Externa ([anthropics/skills](https://github.com/anthropics/skills)): crear, evaluar y mejorar skills |
 
 ## 1. Como plugin de Claude Code (recomendado)
 
@@ -66,6 +67,34 @@ Con symlinks, `git pull` en este repo actualiza las skills en todos lados. Sin p
 
 Sube el zip en claude.ai → Configuración → Capacidades → Skills. El CI también genera los zips como artefacto en cada push.
 
+## Agregar skills de otros repositorios de GitHub
+
+Pega el link en `external-skills.yaml`:
+
+```yaml
+skills:
+  - url: https://github.com/anthropics/skills/tree/main/skills/skill-creator   # una skill
+    category: core
+  - url: https://github.com/dueño/repo                                         # todas las del repo
+    category: dev
+    include: [solo-esta, y-esta]                                               # opcional
+```
+
+Y ejecuta:
+
+```bash
+python3 scripts/sync_external.py      # copia las skills a external/<nombre>/
+python3 scripts/build_marketplace.py  # las agrega a los plugins
+git add -A && git commit -m "feat(external): agrega ..." && git push
+```
+
+Desde ahí funcionan igual que las propias: en el plugin, con `install.sh` y en los zips de `package.sh`.
+
+- `external-skills.lock.json` guarda el commit exacto de cada skill, así que correr el script de nuevo no cambia nada.
+- `python3 scripts/sync_external.py --update` trae la última versión. Un workflow lo hace cada lunes y abre un PR con los cambios.
+- Si quitas un link del YAML, la skill se borra de `external/` en la próxima sincronización.
+- Revisa la licencia de cada repo: el script copia su `LICENSE` junto a la skill y avisa si no encuentra ninguno.
+
 ## Crear una skill nueva
 
 1. Copia `templates/SKILL.template.md` a `skills/<nombre>/SKILL.md` (o pídele a Claude que use la skill `crear-skill`).
@@ -84,8 +113,12 @@ Las categorías (= plugins) se definen en `collection.json`. `.claude-plugin/mar
 ```
 .claude-plugin/marketplace.json   # generado: categorías → plugins
 collection.json                   # nombre del marketplace y categorías
-skills/<nombre>/SKILL.md          # una carpeta por skill (+ references/, scripts/, assets/)
+skills/<nombre>/SKILL.md          # skills propias (+ references/, scripts/, assets/)
+external-skills.yaml              # links de GitHub a skills de terceros
+external-skills.lock.json         # commit fijado de cada skill externa
+external/<nombre>/                # generado: copias de las skills externas
 templates/SKILL.template.md
-scripts/  validate.py · build_marketplace.py · install.sh · package.sh
+scripts/  validate.py · build_marketplace.py · sync_external.py · install.sh · package.sh
 .github/workflows/ci.yml          # valida, comprueba el marketplace y empaqueta
+.github/workflows/update-external.yml  # PR semanal con actualizaciones de las externas
 ```

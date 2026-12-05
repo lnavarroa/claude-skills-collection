@@ -11,6 +11,7 @@
     "core": "Skills de uso general y utilidades para mantener la colección",
     "dev": "Desarrollo de software: código, revisiones, git, despliegues",
     "academico": "Investigación y trabajo académico: papers, tesis, revisión de literatura",
-    "negocio": "Emprendimiento y negocio: propuestas, postulaciones, documentos comerciales"
+    "negocio": "Emprendimiento y negocio: propuestas, postulaciones, documentos comerciales",
+    "externas": "Skills de terceros importadas desde GitHub (external-skills.yaml)"
   }
 }

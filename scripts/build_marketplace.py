@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenera .claude-plugin/marketplace.json a partir de skills/*/SKILL.md.
+"""Regenera .claude-plugin/marketplace.json a partir de skills/ y external/.
 
 Cada valor distinto de metadata.category se convierte en un plugin
 (core, dev, academico, ...). Las skills sin categoría van a 'core'.
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
 OUT = ROOT / ".claude-plugin" / "marketplace.json"
 CONFIG = ROOT / "collection.json"
+LOCK = ROOT / "external-skills.lock.json"
 
 
 def load_skills() -> dict[str, list[str]]:
@@ -31,6 +32,11 @@ def load_skills() -> dict[str, list[str]]:
         meta = fm.get("metadata") or {}
         category = (meta.get("category") if isinstance(meta, dict) else None) or "core"
         groups[str(category)].append(f"./skills/{d.name}")
+    # Skills de terceros importadas con sync_external.py
+    lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
+    for name, info in sorted(lock.items()):
+        if (ROOT / "external" / name / "SKILL.md").is_file():
+            groups[info.get("category") or "externas"].append(f"./external/{name}")
     return groups
 
 

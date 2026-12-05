@@ -1,0 +1,20 @@
+# Skills de terceros que quiero en mi colección.
+#
+# Pega un link de GitHub por entrada y ejecuta:
+#   python3 scripts/sync_external.py
+#
+# El link puede apuntar a:
+#   - una skill concreta:   https://github.com/dueño/repo/tree/main/skills/pdf
+#   - una carpeta o repo:   https://github.com/dueño/repo   (importa todas las skills que encuentre)
+#
+# Campos opcionales:
+#   category: plugin donde aparece (clave de collection.json). Por defecto: externas
+#   ref:      rama, tag o commit, si el link no lo trae o la rama tiene "/"
+#   include:  lista de nombres para importar solo algunas skills de un repo grande
+#
+# Las skills se copian en external/<nombre>/ y external-skills.lock.json guarda
+# de qué commit vino cada una. Revisa la licencia de cada repo antes de publicar.
+
+skills:
+  - url: https://github.com/anthropics/skills/tree/main/skills/skill-creator
+    category: core

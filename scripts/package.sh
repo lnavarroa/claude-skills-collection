@@ -9,17 +9,19 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST="$REPO_DIR/dist"
 mkdir -p "$DIST"
-cd "$REPO_DIR/skills"
 
 if [[ $# -eq 0 ]]; then
-  set --
-  for f in */SKILL.md; do [[ -f "$f" ]] && set -- "$@" "${f%/SKILL.md}"; done
+  for d in skills external; do
+    for f in "$REPO_DIR/$d"/*/SKILL.md; do [[ -f "$f" ]] && set -- "$@" "$(basename "$(dirname "$f")")"; done
+  done
 fi
 
 for name in "$@"; do
-  [[ -f "$name/SKILL.md" ]] || { echo "✗ $name no existe" >&2; continue; }
+  base=""
+  for d in skills external; do [[ -f "$REPO_DIR/$d/$name/SKILL.md" ]] && { base="$REPO_DIR/$d"; break; }; done
+  [[ -n "$base" ]] || { echo "✗ $name no existe" >&2; continue; }
   rm -f "$DIST/$name.zip"
   # La carpeta va en la raíz del zip, con SKILL.md dentro, como espera claude.ai.
-  zip -qr "$DIST/$name.zip" "$name" -x '*/.DS_Store' '*/__pycache__/*' '*.pyc'
+  (cd "$base" && zip -qr "$DIST/$name.zip" "$name" -x '*/.DS_Store' '*/__pycache__/*' '*.pyc')
   echo "✓ dist/$name.zip"
 done

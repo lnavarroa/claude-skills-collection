@@ -13,7 +13,8 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/crear-skill"
+        "./skills/crear-skill",
+        "./external/skill-creator"
       ]
     },
     {
@@ -22,6 +23,7 @@
       "source": "./",
       "strict": false,
       "skills": [
+        "./external/skill-creator",
         "./skills/crear-skill"
       ]
     }

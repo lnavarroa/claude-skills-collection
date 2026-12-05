@@ -12,7 +12,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SKILLS_SRC="$REPO_DIR/skills"
+SRC_DIRS=("$REPO_DIR/skills" "$REPO_DIR/external")   # propias y de terceros
 TARGET="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"
 MODE="link"
 ACTION="install"
@@ -38,11 +38,12 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-available() { for f in "$SKILLS_SRC"/*/SKILL.md; do [[ -f "$f" ]] && basename "$(dirname "$f")"; done; }
+available() { for d in "${SRC_DIRS[@]}"; do for f in "$d"/*/SKILL.md; do [[ -f "$f" ]] && basename "$(dirname "$f")"; done; done; }
+src_of() { for d in "${SRC_DIRS[@]}"; do [[ -f "$d/$1/SKILL.md" ]] && { echo "$d/$1"; return; }; done; echo "$REPO_DIR/skills/$1"; }
 
 if [[ "$ACTION" == "list" ]]; then
   for n in $(available); do
-    desc="$(awk '/^description:/{sub(/^description: */,""); print; exit}' "$SKILLS_SRC/$n/SKILL.md")"
+    desc="$(awk '/^description:/{sub(/^description: */,""); print; exit}' "$(src_of "$n")/SKILL.md")"
     printf '  %-28s %s\n' "$n" "${desc:0:90}"
   done
   exit 0
@@ -56,7 +57,7 @@ mkdir -p "$TARGET"
 echo "Destino: $TARGET"
 
 for name in "${NAMES[@]}"; do
-  src="$SKILLS_SRC/$name"
+  src="$(src_of "$name")"
   dest="$TARGET/$name"
   if [[ ! -f "$src/SKILL.md" ]]; then
     echo "  ✗ $name: no existe en la colección" >&2; continue
