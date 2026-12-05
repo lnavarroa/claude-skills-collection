@@ -22,6 +22,16 @@ marketplaces:
     plugins: [all]
   - repo: lemomo-ai/lemo-opuscar
     plugins: [lemo-opuscar]
+  - repo: garrytan/gstack   # flujo de ingeniería: review, QA, ship (MIT). Tras instalar, en cada equipo: /gstack:gstack-setup (requiere Bun)
+    plugins: [gstack]
+  # pixelfx (Patch, MIT): efectos y animaciones de pixel art hechos con código.
+  #   - Biblioteca de 244 efectos en 20 categorías (fuego, explosiones, magia, clima, UI, pickups...).
+  #   - Recolorear, espejar y exportar sprite sheets para Godot, Unity, Phaser o canvas.
+  #   - Crea efectos nuevos con un ciclo borrador → render → revisión → ajuste.
+  #   - Uso: "hazme un frost nova para mi mago", "exporta los efectos de fuego para Godot".
+  #   - Requiere Node 18+; ffmpeg opcional (vistas previas GIF/MP4).
+  - repo: patch-gg/pixelfx
+    plugins: [pixelfx]
 
 skills:
   - repo: sarpstar/cinecode   # películas hechas con código (MIT); requiere Node 22+, Python 3 y ffmpeg
