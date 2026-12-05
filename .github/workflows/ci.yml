@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install pyyaml
+
+      - name: Validar skills
+        run: python3 scripts/validate.py
+
+      - name: Comprobar que marketplace.json está al día
+        run: python3 scripts/build_marketplace.py --check
+
+      - name: Empaquetar zips para claude.ai
+        run: ./scripts/package.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skills-zip
+          path: dist/*.zip

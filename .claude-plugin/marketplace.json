@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "lnavarroa-skills",
+  "description": "Colección personal de skills de Luis Navarro para Claude Code, claude.ai y la API",
+  "owner": {
+    "name": "Luis Navarro",
+    "url": "https://github.com/lnavarroa"
+  },
+  "plugins": [
+    {
+      "name": "core",
+      "description": "Skills de uso general y utilidades para mantener la colección",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/crear-skill"
+      ]
+    },
+    {
+      "name": "all",
+      "description": "Todas las skills de la colección en un solo plugin",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/crear-skill"
+      ]
+    }
+  ]
+}

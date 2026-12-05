@@ -1,0 +1,16 @@
+{
+  "marketplace": {
+    "name": "lnavarroa-skills",
+    "description": "Colección personal de skills de Luis Navarro para Claude Code, claude.ai y la API",
+    "owner": {
+      "name": "Luis Navarro",
+      "url": "https://github.com/lnavarroa"
+    }
+  },
+  "categories": {
+    "core": "Skills de uso general y utilidades para mantener la colección",
+    "dev": "Desarrollo de software: código, revisiones, git, despliegues",
+    "academico": "Investigación y trabajo académico: papers, tesis, revisión de literatura",
+    "negocio": "Emprendimiento y negocio: propuestas, postulaciones, documentos comerciales"
+  }
+}
