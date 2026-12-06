@@ -5,14 +5,16 @@
 #   Windows:        powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 #   (o sin clonar el repo, ver README → "Configurar un equipo nuevo")
 #
+# Cada entrada guarda el link del repo en `repo:` (también acepta la forma corta dueño/repo).
+#
 # marketplaces: repos que traen .claude-plugin/marketplace.json
-#   - repo: dueño/repo
+#   - repo: https://github.com/dueño/repo
 #     plugins: [plugin1, plugin2]
 #     sparse: [.claude-plugin, skills]   # opcional: descargar solo esas carpetas (repos enormes)
 #
 # skills: repos que son UNA skill (SKILL.md en la raíz) y que su autor recomienda
 #   instalar con git clone. Se clonan en ~/.claude/skills/<name> y el setup les hace git pull.
-#   - repo: dueño/repo
+#   - repo: https://github.com/dueño/repo
 #     name: carpeta          # opcional; por defecto, el nombre del repo
 #     post_install: comando  # opcional; el setup lo muestra como pendiente tras el primer clon (no lo ejecuta)
 #
@@ -24,11 +26,11 @@
 # van en external-skills.yaml.
 
 marketplaces:
-  - repo: lnavarroa/claude-skills-collection   # mi colección
+  - repo: https://github.com/lnavarroa/claude-skills-collection   # mi colección
     plugins: [all]
-  - repo: lemomo-ai/lemo-opuscar
+  - repo: https://github.com/lemomo-ai/lemo-opuscar
     plugins: [lemo-opuscar]
-  - repo: garrytan/gstack   # flujo de ingeniería: review, QA, ship (MIT). Tras instalar, en cada equipo: /gstack:gstack-setup (requiere Bun)
+  - repo: https://github.com/garrytan/gstack   # flujo de ingeniería: review, QA, ship (MIT). Tras instalar, en cada equipo: /gstack:gstack-setup (requiere Bun)
     plugins: [gstack]
   # pixelfx (Patch, MIT): efectos y animaciones de pixel art hechos con código.
   #   - Biblioteca de 244 efectos en 20 categorías (fuego, explosiones, magia, clima, UI, pickups...).
@@ -36,7 +38,7 @@ marketplaces:
   #   - Crea efectos nuevos con un ciclo borrador → render → revisión → ajuste.
   #   - Uso: "hazme un frost nova para mi mago", "exporta los efectos de fuego para Godot".
   #   - Requiere Node 18+; ffmpeg opcional (vistas previas GIF/MP4).
-  - repo: patch-gg/pixelfx
+  - repo: https://github.com/patch-gg/pixelfx
     plugins: [pixelfx]
   # ECC (Affaan Mustafa, MIT): sistema de trabajo de ingeniería completo para Claude Code.
   #   - Ciclo planificar → test → implementar → revisar → verificar → recordar.
@@ -44,7 +46,7 @@ marketplaces:
   #   - Hooks de calidad y seguridad (perfil minimal / standard / strict), memoria y aprendizaje continuo.
   #   - Ojo: es muy grande y se solapa con gstack (ambos traen review, QA y hooks); conviene usar uno de los dos.
   #   - Requiere Node 18+ y git. Alternativa oficial con asistente: npx ecc-universal@latest setup
-  - repo: affaan-m/ECC
+  - repo: https://github.com/affaan-m/ECC
     plugins: [ecc]
   # FFmpeg skill (kajisho5, MIT): edición de video y audio con FFmpeg sin escribir comandos.
   #   - Cortar, unir, recortar a 9:16, subtítulos (también desde la voz), exportar por plataforma.
@@ -52,7 +54,7 @@ marketplaces:
   #   - Uso: "toma interview.mp4, deja 0:45–1:20 y 5:00–5:25 y hazlo un Reel de 60 s".
   #   - Requiere FFmpeg y Python 3.10+; subtítulos desde voz: pip install faster-whisper.
   #   - Diagnóstico: npx ffmpeg-skill doctor
-  - repo: kajisho5/ffmpeg-skill
+  - repo: https://github.com/kajisho5/ffmpeg-skill
     plugins: [ffmpeg-skill]
     sparse: [.claude-plugin]
   # HyperFrames (HeyGen, Apache-2.0): videos creados como HTML y renderizados a MP4.
@@ -60,7 +62,7 @@ marketplaces:
   #     rehacer un video existente (reverse-any-video) y portar proyectos de Remotion.
   #   - Uso: "con /hyperframes crea una intro de producto de 10 s con título, video de fondo y música".
   #   - Usa su CLI con npx (Node); el repo pesa ~350 MB, por eso se baja solo .claude-plugin y skills.
-  - repo: heygen-com/hyperframes
+  - repo: https://github.com/heygen-com/hyperframes
     plugins: [hyperframes]
     sparse: [.claude-plugin, skills]
   # founder-skill (Jake Schincariol, MIT): 11 skills para validar un negocio ANTES de lanzarlo.
@@ -72,24 +74,24 @@ marketplaces:
   #     founder-plan (junta todo en un plan de negocio con veredicto: Rentable / Aún no / Incompleto).
   #   - Uso: "valida mi idea de negocio de X", o una por una empezando por founder-board.
   #   - Requiere Python 3.8+; sin API keys ni pip install.
-  - repo: Jakeschincariol/founder-skill
+  - repo: https://github.com/Jakeschincariol/founder-skill
     plugins: [founder-skill]
 
 skills:
-  - repo: sarpstar/cinecode   # películas hechas con código (MIT); requiere Node 22+, Python 3 y ffmpeg
+  - repo: https://github.com/sarpstar/cinecode   # películas hechas con código (MIT); requiere Node 22+, Python 3 y ffmpeg
   # ghost-editor (kurbaitaev, MIT): editor de reels a partir de un video "talking head" grabado con el teléfono.
   #   - Elige la mejor toma de cada frase, recorta pausas, subtítulos que no tapan la cara,
   #     escenas animadas, efectos de sonido y B-roll revisado. Salida vertical 1080x1920.
   #   - 19 estilos: "edita esto en Clean OS", "hazlo estilo Caption News", "make a kinetic doc"...
   #   - Probado en Mac; Linux sin probar. Key de Gemini opcional (gratis) para revisar el B-roll.
-  - repo: kurbaitaev/ghost-editor
+  - repo: https://github.com/kurbaitaev/ghost-editor
     post_install: bash scripts/doctor.sh && python3 scripts/library_restore.py
   # claude-shorts (AgriciDaniel, MIT): de un video largo a clips cortos virales.
   #   - Transcribe con faster-whisper, Claude puntúa los mejores segmentos y tú eliges,
   #     subtítulos animados con Remotion, exporta para YouTube Shorts, TikTok y Reels.
   #   - Uso: /shorts video.mp4
   #   - Dependencias pesadas (PyTorch, mediapipe) en ~/.shorts-skill; FFmpeg y jq. En Windows solo vía WSL.
-  - repo: AgriciDaniel/claude-shorts
+  - repo: https://github.com/AgriciDaniel/claude-shorts
     name: shorts
     post_install: bash setup.sh
 
@@ -101,5 +103,5 @@ projects:
   #   - Uso: cd ~/claude-projects/OpenMontage && claude → "haz un explainer animado de 60 s sobre redes neuronales".
   #   - Requiere Python 3.10+, FFmpeg y Node 22+. Algunas funciones usan APIs de pago (~1–3 USD por video).
   #   - AGPL: si lo modificas y lo ofreces como servicio, debes publicar tu código.
-  - repo: OpenMontageInc/OpenMontage
+  - repo: https://github.com/OpenMontageInc/OpenMontage
     post_install: make setup
