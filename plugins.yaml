@@ -26,11 +26,30 @@
 # van en external-skills.yaml.
 
 marketplaces:
-  - repo: https://github.com/lnavarroa/claude-skills-collection   # mi colección
+  # claude-skills-collection (mía): mi colección de skills propias y copiadas de terceros.
+  #   - Plugin `all` con todas; también hay un plugin por categoría (core, dev, academico, negocio, externas).
+  #   - Incluye crear-skill (crear skills con las convenciones de este repo) y skill-creator
+  #     (Anthropic: crear, evaluar y mejorar skills).
+  #   - Uso: /all:crear-skill, o pedir "crea una skill para X".
+  - repo: https://github.com/lnavarroa/claude-skills-collection
     plugins: [all]
+  # lemo-opuscar (lemomo-ai, MIT + CC-BY-NC-4.0): cortometrajes hechos 100 % con código en 99 estilos.
+  #   - Cada estilo (óleo, acuarela, ukiyo-e, informe satelital, despiece de producto...) trae su guía
+  #     y un demo; también puedes crear estilos propios (se guardan en ~/lemo-my-styles/).
+  #   - Una ronda de preguntas, un tratamiento y luego producción y render del video.
+  #   - Uso: "hazme un video corto en estilo acuarela sobre X", "¿qué estilos de película hay?".
+  #   - La primera vez descarga su biblioteca en ~/lemo-opuscar e instala dependencias (varios minutos).
+  #   - Requiere Node, ffmpeg y Python. Ojo: la parte CC-BY-NC no permite uso comercial.
   - repo: https://github.com/lemomo-ai/lemo-opuscar
     plugins: [lemo-opuscar]
-  - repo: https://github.com/garrytan/gstack   # flujo de ingeniería: review, QA, ship (MIT). Tras instalar, en cada equipo: /gstack:gstack-setup (requiere Bun)
+  # gstack (Garry Tan, MIT): kit de flujo de trabajo de ingeniería para Claude Code (60+ skills).
+  #   - Por defecto instala 10 skills principales: /office-hours, /autoplan, /plan-ceo-review,
+  #     /plan-eng-review, /review, /qa, /gstack-ship, /careful, /freeze, /unfreeze (+ /gstack-upgrade).
+  #   - Paquetes opcionales (navegador, diseño, iOS...) con ~/.claude/skills/gstack/setup --pack <nombre>.
+  #   - Agrega hooks globales en ~/.claude/settings.json (bloqueo de comandos destructivos, entre otros).
+  #   - Este plugin solo prepara la instalación: tras instalarlo, en cada equipo ejecutar /gstack:gstack-setup.
+  #   - Requiere Bun 1.4+ y git. Se solapa con ECC: conviene usar uno de los dos.
+  - repo: https://github.com/garrytan/gstack
     plugins: [gstack]
   # pixelfx (Patch, MIT): efectos y animaciones de pixel art hechos con código.
   #   - Biblioteca de 244 efectos en 20 categorías (fuego, explosiones, magia, clima, UI, pickups...).
@@ -78,7 +97,14 @@ marketplaces:
     plugins: [founder-skill]
 
 skills:
-  - repo: https://github.com/sarpstar/cinecode   # películas hechas con código (MIT); requiere Node 22+, Python 3 y ffmpeg
+  # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
+  #   - Primero pregunta el modo: Rápido (un HTML, borradores, 2 revisiones, hasta ~3 min) o
+  #     Film (6 pasos con frame de estilo, animatic, render 3D con three.js y sonido por capas).
+  #   - Y el propósito: película cinematográfica o comercial de producto. Entrega un MP4.
+  #   - También: video sobre tu canción, uno parecido a un video de referencia o editar tu material.
+  #   - Uso: /cinecode modo rápido, un clip de 15 s de un logo apareciendo.
+  #   - Requiere Node 22+, Python 3 y ffmpeg. Instala hooks que corren un script de Node en cada mensaje.
+  - repo: https://github.com/sarpstar/cinecode
   # ghost-editor (kurbaitaev, MIT): editor de reels a partir de un video "talking head" grabado con el teléfono.
   #   - Elige la mejor toma de cada frase, recorta pausas, subtítulos que no tapan la cara,
   #     escenas animadas, efectos de sonido y B-roll revisado. Salida vertical 1080x1920.
