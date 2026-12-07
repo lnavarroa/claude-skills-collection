@@ -1,0 +1,93 @@
+{
+  "_nota": "rpm_ref = RPM mediano de videos largos por categoría (AIR Media-Tech, 300 canales, mayo 2025 - mayo 2026). factor_idioma = ajuste aproximado por el país típico del público; ver references/rpm.md.",
+  "factor_idioma": {
+    "en": 1.0,
+    "es": 0.3
+  },
+  "nichos": [
+    {
+      "clave": "ciencia",
+      "nombre": "Ciencia explicada",
+      "categoria": "Education & Science",
+      "rpm_ref": 10.22,
+      "queries": {"en": "science explained", "es": "ciencia explicada"}
+    },
+    {
+      "clave": "historia",
+      "nombre": "Historia explicada",
+      "categoria": "Education & Science",
+      "rpm_ref": 10.22,
+      "queries": {"en": "history explained", "es": "historia explicada"}
+    },
+    {
+      "clave": "como-funciona",
+      "nombre": "Cómo funcionan las cosas",
+      "categoria": "Education & Science",
+      "rpm_ref": 10.22,
+      "queries": {"en": "how it works engineering", "es": "cómo funciona ingeniería"}
+    },
+    {
+      "clave": "ia-tecnologia",
+      "nombre": "Herramientas de IA",
+      "categoria": "Gadgets & Tech",
+      "rpm_ref": 2.33,
+      "queries": {"en": "AI tools tutorial", "es": "herramientas de inteligencia artificial tutorial"}
+    },
+    {
+      "clave": "programacion",
+      "nombre": "Programación",
+      "categoria": "Education & Science",
+      "rpm_ref": 10.22,
+      "queries": {"en": "programming tutorial for beginners", "es": "programación desde cero"}
+    },
+    {
+      "clave": "autos",
+      "nombre": "Autos y transporte",
+      "categoria": "Transport",
+      "rpm_ref": 5.69,
+      "queries": {"en": "how cars work", "es": "cómo funciona un auto"}
+    },
+    {
+      "clave": "aviacion",
+      "nombre": "Aviación",
+      "categoria": "Transport",
+      "rpm_ref": 5.69,
+      "queries": {"en": "aviation explained", "es": "aviación explicada"}
+    },
+    {
+      "clave": "finanzas",
+      "nombre": "Finanzas personales",
+      "categoria": "Business & Finance",
+      "rpm_ref": 2.01,
+      "queries": {"en": "personal finance tips", "es": "finanzas personales consejos"}
+    },
+    {
+      "clave": "negocios",
+      "nombre": "Ideas de negocio",
+      "categoria": "Business & Finance",
+      "rpm_ref": 2.01,
+      "queries": {"en": "side hustle ideas", "es": "ideas de negocio"}
+    },
+    {
+      "clave": "productividad",
+      "nombre": "Productividad",
+      "categoria": "Lifestyle",
+      "rpm_ref": 2.98,
+      "queries": {"en": "productivity tips", "es": "consejos de productividad"}
+    },
+    {
+      "clave": "cocina",
+      "nombre": "Recetas fáciles",
+      "categoria": "Food & Cooking",
+      "rpm_ref": 2.25,
+      "queries": {"en": "easy recipes", "es": "recetas fáciles"}
+    },
+    {
+      "clave": "curiosidades",
+      "nombre": "Datos curiosos",
+      "categoria": "Entertainment",
+      "rpm_ref": 2.43,
+      "queries": {"en": "fun facts", "es": "datos curiosos"}
+    }
+  ]
+}

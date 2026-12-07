@@ -54,41 +54,55 @@ Write-Host "Usando $File"
 # 2. Parsear el YAML (formato simple: "- repo: x" + "plugins: [a, b]" o lista con guiones).
 function Clean([string]$s) { return $s.Trim().Trim('"', "'").Trim() }
 $entries = New-Object System.Collections.ArrayList   # seccion marketplaces
-$skills = New-Object System.Collections.ArrayList    # seccion skills
+$skills = New-Object System.Collections.ArrayList    # secciones skills y projects (se clonan con git)
+$tools = New-Object System.Collections.ArrayList     # seccion tools (solo se revisa si estan)
 $section = ""
 $current = $null
-$inList = $false
+$inList = ""
 foreach ($raw in ($yaml -split "`r?`n")) {
     $line = $raw -replace '\s+#.*$', ''
     if ($line -match '^\s*(#|$)') { continue }
-    if ($line -match '^([^\s-][^:]*):') { $section = $Matches[1].Trim(); $current = $null; $inList = $false; continue }
+    if ($line -match '^([^\s-][^:]*):') { $section = $Matches[1].Trim(); $current = $null; $inList = ""; continue }
     if ($line -match '^\s*(-\s+)?repo:\s*(.+)$') {
         $repo = Clean $Matches[2]
         $repo = $repo -replace '^https?://github\.com/', '' -replace '\.git$', '' -replace '/$', ''
-        $current = @{ Repo = $repo; Name = ($repo -split '/')[-1]; Plugins = New-Object System.Collections.ArrayList }
-        if ($section -eq "skills") { [void]$skills.Add($current) } else { [void]$entries.Add($current) }
-        $inList = $false
+        $current = @{ Repo = $repo; Name = ($repo -split '/')[-1]; Kind = $section; Path = ""; Post = "";
+                      Command = ""; Install = ""; InstallWindows = "";
+                      Plugins = New-Object System.Collections.ArrayList; Sparse = New-Object System.Collections.ArrayList }
+        if ($section -eq "skills" -or $section -eq "projects") { [void]$skills.Add($current) }
+        elseif ($section -eq "tools") { [void]$tools.Add($current) }
+        else { [void]$entries.Add($current) }
+        $inList = ""
         continue
     }
-    if ($line -match '^\s*name:\s*(.+)$') {
-        if ($current) { $current.Name = Clean $Matches[1] }
+    if ($line -match '^\s*(name|path|post_install|command|install|install_windows):\s*(.+)$') {
+        if ($current) {
+            $v = Clean $Matches[2]
+            switch ($Matches[1]) {
+                "name" { $current.Name = $v } "path" { $current.Path = $v } "post_install" { $current.Post = $v }
+                "command" { $current.Command = $v } "install" { $current.Install = $v } "install_windows" { $current.InstallWindows = $v }
+            }
+        }
+        $inList = ""
         continue
     }
-    if ($line -match '^\s*plugins:\s*(.*)$') {
-        $rest = $Matches[1].Trim()
+    if ($line -match '^\s*(plugins|sparse):\s*(.*)$') {
+        $key = if ($Matches[1] -eq "plugins") { "Plugins" } else { "Sparse" }
+        $rest = $Matches[2].Trim()
         if ($rest.StartsWith('[')) {
-            foreach ($p in ($rest.Trim('[', ']') -split ',')) { $p = Clean $p; if ($p -and $current) { [void]$current.Plugins.Add($p) } }
-            $inList = $false
-        } else { $inList = $true }
+            foreach ($p in ($rest.Trim('[', ']') -split ',')) { $p = Clean $p; if ($p -and $current) { [void]$current[$key].Add($p) } }
+            $inList = ""
+        } elseif ($rest) { if ($current) { [void]$current[$key].Add((Clean $rest)) }; $inList = "" }
+        else { $inList = $key }
         continue
     }
     if ($inList -and $line -match '^\s*-\s*(\S.*)$') {
-        if ($current) { [void]$current.Plugins.Add((Clean $Matches[1])) }
+        if ($current) { [void]$current[$inList].Add((Clean $Matches[1])) }
         continue
     }
-    $inList = $false
+    $inList = ""
 }
-if (($entries.Count + $skills.Count) -eq 0) { Fail "No encontre marketplaces ni skills en $File" }
+if (($entries.Count + $skills.Count + $tools.Count) -eq 0) { Fail "No encontre marketplaces ni skills en $File" }
 
 function Get-MarketplaceName([string]$repo) {
     $r = Invoke-Claude @("plugin", "marketplace", "list", "--json")
@@ -103,8 +117,12 @@ function Get-MarketplaceName([string]$repo) {
 $fails = 0
 # 3. Agregar marketplaces (si ya existen, no pasa nada).
 foreach ($e in $entries) {
-    Write-Host "-> Marketplace $($e.Repo)"
-    $r = Invoke-Claude @("plugin", "marketplace", "add", $e.Repo)
+    $addArgs = @("plugin", "marketplace", "add", $e.Repo)
+    if ($e.Sparse.Count -gt 0) {
+        Write-Host "-> Marketplace $($e.Repo) (solo: $($e.Sparse -join ' '))"
+        $addArgs += "--sparse"; $addArgs += @($e.Sparse)
+    } else { Write-Host "-> Marketplace $($e.Repo)" }
+    $r = Invoke-Claude $addArgs
     if ($r.Code -ne 0) {
         Write-Host "   [X] no se pudo agregar:" -ForegroundColor Red
         Write-Host (($r.Out -split "`n" | Select-Object -Last 5) -join "`n")
@@ -141,25 +159,59 @@ foreach ($e in $entries) {
     }
 }
 
-# 5. Skills que se instalan con git clone en ~/.claude/skills/<nombre>.
+# 5. Repos que se instalan con git clone:
+#    skills   -> ~/.claude/skills/<nombre>     (Claude Code los carga como skills personales)
+#    projects -> ~/claude-projects/<nombre>    (proyectos completos: abres Claude Code dentro de ellos)
 $configDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME ".claude" }
 $skillsDir = Join-Path $configDir "skills"
+$projectsDir = if ($env:CLAUDE_PROJECTS_DIR) { $env:CLAUDE_PROJECTS_DIR } else { Join-Path $HOME "claude-projects" }
+$pending = New-Object System.Collections.ArrayList
 foreach ($sk in $skills) {
-    $dest = Join-Path $skillsDir $sk.Name
-    Write-Host "-> Skill $($sk.Repo) -> $dest"
+    if ($sk.Path) { $dest = $sk.Path -replace '^~', $HOME }
+    elseif ($sk.Kind -eq "skills") { $dest = Join-Path $skillsDir $sk.Name }
+    else { $dest = Join-Path $projectsDir $sk.Name }
+    $label = if ($sk.Kind -eq "skills") { "Skill" } else { "Proyecto" }
+    Write-Host "-> $label $($sk.Repo) -> $dest"
     if (Test-Path (Join-Path $dest ".git")) {
-        if ($NoUpdate) { Write-Host "   [=] $($sk.Name) (ya instalada)"; continue }
+        if ($NoUpdate) { Write-Host "   [=] $($sk.Name) (ya instalado)"; continue }
         $out = & git -C $dest pull --ff-only -q 2>&1 | ForEach-Object { "$_" }
         if ($LASTEXITCODE -eq 0) { Write-Host "   [ok] $($sk.Name) (al dia)" -ForegroundColor Green }
         else { Write-Host "   [X] $($sk.Name): git pull fallo (cambios locales?)" -ForegroundColor Red; Write-Host ($out -join "`n"); $fails++ }
     } elseif (Test-Path $dest) {
         Write-Host "   [!] $dest ya existe y no es un clon de git; lo dejo como esta" -ForegroundColor Yellow
     } else {
-        New-Item -ItemType Directory -Force -Path $skillsDir | Out-Null
+        New-Item -ItemType Directory -Force -Path (Split-Path $dest -Parent) | Out-Null
         $out = & git clone -q --depth 1 "https://github.com/$($sk.Repo).git" $dest 2>&1 | ForEach-Object { "$_" }
-        if ($LASTEXITCODE -eq 0) { Write-Host "   [+] $($sk.Name)" -ForegroundColor Green }
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host "   [+] $($sk.Name)" -ForegroundColor Green
+            if ($sk.Post) { [void]$pending.Add("$($sk.Name): cd `"$dest`"; $($sk.Post)") }
+        }
         else { Write-Host "   [X] $($sk.Name): no se pudo clonar" -ForegroundColor Red; Write-Host ($out -join "`n"); $fails++ }
     }
+}
+
+# 6. Herramientas de sistema (seccion tools): solo se revisa si estan; no se instalan solas.
+$missing = New-Object System.Collections.ArrayList
+foreach ($t in $tools) {
+    $cmd = if ($t.Command) { $t.Command } else { $t.Name }
+    if (Get-Command $cmd -ErrorAction SilentlyContinue) { Write-Host "-> Herramienta $($t.Name): [ok] instalada" -ForegroundColor Green }
+    else {
+        Write-Host "-> Herramienta $($t.Name): [X] falta" -ForegroundColor Yellow
+        $how = if ($t.InstallWindows) { $t.InstallWindows } elseif ($t.Install) { $t.Install } else { "ver https://github.com/$($t.Repo)" }
+        [void]$missing.Add("$($t.Name): $how")
+    }
+}
+if ($missing.Count -gt 0) {
+    Write-Host ""
+    Write-Host "Herramientas que faltan en este equipo (instalalas tu):" -ForegroundColor Yellow
+    foreach ($m in $missing) { Write-Host "  * $m" }
+}
+
+if ($pending.Count -gt 0) {
+    Write-Host ""
+    Write-Host "Pendiente (instalacion de dependencias, una vez por equipo; revisalo antes de ejecutarlo):" -ForegroundColor Yellow
+    foreach ($p in $pending) { Write-Host "  * $p" }
+    Write-Host "  (los comandos con bash/make necesitan WSL o Git Bash en Windows)"
 }
 
 Write-Host ""

@@ -18,12 +18,60 @@
       ]
     },
     {
+      "name": "externas",
+      "description": "Skills de terceros importadas desde GitHub (external-skills.yaml)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./external/animated-chart",
+        "./external/apple-launch-film",
+        "./external/brand-intake",
+        "./external/launch-video",
+        "./external/loop-cover",
+        "./external/milestone-reveal",
+        "./external/model-showdown",
+        "./external/motion-brief-writer",
+        "./external/motion-effects",
+        "./external/motion-prompt-writer",
+        "./external/newsletter-promo",
+        "./external/reel-export",
+        "./external/reference-to-motion",
+        "./external/title-sequence-3d",
+        "./external/vox-explainer"
+      ]
+    },
+    {
+      "name": "negocio",
+      "description": "Emprendimiento y negocio: propuestas, postulaciones, documentos comerciales",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/buscar-nichos"
+      ]
+    },
+    {
       "name": "all",
       "description": "Todas las skills de la colección en un solo plugin",
       "source": "./",
       "strict": false,
       "skills": [
+        "./external/animated-chart",
+        "./external/apple-launch-film",
+        "./external/brand-intake",
+        "./external/launch-video",
+        "./external/loop-cover",
+        "./external/milestone-reveal",
+        "./external/model-showdown",
+        "./external/motion-brief-writer",
+        "./external/motion-effects",
+        "./external/motion-prompt-writer",
+        "./external/newsletter-promo",
+        "./external/reel-export",
+        "./external/reference-to-motion",
         "./external/skill-creator",
+        "./external/title-sequence-3d",
+        "./external/vox-explainer",
+        "./skills/buscar-nichos",
         "./skills/crear-skill"
       ]
     }

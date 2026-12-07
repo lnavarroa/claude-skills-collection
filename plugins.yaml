@@ -22,6 +22,13 @@
 #   abriendo Claude Code dentro de la carpeta). Se clonan en ~/claude-projects/<name>.
 #   Mismos campos que skills, más path: para elegir otra carpeta.
 #
+# tools: programas de sistema que usan varias skills (no son skills). El setup solo revisa si
+#   están instalados y, si faltan, muestra cómo instalarlos; no los instala solo.
+#   - repo: https://github.com/dueño/repo
+#     command: nombre-del-comando   # opcional; por defecto, el nombre del repo
+#     install: comando para Linux/macOS
+#     install_windows: comando para Windows
+#
 # Skills sueltas que quiero copiar dentro de mi colección (también para claude.ai)
 # van en external-skills.yaml.
 
@@ -95,6 +102,35 @@ marketplaces:
   #   - Requiere Python 3.8+; sin API keys ni pip install.
   - repo: https://github.com/Jakeschincariol/founder-skill
     plugins: [founder-skill]
+  # Remotion (oficial, plugin MIT): crear videos programáticos con React.
+  #   - 14 skills: remotion-best-practices (abarca todas), remotion-create (proyecto nuevo),
+  #     remotion-studio (vista previa), remotion-render (render a video o imagen), remotion-captions
+  #     (subtítulos), remotion-multimedia, remotion-maps, remotion-elements, remotion-upgrade, remotion-docs...
+  #   - Uso: "crea un proyecto de Remotion con un título animado", /remotion:remotion-render.
+  #   - Lo usan por debajo claude-shorts y OpenMontage; requiere Node.
+  #   - Ojo: la librería Remotion es gratis para personas y empresas de hasta 3 personas;
+  #     empresas más grandes necesitan licencia (ver remotion-license).
+  - repo: https://github.com/remotion-dev/claude-code-plugin
+    plugins: [remotion]
+  # motion-video (bestagentkits, MIT): videos de motion graphics sincronizados con el ritmo de la música.
+  #   - Hechos con HyperFrames (HTML + GSAP): voz en off con IA, subtítulos tipo karaoke, efectos de sonido
+  #     y música generada. Dos estilos: "glass keynote" o cómic estilo Spider-Verse.
+  #   - Para videos de lanzamiento, novedades, explainers o promos; también exporta versión comprimida para redes.
+  #   - Uso: /motion-video:motion-video video de lanzamiento de 20 s para mi app.
+  #   - Ojo: pensado para subtítulos en vietnamita; revisa el idioma de voz y subtítulos al pedirlo.
+  - repo: https://github.com/bestagentkits/motion-video-skill
+    plugins: [motion-video]
+  # youtube-strategy (Jeremy Longshore, MIT): flujo completo de contenido para YouTube; incluye yt-research.
+  #   - yt-research: analiza canales de la competencia y un nicho, detecta temas en tendencia y huecos de contenido.
+  #   - yt-ideation (ideas de videos), yt-brief, yt-outline (guion) y yt-packaging (títulos y miniaturas);
+  #     /yt-pipeline encadena todo.
+  #   - Uso: "investiga el nicho de X en YouTube", /youtube-strategy:yt-research.
+  #   - Investiga con búsqueda web. El agente yt-scraper usa Apify (pago, opcional): para cifras reales
+  #     de visualizaciones gratis, pídele que use yt-dlp (ver tools:).
+  #   - El repo trae 428 plugins; con sparse se baja solo este (~8 MB).
+  - repo: https://github.com/jeremylongshore/claude-code-plugins-plus-skills
+    plugins: [youtube-strategy]
+    sparse: [.claude-plugin, plugins/productivity/youtube-strategy]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -120,6 +156,23 @@ skills:
   - repo: https://github.com/AgriciDaniel/claude-shorts
     name: shorts
     post_install: bash setup.sh
+  # video-shotcraft (Vincentwei1021, Apache-2.0): estudio de motion design para videos de producto.
+  #   - Apuntas a tu producto y arma storyboard, animación y diseño de sonido de un video promo,
+  #     de marketing, lanzamiento o demo, con Remotion.
+  #   - 106 "recetas" de planos, 161 vistas previas de movimiento y una plantilla lista para producción.
+  #   - Uso: describir el video, sin comando: "haz un video promo de 30 s de VendeHub".
+  #   - Requiere Node (Remotion). El repo pesa ~57 MB.
+  - repo: https://github.com/Vincentwei1021/video-shotcraft
+  # upload-post (Upload-Post): conector para PUBLICAR en redes desde Claude Code.
+  #   - Sube videos, fotos, carruseles y texto a TikTok, Instagram, YouTube, LinkedIn, Facebook, X,
+  #     Threads, Pinterest, Reddit, Bluesky, Telegram y Google Business; permite programar posts.
+  #   - Junto con las skills de video: "haz el video y súbelo a TikTok e Instagram".
+  #   - Requiere cuenta en https://upload-post.com (tiene plan gratis): conectar las redes, crear un
+  #     Profile y generar una API key. También existe como conector MCP para claude.ai (Settings → Connectors).
+  #   - Alternativas (solo conectores, sin repo): Metricool (directorio oficial de Claude),
+  #     AdaptlyPost (github.com/adaptlypost/agent) y SocialKit (app.socialk.it/core/mcp).
+  - repo: https://github.com/Upload-Post/upload-post-skill
+    name: upload-post
 
 projects:
   # OpenMontage (AGPL-3.0): estudio de producción de video con agentes. No es una skill instalable:
@@ -131,3 +184,24 @@ projects:
   #   - AGPL: si lo modificas y lo ofreces como servicio, debes publicar tu código.
   - repo: https://github.com/OpenMontageInc/OpenMontage
     post_install: make setup
+
+tools:
+  # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
+  #   - Útil para traer material de referencia o clips para editar con las skills de video.
+  #   - Uso: yt-dlp URL  ·  solo audio: yt-dlp -x --audio-format mp3 URL
+  #   - Conviene actualizarlo seguido (los sitios cambian): pipx upgrade yt-dlp
+  - repo: https://github.com/yt-dlp/yt-dlp
+    command: yt-dlp
+    install: pipx install yt-dlp          # Debian: sudo apt install pipx ffmpeg primero
+    install_windows: winget install yt-dlp.yt-dlp
+  # Whisper (OpenAI, MIT) vía whisper-ctranslate2: transcripción de voz a texto local, en 99 idiomas.
+  #   - Mismos modelos de Whisper sobre faster-whisper: sin PyTorch, más liviano y rápido en CPU.
+  #     (El paquete original openai-whisper baja PyTorch con CUDA, varios GB: tardó horas y se canceló.)
+  #   - Genera transcripciones y subtítulos (txt, srt, vtt) de audio o video.
+  #   - Uso: whisper-ctranslate2 video.mp4 --language es --model medium --output_format srt
+  #   - Los modelos se bajan de Hugging Face la primera vez (small ~500 MB, medium ~1.5 GB).
+  #     El aviso "unauthenticated requests to the HF Hub" es normal; HF_TOKEN es opcional.
+  - repo: https://github.com/openai/whisper
+    command: whisper-ctranslate2
+    install: pipx install whisper-ctranslate2
+    install_windows: pip install -U whisper-ctranslate2

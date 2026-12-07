@@ -15,13 +15,22 @@ Mi colección personal de **skills para Claude**. Cada skill vive una sola vez e
 | Skill | Categoría | Para qué |
 | --- | --- | --- |
 | [`crear-skill`](skills/crear-skill/SKILL.md) | core | Crear o revisar skills de esta colección siguiendo sus convenciones |
+| [`buscar-nichos`](skills/buscar-nichos/SKILL.md) | negocio | Mide visualizaciones reales de nichos en YouTube (yt-dlp) y las cruza con el RPM por nicho e idioma |
 | [`skill-creator`](external/skill-creator/SKILL.md) | core | Externa ([anthropics/skills](https://github.com/anthropics/skills)): crear, evaluar y mejorar skills |
+| `brand-intake`, `launch-video`, `reel-export`… (15) | externas | Externas ([charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills)): motion graphics para lanzamientos; empezar por `brand-intake` |
 
-Además, vía `plugins.yaml`: [`lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) (plugin) y [`cinecode`](https://github.com/sarpstar/cinecode) (skill clonada).
+Además, de terceros vía `plugins.yaml` (ver ahí qué hace cada uno): lemo-opuscar, gstack, pixelfx, ECC, ffmpeg-skill, hyperframes, founder-skill, Remotion, motion-video, cinecode, ghost-editor, claude-shorts, video-shotcraft, upload-post (publicar en redes) y OpenMontage; y las herramientas yt-dlp y Whisper.
 
 ## Configurar un equipo nuevo
 
-`plugins.yaml` lista lo que quiero en todos mis equipos: marketplaces de plugins (esta colección, `lemo-opuscar`) y skills de terceros que se instalan con `git clone` en `~/.claude/skills/` (como `cinecode`). Con Claude Code y git instalados, un comando deja el equipo listo, y volver a correrlo actualiza todo:
+`plugins.yaml` lista lo que quiero en todos mis equipos, en tres secciones:
+
+- `marketplaces:` plugins de terceros (gstack, ECC, pixelfx, hyperframes, ffmpeg-skill…). `sparse:` baja solo algunas carpetas de repos enormes.
+- `skills:` skills que se clonan en `~/.claude/skills/` (cinecode, ghost-editor, claude-shorts).
+- `projects:` proyectos completos que se clonan en `~/claude-projects/` y se usan abriendo Claude Code dentro (OpenMontage).
+- `tools:` programas de sistema que usan varias skills (yt-dlp, Whisper). El setup solo revisa si están y, si faltan, muestra cómo instalarlos.
+
+Cada entrada tiene un comentario que explica qué hace. `post_install:` guarda el comando de dependencias que el setup muestra como pendiente la primera vez (no lo ejecuta solo). Con Claude Code y git instalados, un comando deja el equipo listo, y volver a correrlo actualiza todo:
 
 ```bash
 # Linux / macOS
@@ -34,7 +43,7 @@ irm https://raw.githubusercontent.com/lnavarroa/claude-skills-collection/main/sc
 ```
 
 Desde el repo clonado: `bash scripts/setup.sh` o `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1`.
-Para agregar algo de terceros, suma su repo a `plugins.yaml` (en `marketplaces:` si trae `.claude-plugin/`, en `skills:` si es un `SKILL.md` en la raíz) y haz push; en cada equipo, vuelve a correr el setup.
+Para agregar algo de terceros, suma su repo a `plugins.yaml` (en `marketplaces:` si trae `.claude-plugin/marketplace.json`, en `skills:` si es un `SKILL.md` en la raíz, en `projects:` si es un proyecto que se abre con Claude Code) y haz push; en cada equipo, vuelve a correr el setup.
 
 ## 1. Como plugin de Claude Code (recomendado)
 

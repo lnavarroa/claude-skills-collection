@@ -18,3 +18,10 @@
 skills:
   - url: https://github.com/anthropics/skills/tree/main/skills/skill-creator
     category: core
+  # Motion Graphics Skill Pack (Charlie Hills, MIT): 15 skills de motion graphics "nivel lanzamiento", todo en código.
+  #   - Empezar por brand-intake (captura la marca); luego launch-video, apple-launch-film, vox-explainer,
+  #     title-sequence-3d, animated-chart, milestone-reveal, loop-cover, newsletter-promo, model-showdown...
+  #   - reel-export exporta en formato para redes; reference-to-motion copia el estilo de un video de referencia.
+  #   - Uso: "haz un video de lanzamiento de 15 s para VendeHub" (el autor recomienda Opus).
+  - url: https://github.com/charlie947/motion-graphics-skills/tree/main/skills
+    category: externas

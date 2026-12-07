@@ -1,4 +1,121 @@
 {
+  "animated-chart": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/animated-chart",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "apple-launch-film": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/apple-launch-film",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "brand-intake": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/brand-intake",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "launch-video": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/launch-video",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "loop-cover": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/loop-cover",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "milestone-reveal": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/milestone-reveal",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "model-showdown": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/model-showdown",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "motion-brief-writer": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/motion-brief-writer",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "motion-effects": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/motion-effects",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "motion-prompt-writer": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/motion-prompt-writer",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "newsletter-promo": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/newsletter-promo",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "reel-export": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/reel-export",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "reference-to-motion": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/reference-to-motion",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "skill-creator": {
     "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
     "repo": "anthropics/skills",
@@ -7,5 +124,23 @@
     "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
     "category": "core",
     "license": "LICENSE.txt"
+  },
+  "title-sequence-3d": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/title-sequence-3d",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "vox-explainer": {
+    "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
+    "repo": "charlie947/motion-graphics-skills",
+    "ref": "main",
+    "path_in_repo": "skills/vox-explainer",
+    "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
   }
 }
