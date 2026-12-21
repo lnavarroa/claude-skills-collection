@@ -19,7 +19,7 @@ Mi colección personal de **skills para Claude**. Cada skill vive una sola vez e
 | [`skill-creator`](external/skill-creator/SKILL.md) | core | Externa ([anthropics/skills](https://github.com/anthropics/skills)): crear, evaluar y mejorar skills |
 | `brand-intake`, `launch-video`, `reel-export`… (15) | externas | Externas ([charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills)): motion graphics para lanzamientos; empezar por `brand-intake` |
 
-Además, de terceros vía `plugins.yaml` (ver ahí qué hace cada uno): lemo-opuscar, gstack, pixelfx, ECC, ffmpeg-skill, hyperframes, founder-skill, Remotion, motion-video, cinecode, ghost-editor, claude-shorts, video-shotcraft, upload-post (publicar en redes) y OpenMontage; y las herramientas yt-dlp y Whisper.
+Además, de terceros vía `plugins.yaml` (ver ahí qué hace cada uno): lemo-opuscar, gstack, pixelfx, ECC, ffmpeg-skill, hyperframes, founder-skill, Remotion, motion-video, cinecode, ghost-editor, claude-shorts, video-shotcraft, upload-post (publicar en redes), OpenMontage y Paperclip (equipo de agentes); y las herramientas yt-dlp y Whisper.
 
 ## Configurar un equipo nuevo
 
@@ -27,7 +27,7 @@ Además, de terceros vía `plugins.yaml` (ver ahí qué hace cada uno): lemo-opu
 
 - `marketplaces:` plugins de terceros (gstack, ECC, pixelfx, hyperframes, ffmpeg-skill…). `sparse:` baja solo algunas carpetas de repos enormes.
 - `skills:` skills que se clonan en `~/.claude/skills/` (cinecode, ghost-editor, claude-shorts).
-- `projects:` proyectos completos que se clonan en `~/claude-projects/` y se usan abriendo Claude Code dentro (OpenMontage).
+- `projects:` proyectos completos que se clonan en `~/claude-projects/` y se usan abriendo Claude Code dentro (OpenMontage) o se dejan corriendo como app (Paperclip).
 - `tools:` programas de sistema que usan varias skills (yt-dlp, Whisper). El setup solo revisa si están y, si faltan, muestra cómo instalarlos.
 
 Cada entrada tiene un comentario que explica qué hace. `post_install:` guarda el comando de dependencias que el setup muestra como pendiente la primera vez (no lo ejecuta solo). Con Claude Code y git instalados, un comando deja el equipo listo, y volver a correrlo actualiza todo:

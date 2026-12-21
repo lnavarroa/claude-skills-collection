@@ -184,6 +184,18 @@ projects:
   #   - AGPL: si lo modificas y lo ofreces como servicio, debes publicar tu código.
   - repo: https://github.com/OpenMontageInc/OpenMontage
     post_install: make setup
+  # Paperclip (MIT): "empresa" de agentes de IA. Servidor Node.js + panel web que orquesta un equipo
+  #   de agentes (Claude Code, Codex, Cursor, Gemini CLI, OpenClaw...) con organigrama, tareas, metas,
+  #   presupuestos, aprobaciones y rutinas. No es una skill: es una app que se deja corriendo.
+  #   - Defines una meta, "contratas" agentes con roles (CEO, dev, marketing...), apruebas el plan y
+  #     sigues el avance y el costo desde el panel (http://localhost:3100), también desde el teléfono.
+  #   - Uso: cd ~/claude-projects/paperclip && pnpm dev   (o sin clonar: npx paperclipai@latest onboard --yes)
+  #   - Trae skills propias para sus agentes (skills/) y un plugin de Claude que se conecta a su servidor MCP
+  #     (integrations/assistant-plugins/claude/paperclip): solo sirve con Paperclip corriendo.
+  #   - Requiere Node 24.11+ y pnpm 9.15+ (corepack enable). Para usar tu sesión de Claude Code: Python 3 y el CLI de claude.
+  #   - Ojo con el consumo: agentes 24/7 con Claude Code gastan el límite del plan Pro muy rápido; fija presupuestos.
+  - repo: https://github.com/paperclipai/paperclip
+    post_install: corepack enable && pnpm install
 
 tools:
   # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
