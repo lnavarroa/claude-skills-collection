@@ -151,6 +151,16 @@ marketplaces:
   #     research (investiga con fuentes primarias y deja un .md citado), ask-matt (te dice qué skill usar).
   - repo: https://github.com/mattpocock/skills
     plugins: [mattpocock-skills]
+  # agent-browser (Vercel Labs, Apache-2.0): navegador para que Claude navegue la web desde la terminal.
+  #   - Abre páginas, las lee como árbol de accesibilidad compacto (cada elemento con una ref @e1, @e2...)
+  #     y hace clic, llena formularios, saca capturas y extrae datos, un comando por paso. Gasta pocos tokens
+  #     porque lee texto en vez de imágenes de la página.
+  #   - La skill es un "stub": le dice a Claude que cargue las instrucciones del CLI instalado, así siempre coinciden.
+  #   - Necesita el CLI (ver tools: agent-browser). También trae MCP: agent-browser mcp.
+  #   - Uso: "con agent-browser entra a vendehub.cl y prueba el formulario de contacto".
+  - repo: https://github.com/vercel-labs/agent-browser
+    plugins: [agent-browser]
+    sparse: [.claude-plugin, skills/agent-browser]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -262,3 +272,11 @@ tools:
     command: markitdown
     install: pipx install 'markitdown[all]'
     install_windows: pip install -U "markitdown[all]"
+  # agent-browser CLI (Vercel Labs, Apache-2.0): el programa que usa la skill agent-browser (ver marketplaces:).
+  #   - CLI nativo en Rust; maneja Chrome for Testing por CDP con un daemon que mantiene el navegador abierto.
+  #   - Después de instalar: agent-browser install --with-deps   (baja Chrome y sus librerías en Linux; en Windows sin --with-deps)
+  #   - Prueba: agent-browser open example.com && agent-browser snapshot -i
+  - repo: https://github.com/vercel-labs/agent-browser
+    command: agent-browser
+    install: npm install -g agent-browser && agent-browser install --with-deps
+    install_windows: npm install -g agent-browser; agent-browser install
