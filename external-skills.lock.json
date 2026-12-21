@@ -134,6 +134,15 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "voicestudio": {
+    "url": "https://github.com/debpalash/voicestudio/tree/main/skills/voicestudio",
+    "repo": "debpalash/voicestudio",
+    "ref": "main",
+    "path_in_repo": "skills/voicestudio",
+    "commit": "9a4bdeb85c02bdc60c7f1378c03da728a2177d3e",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "vox-explainer": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
     "repo": "charlie947/motion-graphics-skills",

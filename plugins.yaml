@@ -217,3 +217,15 @@ tools:
     command: whisper-ctranslate2
     install: pipx install whisper-ctranslate2
     install_windows: pip install -U whisper-ctranslate2
+  # VoiceStudio (debpalash, AGPL-3.0): estudio de voz con IA local, app de escritorio (Linux, Windows, macOS).
+  #   - Clona voces, diseña voces describiéndolas, dobla videos con la voz sincronizada, dicta, transcribe
+  #     y narra (cuentos, audiolibros) en 646 idiomas. Docenas de motores a elegir en su Model Manager.
+  #   - Expone API local compatible con OpenAI (http://localhost:3900) y servidor MCP (/mcp);
+  #     la skill "voicestudio" (external-skills.yaml) la usa desde Claude.
+  #   - OJO licencias: el motor por defecto (OmniVoice) tiene pesos NO comerciales (CC-BY-NC). Para videos
+  #     monetizados elige en el Model Manager un motor con licencia comercial (Kokoro, Apache-2.0, ya lo usas).
+  #   - Clonar solo voces propias o con permiso.
+  - repo: https://github.com/debpalash/voicestudio
+    command: voicestudio
+    install: curl -fsSL https://voicestudio.sh/install | sh      # o: sudo snap install voicestudio
+    install_windows: irm https://voicestudio.sh/install.ps1 | iex

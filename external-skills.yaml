@@ -25,3 +25,10 @@ skills:
   #   - Uso: "haz un video de lanzamiento de 15 s para VendeHub" (el autor recomienda Opus).
   - url: https://github.com/charlie947/motion-graphics-skills/tree/main/skills
     category: externas
+  # VoiceStudio (debpalash, AGPL-3.0): skill para manejar la app VoiceStudio desde Claude.
+  #   - Genera voz con voces guardadas o diseñadas, clona voces, transcribe, dobla videos y narra
+  #     textos largos (audiolibros) llamando a la API local de la app (http://localhost:3900) o a su MCP (/mcp).
+  #   - Necesita la app VoiceStudio instalada y abierta (ver tools: en plugins.yaml).
+  #   - Uso: "con VoiceStudio narra este guion con mi voz guardada", "dobla este video al inglés".
+  - url: https://github.com/debpalash/voicestudio/tree/main/skills/voicestudio
+    category: externas

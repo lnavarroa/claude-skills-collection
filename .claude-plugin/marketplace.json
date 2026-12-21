@@ -37,6 +37,7 @@
         "./external/reel-export",
         "./external/reference-to-motion",
         "./external/title-sequence-3d",
+        "./external/voicestudio",
         "./external/vox-explainer"
       ]
     },
@@ -70,6 +71,7 @@
         "./external/reference-to-motion",
         "./external/skill-creator",
         "./external/title-sequence-3d",
+        "./external/voicestudio",
         "./external/vox-explainer",
         "./skills/buscar-nichos",
         "./skills/crear-skill"
