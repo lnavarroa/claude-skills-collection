@@ -280,3 +280,13 @@ tools:
     command: agent-browser
     install: npm install -g agent-browser && agent-browser install --with-deps
     install_windows: npm install -g agent-browser; agent-browser install
+  # skills CLI (Vercel Labs, MIT): gestor de paquetes del ecosistema abierto de skills (skills.sh), para 79 agentes.
+  #   - npx skills find <tema>  (buscar) · npx skills add dueño/repo --skill X -a claude-code -g  (instalar)
+  #   - npx skills list / check / update / remove · npx skills init mi-skill (plantilla de SKILL.md)
+  #   - Lo usa la skill find-skills (external-skills.yaml). Funciona con npx sin instalar; requiere Node 22.20+.
+  #   - Ojo: lo que instala con "add" queda fuera de esta colección; para tenerlo en todos tus equipos,
+  #     regístralo en plugins.yaml o external-skills.yaml.
+  - repo: https://github.com/vercel-labs/skills
+    command: skills
+    install: npm install -g skills
+    install_windows: npm install -g skills

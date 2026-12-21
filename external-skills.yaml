@@ -32,3 +32,10 @@ skills:
   #   - Uso: "con VoiceStudio narra este guion con mi voz guardada", "dobla este video al inglés".
   - url: https://github.com/debpalash/voicestudio/tree/main/skills/voicestudio
     category: externas
+  # find-skills (Vercel Labs, MIT): busca e instala skills del ecosistema abierto (skills.sh).
+  #   - Se activa cuando preguntas "¿hay una skill para X?" o pides instalar una; usa el CLI npx skills
+  #     (find, add, update) y muestra opciones con su link.
+  #   - Para mantener la colección: cuando encuentre una que te guste, agrégala aquí o a plugins.yaml
+  #     en vez de instalarla suelta, así queda en todos tus equipos.
+  - url: https://github.com/vercel-labs/skills/tree/main/skills/find-skills
+    category: externas

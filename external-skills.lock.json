@@ -26,6 +26,15 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "find-skills": {
+    "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+    "repo": "vercel-labs/skills",
+    "ref": "main",
+    "path_in_repo": "skills/find-skills",
+    "commit": "fbf1a44bbc4ba991ba6efdba08580f82dbbb8c75",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "launch-video": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
     "repo": "charlie947/motion-graphics-skills",
