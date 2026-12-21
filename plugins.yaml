@@ -141,6 +141,16 @@ marketplaces:
   #   - El repo pesa ~130 MB (biblioteca de imágenes y plantillas dentro de la skill).
   - repo: https://github.com/Leonxlnx/taste-skill
     plugins: [taste-skill]
+  # mattpocock-skills (Matt Pocock, MIT): 27 skills de ingeniería "de verdad", no vibe coding. Pequeñas y combinables.
+  #   - Primero, una vez por repo: /setup-matt-pocock-skills (pregunta tracker de issues, etiquetas y dónde guardar docs).
+  #   - Planificar: grill-me (te entrevista hasta cerrar cada decisión de un plan), to-spec, to-tickets, wayfinder
+  #     (trabajos grandes en tickets de decisión), prototype (prototipo desechable para probar una idea de diseño).
+  #   - Construir: tdd (rojo-verde-refactor), implement / implement-spec, diagnosing-bugs (bugs difíciles paso a paso).
+  #   - Revisar: code-review (estándares + fidelidad al spec), pr, retro, improve-codebase-architecture.
+  #   - Otras: handoff (resume la conversación para seguir en otro chat: útil para ahorrar tokens), teach,
+  #     research (investiga con fuentes primarias y deja un .md citado), ask-matt (te dice qué skill usar).
+  - repo: https://github.com/mattpocock/skills
+    plugins: [mattpocock-skills]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
