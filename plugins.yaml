@@ -229,3 +229,16 @@ tools:
     command: voicestudio
     install: curl -fsSL https://voicestudio.sh/install | sh      # o: sudo snap install voicestudio
     install_windows: irm https://voicestudio.sh/install.ps1 | iex
+  # MarkItDown (Microsoft, MIT): convierte PDF, Word, PowerPoint, Excel, HTML, imágenes (OCR), audio,
+  #   ZIP y EPUB a Markdown limpio. Ahorra tokens: Claude lee el .md en vez del PDF completo
+  #   (sin imágenes de página ni maquetación), y el .md se puede releer las veces que haga falta.
+  #   - Uso: markitdown documento.pdf -o documento.md   → luego pedirle a Claude que lea documento.md
+  #   - MCP para Claude Code (convierte directo desde el chat):
+  #       pipx install markitdown-mcp && claude mcp add markitdown -s user -- markitdown-mcp
+  #   - Windows con interfaz gráfica: "Markitdown desktop" en Microsoft Store (app de terceros,
+  #     markitdown.neosparkx.com, gratis; usa el motor de Microsoft con OCR local). La CLI hace lo mismo.
+  #   - Los PDF escaneados (solo imagen) no traen texto: ahí convertir no ahorra mucho.
+  - repo: https://github.com/microsoft/markitdown
+    command: markitdown
+    install: pipx install 'markitdown[all]'
+    install_windows: pip install -U "markitdown[all]"
