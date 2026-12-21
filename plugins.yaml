@@ -131,6 +131,16 @@ marketplaces:
   - repo: https://github.com/jeremylongshore/claude-code-plugins-plus-skills
     plugins: [youtube-strategy]
     sparse: [.claude-plugin, plugins/productivity/youtube-strategy]
+  # taste-skill (Leonxlnx, MIT): buen gusto de diseño para sitios web hechos con Claude.
+  #   - design-taste-frontend: diseña, construye o critica landing pages, portafolios, páginas de producto
+  #     y dashboards web con dirección de arte propia según el brief (evita el "look genérico de IA").
+  #     Revisa el resultado en un navegador local, en escritorio y en teléfono.
+  #   - taste-copywriting: escribe o corrige los textos del sitio (titulares, botones, formularios, errores)
+  #     en lenguaje simple.
+  #   - Uso: "diseña la landing de VendeHub con taste-skill" o /taste-skill:design-taste-frontend.
+  #   - El repo pesa ~130 MB (biblioteca de imágenes y plantillas dentro de la skill).
+  - repo: https://github.com/Leonxlnx/taste-skill
+    plugins: [taste-skill]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
