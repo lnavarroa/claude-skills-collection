@@ -161,6 +161,19 @@ marketplaces:
   - repo: https://github.com/vercel-labs/agent-browser
     plugins: [agent-browser]
     sparse: [.claude-plugin, skills/agent-browser]
+  # career-ops (santifer, MIT): sistema de búsqueda de trabajo sobre Claude Code; en español.
+  #   - scan: busca ofertas en portales (Ashby, Greenhouse, Lever, Wellfound y 180+ empresas preconfiguradas).
+  #   - Evalúa cada oferta contra tu CV con un informe y puntaje, adapta el CV (PDF optimizado para ATS)
+  #     y escribe la carta de presentación (modo cover).
+  #   - Controles: ats (revisa que el CV pase filtros ATS), chequeo de que el CV no invente cifras ni hechos,
+  #     y si la oferta es legítima. Lleva un tracker de postulaciones.
+  #   - Entrevistas: interview-prep, plan, practice (preguntas de práctica con feedback) y debrief.
+  #   - Uso: /career-ops:career-ops (menú) o pegar el link de una oferta. La primera vez te guía con tu CV y perfil.
+  #   - Tus datos (CV, perfil, informes) quedan en ~/career-ops-data, fuera del plugin.
+  #   - Requiere Node; Playwright + Chromium para los PDF. Leer cada CV antes de enviarlo.
+  - repo: https://github.com/career-ops-hq/career-ops
+    plugins: [career-ops]
+    sparse: [.claude-plugin]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -226,6 +239,18 @@ projects:
   #   - Ojo con el consumo: agentes 24/7 con Claude Code gastan el límite del plan Pro muy rápido; fija presupuestos.
   - repo: https://github.com/paperclipai/paperclip
     post_install: corepack enable && pnpm install
+  # AI Job Search (Mads Lorentzen, MIT): asistente de postulaciones sobre Claude Code. No es skill: se abre Claude DENTRO de la carpeta.
+  #   - /setup: arma tu perfil conversando (CV, idiomas, preferencias, expectativa de sueldo).
+  #   - /scrape busca ofertas (WebSearch, o portales de github.com/ai-job-search-dev/community-portals: LinkedIn global;
+  #     no hay uno para Chile aún, se crea con /add-portal) · /rank las ordena por afinidad.
+  #   - /apply: evalúa la oferta, adapta el CV y escribe la carta (LaTeX → PDF); un SEGUNDO agente
+  #     (application-reviewer) investiga la empresa y critica ambos documentos como lo haría quien contrata,
+  #     y el primero corrige. Revisa también que el PDF pase filtros ATS y que no invente datos.
+  #   - /interview: preparación por etapa + entrevista simulada · /outcome registra resultados · /upskill: brechas.
+  #   - Requiere Python 3.10+, Bun (portales) y LaTeX mínimo (TinyTeX: lualatex y xelatex); pypdf opcional.
+  #   - OJO privacidad: /setup guarda tus datos personales en archivos del repo. Úsalo como copia PRIVADA
+  #     (ver README del proyecto); no hagas push a un fork público.
+  - repo: https://github.com/ai-job-search-dev/ai-job-search
 
 tools:
   # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
