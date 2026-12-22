@@ -217,6 +217,30 @@ marketplaces:
   - repo: https://github.com/HKUDS/CLI-Anything
     plugins: [cli-anything]
     sparse: [.claude-plugin, cli-anything-plugin]
+  # Conectores (servidores MCP) del marketplace oficial de Anthropic: claude-plugins-official.
+  #   - firecrawl: scraping web; convierte páginas o sitios completos en Markdown limpio o datos estructurados,
+  #     búsqueda web y agente que reúne datos de varias fuentes. Requiere FIRECRAWL_API_KEY (firecrawl.dev, plan gratis).
+  #   - playwright (Microsoft): controla un navegador real: abrir páginas, capturas, formularios, clics y tests
+  #     end-to-end. Gratis y local; la primera vez baja el navegador.
+  #   - posthog: analítica de producto de PostHog desde Claude Code (eventos, insights, feature flags,
+  #     experimentos, errores). Requiere cuenta en posthog.com; se autoriza al primer uso.
+  #   - Uso: "con firecrawl extrae el texto de esta página", "con playwright prueba el login de mi sitio".
+  - repo: https://github.com/anthropics/claude-plugins-official
+    plugins: [firecrawl, playwright, posthog]
+    sparse: [.claude-plugin, external_plugins/playwright]
+  # Perplexity (oficial, MIT): búsqueda web en tiempo real, razonamiento e investigación vía API de Perplexity (MCP).
+  #   - Herramientas de búsqueda, respuesta con fuentes y "deep research".
+  #   - Requiere PERPLEXITY_API_KEY (API de pago, perplexity.ai/settings/api) exportada ANTES de abrir claude:
+  #       echo 'export PERPLEXITY_API_KEY="pplx-..."' >> ~/.bashrc
+  #   - Uso: "con perplexity investiga las cifras de bajas en Stalingrado y dame las fuentes".
+  - repo: https://github.com/perplexityai/modelcontextprotocol
+    plugins: [perplexity]
+  # Composio (MIT): un solo conector para actuar en 1.000+ apps (Gmail, Slack, GitHub, Notion, Linear, Calendar...).
+  #   - Conecta cada app al primer uso con un link OAuth; no hay que pegar API keys. /composio-connect <app> para adelantarlo.
+  #   - Uso: "con composio crea un issue en GitHub con este bug", "resume mis correos de hoy".
+  #   - Ojo: le das permisos de escritura en tus cuentas; revisa cada acción antes de aprobarla.
+  - repo: https://github.com/ComposioHQ/composio-plugin-cc
+    plugins: [composio]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
