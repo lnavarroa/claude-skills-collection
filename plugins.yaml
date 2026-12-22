@@ -186,6 +186,17 @@ marketplaces:
   #   - Uso: "haz el plan de marketing de VendeHub", "revisa por qué no convierte esta landing".
   - repo: https://github.com/coreyhaines31/marketingskills
     plugins: [marketing-skills]
+  # anthropic-agent-skills (Anthropic, oficial): las skills de ejemplo y de documentos de Anthropic.
+  #   - document-skills: crear y editar Excel (xlsx), Word (docx), PowerPoint (pptx) y PDF de verdad, con fórmulas,
+  #     formato, tablas y formularios. Ojo: estas 4 tienen licencia propia (source-available), no MIT.
+  #   - example-skills: frontend-design (interfaces con diseño cuidado), canvas-design y algorithmic-art (arte y
+  #     pósters), theme-factory, brand-guidelines, doc-coauthoring (escribir documentos en conjunto),
+  #     internal-comms, mcp-builder (crear servidores MCP), webapp-testing (probar tu web con Playwright),
+  #     web-artifacts-builder, slack-gif-creator y skill-creator.
+  #   - claude-api: documentación del API y los SDK de Claude para programar apps con Claude.
+  #   - No se instalan academy-guide ni discernment-nudge (esta última agrega preguntas al final de cada respuesta).
+  - repo: https://github.com/anthropics/skills
+    plugins: [document-skills, example-skills, claude-api]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
