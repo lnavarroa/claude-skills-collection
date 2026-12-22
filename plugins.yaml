@@ -197,6 +197,15 @@ marketplaces:
   #   - No se instalan academy-guide ni discernment-nudge (esta última agrega preguntas al final de cada respuesta).
   - repo: https://github.com/anthropics/skills
     plugins: [document-skills, example-skills, claude-api]
+  # first-customer-finder (Daniel An, MIT): encuentra tus primeros clientes potenciales para una startup.
+  #   - Le das la URL de tu producto: define el cliente ideal (ICP), busca en discusiones públicas señales
+  #     reales de dolor, compra o cambio de herramienta, verifica cada fuente y puntúa cada prospecto (0–100).
+  #   - Entrega lista corta con link a la evidencia, canal sugerido, mensajes de primer contacto redactados,
+  #     plan de validación de 7 días y un informe HTML. Solo investiga: nunca envía mensajes.
+  #   - Modos: quick (5), standard (10), deep (20), design-partners, b2b, community. Tarda ~10–15 min.
+  #   - Uso: "encuentra 10 primeros clientes potenciales para https://vendehub.cl, modo b2b".
+  - repo: https://github.com/carolinacherry/claude-first-customer-finder-skill
+    plugins: [first-customer-finder]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
