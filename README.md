@@ -43,6 +43,15 @@ irm https://raw.githubusercontent.com/lnavarroa/claude-skills-collection/main/sc
 ```
 
 Desde el repo clonado: `bash scripts/setup.sh` o `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1`.
+
+`setup.sh` **instala lo que falta y actualiza lo que ya está**. Para instalar solo una entrada nueva, sin recorrer todo:
+
+```bash
+bash scripts/setup.sh --solo marketingskills      # parte del repo o del nombre
+bash scripts/setup.sh --solo find-skills          # skill de external/ o skills/: actualiza solo el marketplace propio
+```
+
+En Windows: `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -Solo marketingskills`.
 Para agregar algo de terceros, suma su repo a `plugins.yaml` (en `marketplaces:` si trae `.claude-plugin/marketplace.json`, en `skills:` si es un `SKILL.md` en la raíz, en `projects:` si es un proyecto que se abre con Claude Code) y haz push; en cada equipo, vuelve a correr el setup.
 
 ## 1. Como plugin de Claude Code (recomendado)

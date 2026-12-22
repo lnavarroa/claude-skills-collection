@@ -7,6 +7,9 @@
 # Opciones:
 #   --file RUTA|URL   usar otro plugins.yaml
 #   --no-update       solo agregar e instalar lo que falte, sin actualizar lo existente
+#   --solo NOMBRE     instalar o actualizar SOLO lo que coincida con NOMBRE (parte del repo o del nombre),
+#                     p. ej. --solo marketingskills, --solo career-ops. Si es una skill de la colección
+#                     (external/ o skills/), actualiza solo el marketplace propio. Mucho más rápido.
 #
 # Se puede correr las veces que quieras: lo que ya está instalado se actualiza.
 set -uo pipefail
@@ -15,12 +18,15 @@ DEFAULT_URL="https://raw.githubusercontent.com/lnavarroa/claude-skills-collectio
 export CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS="${CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS:-600000}"   # repos grandes
 SOURCE=""
 UPDATE=1
+SOLO=""
+OWN_REPO="lnavarroa/claude-skills-collection"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --file) SOURCE="${2:?falta la ruta tras --file}"; shift 2 ;;
     --no-update) UPDATE=0; shift ;;
-    -h|--help) sed -n '2,11p' "$0" 2>/dev/null | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --solo) SOLO="${2:?falta el nombre tras --solo}"; shift 2 ;;
+    -h|--help) sed -n '2,14p' "$0" 2>/dev/null | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Opción desconocida: $1" >&2; exit 2 ;;
   esac
 done
@@ -90,6 +96,22 @@ PARSED="$(printf '%s\n' "$YAML" | awk -v SEP="$SEP" '
   { inlist = "" }
   END { flush() }
 ')"
+# --solo: quedarse solo con las entradas que coinciden. Si no hay, buscar la skill en la colección propia.
+if [[ -n "$SOLO" ]]; then
+  pat="$(printf '%s' "$SOLO" | tr '[:upper:]' '[:lower:]')"
+  pat="${pat#https://github.com/}"; pat="${pat%.git}"; pat="${pat%/}"
+  FILTERED="$(printf '%s\n' "$PARSED" | awk -F"$SEP" -v p="$pat" 'index(tolower($2), p) || index(tolower($3), p)')"
+  # ¿es también una skill de la colección propia (external/ o skills/)? → actualizar el marketplace propio
+  root="$(cd "$(dirname "$SOURCE")" 2>/dev/null && pwd)"
+  if [[ -n "$root" && ( -d "$root/external/$SOLO" || -d "$root/skills/$SOLO" ) ]] || \
+     { [[ -n "$root" && -f "$root/external-skills.yaml" ]] && grep -v '^[[:space:]]*#' "$root/external-skills.yaml" | grep -qi -- "$pat"; }; then
+    echo "→ $SOLO es una skill de tu colección: actualizo el marketplace propio"
+    OWN="$(printf '%s\n' "$PARSED" | awk -F"$SEP" -v p="$OWN_REPO" 'tolower($2) == p')"
+    FILTERED="$(printf '%s\n%s\n' "$FILTERED" "$OWN" | awk 'NF && !seen[$0]++')"
+  fi
+  [[ -n "$FILTERED" ]] || { echo "✗ No encontré '$SOLO' en plugins.yaml ni en la colección"; exit 1; }
+  PARSED="$FILTERED"
+fi
 ENTRIES="$(printf '%s\n' "$PARSED" | grep '^M' || true)"
 CLONES="$(printf '%s\n' "$PARSED" | grep '^[SP]' || true)"
 TOOLS="$(printf '%s\n' "$PARSED" | grep '^T' || true)"
@@ -122,8 +144,17 @@ while IFS="$SEP" read -r _ repo _ sparse; do
 done <<< "$ENTRIES"
 
 if [[ $UPDATE -eq 1 ]]; then
-  echo "→ Actualizando catálogos"
-  claude plugin marketplace update </dev/null >/dev/null 2>&1 || echo "  ! alguna actualización falló; sigo con lo que hay"
+  if [[ -n "$SOLO" ]]; then
+    # solo los catálogos de lo elegido (rápido); sin nombre se actualizarían todos
+    while IFS="$SEP" read -r _ repo _ _; do
+      [[ -n "$repo" ]] || continue
+      n="$(marketplace_name "$repo")"
+      [[ -n "$n" ]] && { echo "→ Actualizando catálogo $n"; claude plugin marketplace update "$n" </dev/null >/dev/null 2>&1 || echo "  ! no se pudo actualizar $n"; }
+    done <<< "$ENTRIES"
+  else
+    echo "→ Actualizando catálogos"
+    claude plugin marketplace update </dev/null >/dev/null 2>&1 || echo "  ! alguna actualización falló; sigo con lo que hay"
+  fi
 fi
 
 # 4. Instalar (o actualizar) cada plugin.

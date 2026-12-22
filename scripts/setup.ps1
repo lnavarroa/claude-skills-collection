@@ -6,14 +6,19 @@
 # Opciones (solo al correrlo como archivo):
 #   -File RUTA|URL   usar otro plugins.yaml
 #   -NoUpdate        solo agregar e instalar lo que falte, sin actualizar lo existente
+#   -Solo NOMBRE     instalar o actualizar SOLO lo que coincida con NOMBRE (parte del repo o del nombre),
+#                    p. ej. -Solo marketingskills. Si es una skill de la coleccion (external/ o skills/),
+#                    actualiza solo el marketplace propio. Mucho mas rapido.
 #
 # Se puede correr las veces que quieras: lo que ya esta instalado se actualiza.
 # Compatible con Windows PowerShell 5.1 y PowerShell 7.
 
 param(
     [string]$File = "",
-    [switch]$NoUpdate
+    [switch]$NoUpdate,
+    [string]$Solo = ""
 )
+$OwnRepo = "lnavarroa/claude-skills-collection"
 
 $ErrorActionPreference = "Continue"
 $DefaultUrl = "https://raw.githubusercontent.com/lnavarroa/claude-skills-collection/main/plugins.yaml"
@@ -104,6 +109,28 @@ foreach ($raw in ($yaml -split "`r?`n")) {
 }
 if (($entries.Count + $skills.Count + $tools.Count) -eq 0) { Fail "No encontre marketplaces ni skills en $File" }
 
+# -Solo: quedarse solo con lo que coincide; si es una skill de la coleccion propia, sumar el marketplace propio.
+if ($Solo) {
+    $pat = ($Solo.ToLower() -replace '^https://github\.com/', '' -replace '\.git$', '' -replace '/$', '')
+    function Match-Solo($x) { return ($x.Repo.ToLower().Contains($pat) -or $x.Name.ToLower().Contains($pat)) }
+    $ownEntry = $entries | Where-Object { $_.Repo.ToLower() -eq $OwnRepo } | Select-Object -First 1
+    $entries = @($entries | Where-Object { Match-Solo $_ })
+    $skills = @($skills | Where-Object { Match-Solo $_ })
+    $tools = @($tools | Where-Object { Match-Solo $_ })
+    $root = if ($File -notmatch '^https?://') { Split-Path (Resolve-Path $File) -Parent } else { "" }
+    $inCollection = $false
+    if ($root) {
+        if ((Test-Path (Join-Path $root "external\$Solo")) -or (Test-Path (Join-Path $root "skills\$Solo"))) { $inCollection = $true }
+        $ext = Join-Path $root "external-skills.yaml"
+        if ((Test-Path $ext) -and (Get-Content $ext | Where-Object { $_ -notmatch '^\s*#' -and $_.ToLower().Contains($pat) })) { $inCollection = $true }
+    }
+    if ($inCollection -and $ownEntry -and -not ($entries | Where-Object { $_.Repo.ToLower() -eq $OwnRepo })) {
+        Write-Host "-> $Solo es una skill de tu coleccion: actualizo el marketplace propio"
+        $entries = @($entries) + $ownEntry
+    }
+    if (($entries.Count + $skills.Count + $tools.Count) -eq 0) { Fail "No encontre '$Solo' en plugins.yaml ni en la coleccion" }
+}
+
 function Get-MarketplaceName([string]$repo) {
     $r = Invoke-Claude @("plugin", "marketplace", "list", "--json")
     try { $list = $r.Out | ConvertFrom-Json } catch { return $null }
@@ -131,9 +158,19 @@ foreach ($e in $entries) {
 }
 
 if (-not $NoUpdate) {
-    Write-Host "-> Actualizando catalogos"
-    $r = Invoke-Claude @("plugin", "marketplace", "update")
-    if ($r.Code -ne 0) { Write-Host "   [!] alguna actualizacion fallo; sigo con lo que hay" -ForegroundColor Yellow }
+    if ($Solo) {
+        foreach ($e in $entries) {
+            $n = Get-MarketplaceName $e.Repo
+            if ($n) {
+                Write-Host "-> Actualizando catalogo $n"
+                if ((Invoke-Claude @("plugin", "marketplace", "update", $n)).Code -ne 0) { Write-Host "   [!] no se pudo actualizar $n" -ForegroundColor Yellow }
+            }
+        }
+    } else {
+        Write-Host "-> Actualizando catalogos"
+        $r = Invoke-Claude @("plugin", "marketplace", "update")
+        if ($r.Code -ne 0) { Write-Host "   [!] alguna actualizacion fallo; sigo con lo que hay" -ForegroundColor Yellow }
+    }
 }
 
 # 4. Instalar (o actualizar) cada plugin.
