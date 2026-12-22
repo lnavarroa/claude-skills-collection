@@ -382,3 +382,16 @@ tools:
     command: skills
     install: npm install -g skills
     install_windows: npm install -g skills
+  # TradingAgents (Tauric Research, Apache-2.0): agente de investigación financiera en la terminal (como Claude Code, pero de finanzas).
+  #   - Le preguntas por una empresa, un sector o el mercado y un agente principal coordina especialistas:
+  #     Equity Research, Macro Strategy, Quant Research (retornos, volatilidad, indicadores técnicos) y Risk Analysis.
+  #   - 16 skills propias: snapshot de empresa, DCF, valoración relativa, análisis técnico, macro, revisión de
+  #     cartera y de riesgo... Cada cifra lleva su fuente; /export guarda el informe en PDF.
+  #   - Solo investiga: NO ejecuta operaciones. Enfocado en acciones y macro (no en exchanges cripto como Bitget).
+  #   - Modelos: Tauric (API key en tauric.ai), o tu key de Anthropic/OpenAI/Google/DeepSeek, u Ollama local.
+  #   - Sus skills dependen de sus propias herramientas de datos: no funcionan dentro de Claude Code.
+  #   - Uso: tradingagents → "análisis técnico de NVDA" · Shift+Tab: modo plan.
+  - repo: https://github.com/TauricResearch/TradingAgents
+    command: tradingagents
+    install: npm install -g @tauric/tradingagents
+    install_windows: npm install -g @tauric/tradingagents
