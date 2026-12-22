@@ -206,6 +206,17 @@ marketplaces:
   #   - Uso: "encuentra 10 primeros clientes potenciales para https://vendehub.cl, modo b2b".
   - repo: https://github.com/carolinacherry/claude-first-customer-finder-skill
     plugins: [first-customer-finder]
+  # CLI-Anything (HKUDS, Apache-2.0): convierte cualquier programa con interfaz gráfica en una CLI para agentes.
+  #   - /cli-anything <ruta o repo de GitHub>: analiza el código del programa y genera una CLI con estado,
+  #     tests y su SKILL.md, para que Claude lo maneje sin clics (p. ej. GIMP, Audacity, Kdenlive, Blender).
+  #   - /cli-anything:refine, :test, :validate, :list para mejorar y revisar la CLI generada.
+  #   - Ya hay ~70 CLIs listas en su catálogo CLI-Hub (Blender, GIMP, Inkscape, Audacity, Kdenlive, Shotcut,
+  #     OBS, LibreOffice, draw.io, Obsidian, n8n, VideoCaptioner...): ver la skill cli-hub-meta-skill.
+  #   - Requiere Python 3.10+ y el programa real instalado (la CLI lo controla, no lo reemplaza).
+  #   - Uso: /cli-anything:cli-anything https://github.com/GNOME/gimp
+  - repo: https://github.com/HKUDS/CLI-Anything
+    plugins: [cli-anything]
+    sparse: [.claude-plugin, cli-anything-plugin]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.

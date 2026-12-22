@@ -39,3 +39,20 @@ skills:
   #     en vez de instalarla suelta, así queda en todos tus equipos.
   - url: https://github.com/vercel-labs/skills/tree/main/skills/find-skills
     category: externas
+  # OpenGame (nexu-io, Apache-2.0): crea, remezcla, prueba y publica juegos de navegador (2D, 3D y verticales 9:16)
+  #   con Claude Code. 25 plantillas jugables (carreras 3D, shooters voxel, plataformas...), pruebas automáticas
+  #   sin pantalla, portada y tráiler; publica en itch.io, CrazyGames, Telegram y otras, o exporta "playable ads".
+  #   - La skill es la entrada: guía la instalación del Studio local y su MCP. Sin el Studio no crea juegos.
+  #   - Studio (repo de ~460 MB con Git LFS, Node 22.18+), instalar a mano una vez:
+  #       git -c filter.lfs.smudge= -c filter.lfs.required=false clone --depth 1 https://github.com/nexu-io/opengame.git ~/claude-projects/opengame
+  #       cd ~/claude-projects/opengame && git lfs install --local --skip-smudge && npm ci && npm run build:studio && npm start
+  #   - Uso: "con opengame remezcla Neon Drift con estética de la Segunda Guerra".
+  #   - Ojo: varias funciones de medios usan su nube (OpenDesign Cloud) y pueden tener costo.
+  - url: https://github.com/nexu-io/opengame/tree/skills/skills/opengame
+    category: externas
+  # cli-hub-meta-skill (HKUDS CLI-Anything, Apache-2.0): catálogo CLI-Hub de ~70 CLIs listas para agentes.
+  #   - Claude busca en el catálogo una CLI para el programa que necesitas (Blender, GIMP, Audacity, Kdenlive,
+  #     OBS, LibreOffice, draw.io, Obsidian...) y la instala con: pip install cli-anything-hub && cli-hub install <nombre>.
+  #   - Uso: "¿hay una CLI para manejar Kdenlive? instálala y corta este video".
+  - url: https://github.com/HKUDS/CLI-Anything/tree/main/cli-hub-meta-skill
+    category: externas

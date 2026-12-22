@@ -26,6 +26,15 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "cli-hub-meta-skill": {
+    "url": "https://github.com/HKUDS/CLI-Anything/tree/main/cli-hub-meta-skill",
+    "repo": "HKUDS/CLI-Anything",
+    "ref": "main",
+    "path_in_repo": "cli-hub-meta-skill",
+    "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "find-skills": {
     "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
     "repo": "vercel-labs/skills",
@@ -104,6 +113,15 @@
     "ref": "main",
     "path_in_repo": "skills/newsletter-promo",
     "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "opengame": {
+    "url": "https://github.com/nexu-io/opengame/tree/skills/skills/opengame",
+    "repo": "nexu-io/opengame",
+    "ref": "skills",
+    "path_in_repo": "skills/opengame",
+    "commit": "f4beff78d0287705ce9acc9a4d405d41a0d2f35c",
     "category": "externas",
     "license": "LICENSE"
   },
