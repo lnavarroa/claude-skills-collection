@@ -174,6 +174,18 @@ marketplaces:
   - repo: https://github.com/career-ops-hq/career-ops
     plugins: [career-ops]
     sparse: [.claude-plugin]
+  # marketing-skills (Corey Haines, MIT): 53 skills de marketing para founders y marketers técnicos.
+  #   - Base: product-marketing crea .agents/product-marketing.md (producto, público, posicionamiento);
+  #     todas las demás lo leen primero. Conviene correrla una vez por producto (VendeHub, TokensLab, canal).
+  #   - Conversión: cro, signup, onboarding, popups, paywalls, pricing, offers, ab-testing.
+  #   - Textos: copywriting, copy-editing, emails, cold-email, sms, lead-magnets.
+  #   - SEO: seo-audit, ai-seo, programmatic-seo, schema, site-architecture, link-building, aso.
+  #   - Anuncios y redes: ads, ad-creative, social (posts, guiones cortos, calendario), video, influencer-marketing.
+  #   - Estrategia: marketing-plan (AARRR), launch, competitors, customer-research, referrals, churn-prevention,
+  #     marketing-council (consejo simulado: Seth Godin, Ogilvy, April Dunford...).
+  #   - Uso: "haz el plan de marketing de VendeHub", "revisa por qué no convierte esta landing".
+  - repo: https://github.com/coreyhaines31/marketingskills
+    plugins: [marketing-skills]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
