@@ -56,3 +56,10 @@ skills:
   #   - Uso: "¿hay una CLI para manejar Kdenlive? instálala y corta este video".
   - url: https://github.com/HKUDS/CLI-Anything/tree/main/cli-hub-meta-skill
     category: externas
+  # sprite-stacking (Daniel White, MIT): pixel art "falso 3D" que se puede girar, con la técnica sprite stacking.
+  #   - De cuatro vistas ortogonales (arriba, lado, frente, atrás) arma la tira de capas, la revisa y renderiza
+  #     un giro de 360° nítido para Canvas web, Godot, Unity o Phaser. Incluye visor y scripts en Python/JS.
+  #   - Librería relacionada: npm i ply2d (carga .glb, .obj, .vox, .aseprite y los dibuja en un canvas 2D).
+  #   - Uso: "haz un tanque Sherman en pixel art que gire, con sprite stacking".
+  - url: https://github.com/danielwh2/sprite-stacking/tree/main/skills/sprite-stacking
+    category: externas

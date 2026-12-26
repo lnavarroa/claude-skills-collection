@@ -39,6 +39,7 @@
         "./external/opengame",
         "./external/reel-export",
         "./external/reference-to-motion",
+        "./external/sprite-stacking",
         "./external/title-sequence-3d",
         "./external/voicestudio",
         "./external/vox-explainer"
@@ -76,6 +77,7 @@
         "./external/reel-export",
         "./external/reference-to-motion",
         "./external/skill-creator",
+        "./external/sprite-stacking",
         "./external/title-sequence-3d",
         "./external/voicestudio",
         "./external/vox-explainer",

@@ -152,6 +152,15 @@
     "category": "core",
     "license": "LICENSE.txt"
   },
+  "sprite-stacking": {
+    "url": "https://github.com/danielwh2/sprite-stacking/tree/main/skills/sprite-stacking",
+    "repo": "danielwh2/sprite-stacking",
+    "ref": "main",
+    "path_in_repo": "skills/sprite-stacking",
+    "commit": "ff25a42226608bbe260a7e44b9a68554c56145b4",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "title-sequence-3d": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
     "repo": "charlie947/motion-graphics-skills",
