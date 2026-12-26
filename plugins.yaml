@@ -241,6 +241,16 @@ marketplaces:
   #   - Ojo: le das permisos de escritura en tus cuentas; revisa cada acción antes de aprobarla.
   - repo: https://github.com/ComposioHQ/composio-plugin-cc
     plugins: [composio]
+  # Higgsfield (oficial, MIT): generación de imagen y video con IA + Virality Predictor, vía su CLI.
+  #   - Virality Predictor: puntúa un clip de hasta 15 s ANTES de publicarlo: virality score (0-100), hook score,
+  #     hold rate y "mapa cerebral" de atención. Ideal para probar los Shorts del canal. Requiere plan pagado de Higgsfield.
+  #   - 9 skills: higgsfield-generate (imagen/video/3D/audio, Marketing Studio y Virality Predictor), youtube-thumbnail,
+  #     faceless-video, video-explainer, brandkit, product-photoshoot, marketplace-cards, websites, soul-id.
+  #   - La skill instala sola el CLI (ver tools: higgsfield) y pide: higgsfield auth login.
+  #   - Generar imagen/video gasta créditos de Higgsfield; el Virality Predictor no usa créditos.
+  #   - Uso: "con higgsfield predice la viralidad de render/001-bastogne.mp4" (recortado a 15 s).
+  - repo: https://github.com/higgsfield-ai/skills
+    plugins: [higgsfield]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -395,3 +405,7 @@ tools:
     command: tradingagents
     install: npm install -g @tauric/tradingagents
     install_windows: npm install -g @tauric/tradingagents
+  # Higgsfield CLI (oficial): lo usan las skills de Higgsfield (ver marketplaces:). Login: higgsfield auth login.
+  - repo: https://github.com/higgsfield-ai/cli
+    command: higgsfield
+    install: curl -fsSL https://raw.githubusercontent.com/higgsfield-ai/cli/main/install.sh | sh
