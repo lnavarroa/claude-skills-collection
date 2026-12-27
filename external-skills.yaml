@@ -63,3 +63,15 @@ skills:
   #   - Uso: "haz un tanque Sherman en pixel art que gire, con sprite stacking".
   - url: https://github.com/danielwh2/sprite-stacking/tree/main/skills/sprite-stacking
     category: externas
+  # browser-use (Browser Use, MIT): skill para que Claude use el CLI browser-use: navegar, llenar formularios,
+  #   extraer datos y capturas, en navegador local o en la nube. Necesita el CLI (ver tools: en plugins.yaml).
+  #   - Vender como servicio (TokensLab): automatización de tareas web repetitivas (RPA con IA).
+  #   - A quién ofrecerlo: e-commerce y retail, estudios contables, logística, inmobiliarias, agencias de viaje.
+  - url: https://github.com/browser-use/browser-use/tree/main/skills/browser-use
+    category: externas
+  # docling (MIT): skill para convertir y entender documentos con Docling (CLI, SDK de Python, división para RAG).
+  #   Necesita el CLI docling (ver tools: en plugins.yaml).
+  #   - Vender como servicio (TokensLab): extracción de datos de documentos y chatbots sobre documentos (RAG).
+  #   - A quién ofrecerlo: estudios contables y jurídicos, aseguradoras, constructoras, clínicas, organismos públicos.
+  - url: https://github.com/docling-project/docling/tree/main/docling/.agents/skills/docling
+    category: externas

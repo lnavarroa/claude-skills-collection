@@ -251,6 +251,18 @@ marketplaces:
   #   - Uso: "con higgsfield predice la viralidad de render/001-bastogne.mp4" (recortado a 15 s).
   - repo: https://github.com/higgsfield-ai/skills
     plugins: [higgsfield]
+  # AutoClip (zhouxiaoka, MIT): alternativa open source a OpusClip; de un video largo, link o transmisión saca clips listos.
+  #   - Encuentra los mejores momentos, sigue a quien habla (reencuadre vertical), quema subtítulos, crea portadas
+  #     y títulos, y exporta para TikTok, Shorts, Reels y YouTube. Corre local; con Ollama/LM Studio + Whisper, sin costo de API.
+  #   - Plugin: skills autoclip y product-board + servidor MCP autoclip-mcp (uvx autoclip-mcp). Requiere Python 3.10+ y FFmpeg.
+  #   - En Linux la app completa va con Docker: git clone ... && docker compose up -d --build.
+  #   - Uso: "con autoclip saca 5 clips verticales de este podcast con subtítulos".
+  #   - Vender como servicio (TokensLab): "clips para redes" mensual: el cliente entrega sus videos largos y recibe
+  #     cada semana un paquete de Shorts/Reels con subtítulos, portadas y títulos. Costo casi cero por correr local.
+  #   - A quién ofrecerlo: podcasts y videopodcasts, coaches y consultores, academias y cursos online, inmobiliarias
+  #     (recorridos), clínicas y profesionales de salud (charlas), restaurantes, gimnasios, iglesias y streamers.
+  - repo: https://github.com/zhouxiaoka/autoclip
+    plugins: [autoclip]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -409,3 +421,65 @@ tools:
   - repo: https://github.com/higgsfield-ai/cli
     command: higgsfield
     install: curl -fsSL https://raw.githubusercontent.com/higgsfield-ai/cli/main/install.sh | sh
+  # faster-whisper (SYSTRAN, MIT): Whisper reimplementado con CTranslate2: hasta 4x más rápido y menos memoria.
+  #   - Es una librería de Python (transcripción, marcas de tiempo por palabra, detección de voz). Su CLI es
+  #     whisper-ctranslate2 (ver la entrada Whisper); la usan claude-shorts, AutoClip y ffmpeg-skill por debajo.
+  #   - Uso en código: from faster_whisper import WhisperModel; WhisperModel("small").transcribe("audio.mp3")
+  #   - Vender como servicio (TokensLab): transcripción y subtitulado (SRT/VTT) por minuto o por paquete,
+  #     actas de reuniones con resumen, o integrarlo en sistemas a medida (buscar dentro de grabaciones).
+  #   - A quién ofrecerlo: estudios jurídicos y notarías (audiencias, declaraciones), medios y periodistas,
+  #     universidades y colegios (clases grabadas), call centers, municipios (concejos), clínicas (dictados), productoras.
+  - repo: https://github.com/SYSTRAN/faster-whisper
+    command: whisper-ctranslate2
+    install: pipx install whisper-ctranslate2      # trae faster-whisper; librería sola: pip install faster-whisper
+    install_windows: pip install -U whisper-ctranslate2
+  # Browser Use (MIT): agentes de IA que usan el navegador como una persona: navegar, llenar formularios, extraer datos.
+  #   - CLI browser-use + librería de Python; navegador local o navegadores en la nube (cloud.browser-use.com, de pago).
+  #   - Su skill (external/browser-use) le enseña a Claude a usarlo. Parecido a agent-browser y Playwright.
+  #   - Uso: "con browser-use revisa los precios de estos 10 productos en MercadoLibre y armame una tabla".
+  #   - Vender como servicio (TokensLab): automatización de tareas web repetitivas (RPA con IA): cargar pedidos o
+  #     productos en portales, descargar facturas, monitorear precios de la competencia, postular a licitaciones.
+  #   - A quién ofrecerlo: pymes de e-commerce y retail (catálogos en marketplaces), estudios contables (portales
+  #     tributarios y bancos), corredoras y agencias de viaje (cotizar), empresas de logística, inmobiliarias (publicar en portales).
+  - repo: https://github.com/browser-use/browser-use
+    command: browser-use
+    install: uv tool install browser-use && browser-use install      # o: pipx install browser-use
+    install_windows: uv tool install browser-use
+  # Docling (IBM / LF AI, MIT): convierte PDF (también escaneados), Word, PowerPoint, Excel, HTML, imágenes y audio
+  #   a Markdown o JSON estructurado, respetando tablas, orden de lectura y fórmulas. Ideal para RAG.
+  #   - Más preciso que MarkItDown en PDFs complejos y tablas (usa modelos de layout); más pesado (baja modelos).
+  #   - Su skill (external/docling) le enseña a Claude el CLI, el SDK y la división en fragmentos para RAG.
+  #   - Uso: docling informe.pdf --to md   ·   "extrae las tablas de este PDF a Excel".
+  #   - Vender como servicio (TokensLab): digitalización y extracción de datos de documentos (facturas, contratos,
+  #     formularios) y bases de conocimiento / chatbots sobre los documentos de la empresa (RAG).
+  #   - A quién ofrecerlo: estudios contables y jurídicos, aseguradoras y corredoras (pólizas, siniestros),
+  #     constructoras (especificaciones técnicas), hospitales y clínicas (fichas), universidades, organismos públicos.
+  - repo: https://github.com/docling-project/docling
+    command: docling
+    install: pipx install docling
+    install_windows: pip install -U docling
+  # OpenHands (MIT): plataforma open source de agentes de programación (antes OpenDevin), con interfaz web y en tu equipo.
+  #   - Agentes que escriben y prueban código, revisan PRs y actualizan dependencias; puedes dejarlos trabajando.
+  #   - Instalar: npm install -g @openhands/agent-canvas && agent-canvas (Node 24+ y uv). Sin sandbox el agente
+  #     tiene acceso total a tus archivos: mejor con Docker. Usa tu propia API key (Anthropic, OpenAI u otro).
+  #   - Vender como servicio (TokensLab): desarrollo acelerado con agentes y mantenimiento de software como
+  #     suscripción (actualizar dependencias, corregir bugs, revisar PRs), o instalarles agentes internos.
+  #   - A quién ofrecerlo: startups y pymes con software propio sin equipo de TI grande, agencias web y de
+  #     marketing, empresas con sistemas antiguos (PHP/Laravel) que hay que mantener, software factories.
+  - repo: https://github.com/OpenHands/OpenHands
+    command: agent-canvas
+    install: npm install -g @openhands/agent-canvas
+    install_windows: npm install -g @openhands/agent-canvas
+  # Hermes Agent (Nous Research, MIT): agente de IA personal que se mejora solo: recuerda tus preferencias,
+  #   busca en conversaciones pasadas y convierte tareas complejas en skills reutilizables.
+  #   - CLI, app de escritorio y móvil; corre en tu laptop o un servidor y lo sigues desde el teléfono
+  #     (Telegram, WhatsApp, Discord...). Cualquier modelo: OpenRouter, OpenAI, Anthropic, Ollama local, etc.
+  #   - Comando: hermes. Tiene su propio catálogo de skills (optional-skills/).
+  #   - Vender como servicio (TokensLab): "asistente de IA para tu negocio" instalado y configurado en el servidor
+  #     del cliente, conectado a WhatsApp/Telegram, con skills a medida (atención, agenda, reportes) y mantención mensual.
+  #   - A quién ofrecerlo: pymes de servicios (talleres, peluquerías, clínicas dentales, veterinarias) para atender
+  #     y agendar por WhatsApp, corredores de propiedades, emprendedores sin equipo administrativo, ejecutivos.
+  - repo: https://github.com/NousResearch/hermes-agent
+    command: hermes
+    install: curl -fsSL https://hermesagent.com/install.sh | bash
+    install_windows: iex (irm https://hermesagent.com/install.ps1)

@@ -13,7 +13,7 @@ from pathlib import Path
 try:
     import yaml
 except ImportError:  # pragma: no cover
-    sys.exit("Falta PyYAML: pip install pyyaml")
+    sys.exit("Falta PyYAML. Debian/Ubuntu: sudo apt install python3-yaml · Windows/otros: pip install pyyaml")
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
