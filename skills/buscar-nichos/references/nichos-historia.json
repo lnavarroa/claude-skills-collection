@@ -1,0 +1,29 @@
+{
+  "_nota": "Subnichos de historia en inglés (ronda 2, dic-2026). La ronda 1 mostró 'history explained' (en) como el nicho más rentable y abierto. RPM: Education & Science salvo aviación/autos (Transport) e historia de empresas (Business & Finance).",
+  "factor_idioma": {
+    "en": 1.0,
+    "es": 0.3
+  },
+  "nichos": [
+    {"clave": "hist-tecnologia", "nombre": "Historia de la tecnología", "categoria": "Education & Science", "rpm_ref": 10.22,
+     "queries": {"en": "history of technology explained", "es": "historia de la tecnología"}},
+    {"clave": "hist-computacion", "nombre": "Historia de la computación", "categoria": "Education & Science", "rpm_ref": 10.22,
+     "queries": {"en": "history of computers", "es": "historia de la computación"}},
+    {"clave": "desastres-ingenieria", "nombre": "Desastres de ingeniería", "categoria": "Education & Science", "rpm_ref": 10.22,
+     "queries": {"en": "engineering disasters explained", "es": "desastres de ingeniería explicados"}},
+    {"clave": "ingenieria-antigua", "nombre": "Ingeniería antigua", "categoria": "Education & Science", "rpm_ref": 10.22,
+     "queries": {"en": "ancient engineering explained", "es": "ingeniería antigua"}},
+    {"clave": "megaproyectos", "nombre": "Megaproyectos", "categoria": "Education & Science", "rpm_ref": 10.22,
+     "queries": {"en": "megaprojects history", "es": "megaproyectos historia"}},
+    {"clave": "hist-empresas", "nombre": "Historia de empresas", "categoria": "Business & Finance", "rpm_ref": 2.01,
+     "queries": {"en": "company history documentary", "es": "historia de empresas documental"}},
+    {"clave": "hist-aviacion", "nombre": "Historia de la aviación", "categoria": "Transport", "rpm_ref": 5.69,
+     "queries": {"en": "aviation history", "es": "historia de la aviación"}},
+    {"clave": "hist-autos", "nombre": "Historia de los autos", "categoria": "Transport", "rpm_ref": 5.69,
+     "queries": {"en": "car history documentary", "es": "historia del automóvil"}},
+    {"clave": "ww2", "nombre": "Segunda Guerra Mundial (referencia)", "categoria": "Education & Science", "rpm_ref": 10.22,
+     "queries": {"en": "ww2 history explained", "es": "segunda guerra mundial explicada"}},
+    {"clave": "hist-antigua", "nombre": "Historia antigua (referencia)", "categoria": "Education & Science", "rpm_ref": 10.22,
+     "queries": {"en": "ancient history explained", "es": "historia antigua explicada"}}
+  ]
+}

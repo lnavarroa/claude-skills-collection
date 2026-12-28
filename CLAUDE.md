@@ -20,6 +20,9 @@ Colección personal de skills (formato Agent Skills) de Luis. El mismo `skills/<
 - Toda skill declara `metadata.category` (una clave de `collection.json`) y `metadata.version`.
 - Documentación y skills en español salvo que la skill lo requiera.
 - Para crear una skill, sigue `skills/crear-skill/SKILL.md`.
+- Al agregar algo de terceros (`plugins.yaml` o `external-skills.yaml`), el comentario explica en español qué hace, uso, requisitos y advertencias, y además dos líneas aparte:
+  - `Vender como servicio (TokensLab): ...` — cómo se podría usar para vender un servicio.
+  - `A quién ofrecerlo: ...` — qué tipos de negocio serían clientes.
 
 ## Antes de cada commit
 

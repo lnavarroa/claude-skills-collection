@@ -75,3 +75,24 @@ skills:
   #   - A quién ofrecerlo: estudios contables y jurídicos, aseguradoras, constructoras, clínicas, organismos públicos.
   - url: https://github.com/docling-project/docling/tree/main/docling/.agents/skills/docling
     category: externas
+  # web-design-guidelines (Vercel, MIT): revisa el código de tu interfaz contra las Web Interface Guidelines de
+  #   Vercel: accesibilidad, foco y teclado, formularios, animaciones, tipografía, imágenes, rendimiento, modo oscuro.
+  #   Descarga las reglas actualizadas en cada uso y devuelve hallazgos como archivo:línea.
+  #   - Uso: "revisa mi UI", "audita la accesibilidad de src/app/**".
+  #   - Vender como servicio (TokensLab): auditoría de calidad y accesibilidad web con informe y corrección de los
+  #     problemas encontrados; también como checklist interno antes de entregar cada sitio.
+  #   - A quién ofrecerlo: tiendas online, organismos públicos y municipios, universidades y colegios, bancos y
+  #     aseguradoras (exigencias de accesibilidad), clínicas, y agencias web que quieren subcontratar QA.
+  - url: https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
+    category: externas
+  # video-lens (kar2phi, MIT): resume un video de YouTube en un informe HTML: resumen ejecutivo, idea clave, puntos
+  #   con análisis, índice con marcas de tiempo y reproductor incrustado. Lo abre en http://localhost:8765/.
+  #   - Solo videos con subtítulos (si no, usa Whisper local como respaldo). Soporta videos en otros idiomas.
+  #   - Requiere: pip install --user --break-system-packages youtube-transcript-api yt-dlp (o con pipx/venv).
+  #   - Uso: /video-lens https://www.youtube.com/watch?v=... — útil para investigar videos del canal de guerras mundiales.
+  #   - Vender como servicio (TokensLab): resúmenes e informes de videos, webinars y charlas (inteligencia de
+  #     competencia, monitoreo de lo que publican en YouTube, fichas de estudio).
+  #   - A quién ofrecerlo: agencias de marketing, consultoras, equipos de ventas, medios y periodistas, universidades
+  #     y preuniversitarios, y empresas que hacen capacitaciones en video.
+  - url: https://github.com/kar2phi/video-lens/tree/main/skills/video-lens
+    category: externas

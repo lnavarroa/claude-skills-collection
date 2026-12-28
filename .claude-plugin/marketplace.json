@@ -43,8 +43,10 @@
         "./external/reference-to-motion",
         "./external/sprite-stacking",
         "./external/title-sequence-3d",
+        "./external/video-lens",
         "./external/voicestudio",
-        "./external/vox-explainer"
+        "./external/vox-explainer",
+        "./external/web-design-guidelines"
       ]
     },
     {
@@ -83,8 +85,10 @@
         "./external/skill-creator",
         "./external/sprite-stacking",
         "./external/title-sequence-3d",
+        "./external/video-lens",
         "./external/voicestudio",
         "./external/vox-explainer",
+        "./external/web-design-guidelines",
         "./skills/buscar-nichos",
         "./skills/crear-skill"
       ]

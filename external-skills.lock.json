@@ -188,6 +188,15 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "video-lens": {
+    "url": "https://github.com/kar2phi/video-lens/tree/main/skills/video-lens",
+    "repo": "kar2phi/video-lens",
+    "ref": "main",
+    "path_in_repo": "skills/video-lens",
+    "commit": "f7e56e5138e1e28fb2d7ddbe6fd279f59b27ef43",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "voicestudio": {
     "url": "https://github.com/debpalash/voicestudio/tree/main/skills/voicestudio",
     "repo": "debpalash/voicestudio",
@@ -205,5 +214,14 @@
     "commit": "229022ebca76972e119e36ada23a1648d51665ab",
     "category": "externas",
     "license": "LICENSE"
+  },
+  "web-design-guidelines": {
+    "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path_in_repo": "skills/web-design-guidelines",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "category": "externas",
+    "license": null
   }
 }

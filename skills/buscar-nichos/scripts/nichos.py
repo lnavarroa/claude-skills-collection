@@ -8,7 +8,7 @@ Uso:
   python3 nichos.py                          # nichos por defecto (references/nichos.json)
   python3 nichos.py --nichos mis.json        # otra lista de nichos
   python3 nichos.py --solo ia-tecnologia,ciencia --n 20
-  python3 nichos.py --recientes              # videos más nuevos en vez de los más relevantes
+  python3 nichos.py --recientes              # solo videos de los últimos 180 días (--dias para cambiarlo)
   python3 nichos.py --reusar                 # no vuelve a descargar lo que ya está en --out
 
 Salida: tabla en pantalla + <out>/resumen.csv + <out>/resumen.md + JSON crudo por búsqueda.
@@ -35,11 +35,10 @@ SMALL_CHANNEL_SUBS = 100_000     # "canal chico" para medir si se puede entrar
 SHORTS_RPM_FACTOR = 0.08         # un Short paga ~3-14% de un video largo por vista (AIR, 274 canales)
 
 
-def run_search(query: str, n: int, recientes: bool, timeout: int) -> list[dict]:
-    """Devuelve la metadata completa de los primeros n resultados de la búsqueda."""
-    prefix = "ytsearchdate" if recientes else "ytsearch"
+def run_search(query: str, n: int, timeout: int) -> list[dict]:
+    """Devuelve la metadata completa de los primeros n resultados de la búsqueda (orden: relevancia)."""
     cmd = ["yt-dlp", "-j", "--skip-download", "--no-warnings", "--ignore-errors",
-           "--no-playlist", f"{prefix}{n}:{query}"]
+           "--no-playlist", f"ytsearch{n}:{query}"]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     videos = []
     for line in proc.stdout.splitlines():
@@ -141,7 +140,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--solo", help="claves de nichos separadas por coma")
     ap.add_argument("--idiomas", default="en,es", help="idiomas a medir (claves de 'queries' en el JSON)")
     ap.add_argument("--n", type=int, default=30, help="videos por búsqueda (default 30)")
-    ap.add_argument("--recientes", action="store_true", help="ordenar la búsqueda por fecha (ytsearchdate)")
+    ap.add_argument("--recientes", action="store_true",
+                    help="medir solo videos subidos en los últimos --dias (busca 3×N resultados y filtra por fecha)")
+    ap.add_argument("--dias", type=int, default=180, help="ventana de --recientes en días (default 180)")
     ap.add_argument("--workers", type=int, default=4, help="búsquedas en paralelo (default 4)")
     ap.add_argument("--timeout", type=int, default=600, help="segundos máximos por búsqueda")
     ap.add_argument("--out", type=Path, default=Path("nichos-resultados"), help="carpeta de salida")
@@ -176,17 +177,28 @@ def main(argv: list[str]) -> int:
     if not jobs:
         print("✗ No hay búsquedas que hacer (revisa --solo / --idiomas).", file=sys.stderr)
         return 1
-    print(f"{len(jobs)} búsquedas × {args.n} videos{' (recientes)' if args.recientes else ''}. "
+    fetch_n = args.n * 3 if args.recientes else args.n
+    print(f"{len(jobs)} búsquedas × {fetch_n} videos"
+          f"{f' (se analizan solo los de los últimos {args.dias} días)' if args.recientes else ''}. "
           f"Esto puede tardar varios minutos…", flush=True)
+    cutoff = date.today().toordinal() - args.dias
+
+    def recent(v: dict) -> bool:
+        try:
+            return datetime.strptime(v.get("upload_date") or "", "%Y%m%d").date().toordinal() >= cutoff
+        except ValueError:
+            return False
 
     def work(job):
         n, lang, q = job
-        f = raw_dir / f"{n['clave']}-{lang}{'-recientes' if args.recientes else ''}.json"
+        f = raw_dir / f"{n['clave']}-{lang}-{fetch_n}.json"
         if args.reusar and f.exists():
             vids = json.loads(f.read_text(encoding="utf-8"))
         else:
-            vids = [slim(v) for v in run_search(q, args.n, args.recientes, args.timeout)]
+            vids = [slim(v) for v in run_search(q, fetch_n, args.timeout)]
             f.write_text(json.dumps(vids, ensure_ascii=False, indent=1), encoding="utf-8")
+        if args.recientes:
+            vids = [v for v in vids if recent(v)]
         return job, vids
 
     rows = []
@@ -205,6 +217,13 @@ def main(argv: list[str]) -> int:
                          "busqueda": q, "rpm_ref": rpm, "factor_idioma": factor, **m})
             print(f"  ✓ {n['clave']} [{lang}] {m.get('videos', 0)} videos", flush=True)
 
+    if not rows:
+        print(f"\n✗ Fallaron las {len(jobs)} búsquedas; no escribo resumen. Revisa el error de arriba "
+              "y prueba actualizar yt-dlp (pipx upgrade yt-dlp).", file=sys.stderr)
+        return 1
+    if len(rows) < len(jobs):
+        print(f"\n! {len(jobs) - len(rows)} de {len(jobs)} búsquedas fallaron; el resumen incluye solo las demás.")
+
     rows.sort(key=lambda r: (r.get("usd_mes_por_video_aprox") or 0), reverse=True)
 
     cols = ["nicho", "idioma", "videos", "vistas_mediana", "vistas_dia_mediana", "subs_mediana",
@@ -215,12 +234,12 @@ def main(argv: list[str]) -> int:
         w.writeheader()
         w.writerows(rows)
 
-    head = ["Nicho", "Idioma", "Vistas (mediana)", "Vistas/día", "Subs canal", "Vistas/sub",
+    head = ["Nicho", "Idioma", "Videos", "Vistas (mediana)", "Vistas/día", "Subs canal", "Vistas/sub",
             "% canales <100k", "Chicos ≥100k vistas", "% Shorts", "RPM ref", "USD/mes/video*"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in rows:
         lines.append("| " + " | ".join([
-            r["nombre"], r["idioma"], fmt_num(r.get("vistas_mediana")), fmt_num(r.get("vistas_dia_mediana")),
+            r["nombre"], r["idioma"], str(r.get("videos", 0)), fmt_num(r.get("vistas_mediana")), fmt_num(r.get("vistas_dia_mediana")),
             fmt_num(r.get("subs_mediana")), fmt_num(r.get("vistas_por_sub_mediana")),
             f"{r.get('pct_canales_chicos', '-')}%", str(r.get("chicos_con_100k", "-")),
             f"{r.get('pct_shorts', '-')}%", f"${r['rpm_ref']}" if r.get("rpm_ref") else "-",

@@ -3,7 +3,7 @@ name: buscar-nichos
 description: Busca y compara nichos de contenido para YouTube midiendo visualizaciones reales con yt-dlp (vistas por día, tamaño de los canales, peso de los Shorts) y cruzándolas con cuánto paga cada nicho y cada idioma. Úsala cuando el usuario pregunte qué nicho elegir para monetizar, qué temas tienen más visualizaciones, si un nicho está saturado o si conviene publicar en inglés o en español.
 metadata:
   category: negocio
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Buscar nichos para monetizar en YouTube
@@ -35,11 +35,15 @@ Desde la carpeta de la skill (o con la ruta completa al script):
 python3 scripts/nichos.py                         # todos los nichos, 30 videos por búsqueda
 python3 scripts/nichos.py --solo ciencia,autos    # solo algunos
 python3 scripts/nichos.py --nichos mis-nichos.json --out resultados-diciembre
-python3 scripts/nichos.py --recientes             # videos más nuevos: mide la demanda actual
+python3 scripts/nichos.py --recientes             # solo videos de los últimos 180 días: demanda actual
+python3 scripts/nichos.py --recientes --dias 90   # ventana más corta
 python3 scripts/nichos.py --reusar                # vuelve a calcular sin descargar de nuevo
 ```
 
-Tarda varios minutos (lee la metadata de cada video). Deja `resumen.md`, `resumen.csv` y el JSON crudo en la carpeta `--out`.
+Tarda varios minutos (lee la metadata de cada video). Con `--recientes` busca el triple de resultados y se queda
+con los subidos dentro de la ventana; YouTube ya no permite ordenar la búsqueda por fecha, por eso se filtra aquí.
+Mira la columna **Videos**: si un nicho queda con menos de ~8 videos recientes, su fila es poco confiable
+(o el nicho tiene poca producción nueva, lo que también es información). Deja `resumen.md`, `resumen.csv` y el JSON crudo en la carpeta `--out`.
 
 ## 4. Interpretar
 

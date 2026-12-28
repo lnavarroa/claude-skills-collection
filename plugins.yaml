@@ -184,6 +184,11 @@ marketplaces:
   #   - Estrategia: marketing-plan (AARRR), launch, competitors, customer-research, referrals, churn-prevention,
   #     marketing-council (consejo simulado: Seth Godin, Ogilvy, April Dunford...).
   #   - Uso: "haz el plan de marketing de VendeHub", "revisa por qué no convierte esta landing".
+  #   - Ya incluye seo-audit, ai-seo (aparecer en ChatGPT, Perplexity y Google AI), content-strategy y pricing.
+  #   - Vender como servicio (TokensLab): auditoría SEO + "SEO para IA" con informe y plan de 90 días; estrategia y
+  #     calendario de contenidos mensual; asesoría de precios y planes para productos por suscripción.
+  #   - A quién ofrecerlo: pymes con sitio web, tiendas online, SaaS y startups, clínicas y consultas, estudios
+  #     de abogados y contadores, inmobiliarias, colegios y academias, restaurantes y hoteles.
   - repo: https://github.com/coreyhaines31/marketingskills
     plugins: [marketing-skills]
   # anthropic-agent-skills (Anthropic, oficial): las skills de ejemplo y de documentos de Anthropic.
@@ -195,6 +200,10 @@ marketplaces:
   #     web-artifacts-builder, slack-gif-creator y skill-creator.
   #   - claude-api: documentación del API y los SDK de Claude para programar apps con Claude.
   #   - No se instalan academy-guide ni discernment-nudge (esta última agrega preguntas al final de cada respuesta).
+  #   - Vender como servicio (TokensLab): canvas-design para pósters, flyers y piezas gráficas; document-skills para
+  #     informes, presentaciones y planillas automáticas (cotizaciones, reportes mensuales) a partir de los datos del cliente.
+  #   - A quién ofrecerlo: restaurantes, eventos y productoras, tiendas y emprendimientos, inmobiliarias, colegios,
+  #     iglesias y ONG (afiches); pymes, constructoras y estudios contables (documentos y reportes).
   - repo: https://github.com/anthropics/skills
     plugins: [document-skills, example-skills, claude-api]
   # first-customer-finder (Daniel An, MIT): encuentra tus primeros clientes potenciales para una startup.
@@ -263,6 +272,19 @@ marketplaces:
   #     (recorridos), clínicas y profesionales de salud (charlas), restaurantes, gimnasios, iglesias y streamers.
   - repo: https://github.com/zhouxiaoka/autoclip
     plugins: [autoclip]
+  # uizze / anti-ui-slop (UIZZE, MIT): evita que Claude entregue interfaces "genéricas de IA" (degradados morados,
+  #   tarjetas iguales, textos de relleno). Antes de diseñar lee el brief, los componentes y el design system del
+  #   proyecto, y al final aplica una revisión obligatoria con puntaje "UI Slop Score".
+  #   - Sirve para web e iOS: diseñar, rediseñar, criticar o revisar una pantalla antes de publicar.
+  #   - Funciona sin cuenta ni API key; el MCP de UIZZE (800.000+ pantallas reales de referencia) es opcional y pagado.
+  #   - Uso: "usa anti-ui-slop en la página de precios de VendeHub". Complementa a taste-skill y frontend-design.
+  #   - Vender como servicio (TokensLab): rediseño y "auditoría de UI" de sitios y apps que se ven hechos con IA o con
+  #     plantilla, con informe de puntaje antes/después; también como control de calidad en cada sitio que entregue VendeHub.
+  #   - A quién ofrecerlo: startups y SaaS, tiendas online, agencias web que usan IA, emprendimientos con landing hecha
+  #     en Wix/Lovable/v0, clínicas, inmobiliarias y estudios profesionales que quieren verse confiables.
+  - repo: https://github.com/uizze/uizze
+    plugins: [uizze]
+    sparse: [.claude-plugin, skills]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -305,6 +327,19 @@ skills:
   #     AdaptlyPost (github.com/adaptlypost/agent) y SocialKit (app.socialk.it/core/mcp).
   - repo: https://github.com/Upload-Post/upload-post-skill
     name: upload-post
+  # video-use (Browser Use, MIT): editor de video conversacional: dejas el material crudo en una carpeta, abres
+  #   Claude Code ahí y pides "edita esto en un video de lanzamiento"; devuelve edit/final.mp4.
+  #   - Transcribe, elige tomas, corta muletillas y silencios, corrige color, agrega animaciones y quema subtítulos.
+  #     Sirve para talking heads, montajes, tutoriales, viajes y entrevistas. Guarda memoria del proyecto en project.md.
+  #   - Requiere ffmpeg, Python con uv (o pip install -e .) y una API key de ElevenLabs (transcripción Scribe, de pago)
+  #     en el archivo .env del repo. Trabaja sobre texto (transcripción), no sobre frames, así que gasta pocos tokens.
+  #   - Uso: cd ~/videos/mi-proyecto && claude → "edita estas tomas en un video de 60 s con subtítulos".
+  #   - Vender como servicio (TokensLab): edición de video "por encargo" con entrega rápida: el cliente sube sus tomas
+  #     crudas y recibe el video final editado y subtitulado; plan mensual con X videos.
+  #   - A quién ofrecerlo: creadores de contenido y youtubers, coaches y profesores con cursos online, inmobiliarias
+  #     (recorridos), marcas y tiendas (videos de producto), productoras de eventos y matrimonios, iglesias y ONG.
+  - repo: https://github.com/browser-use/video-use
+    post_install: uv sync && cp -n .env.example .env
 
 projects:
   # OpenMontage (AGPL-3.0): estudio de producción de video con agentes. No es una skill instalable:
