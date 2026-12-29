@@ -38,6 +38,10 @@ marketplaces:
   #   - Incluye crear-skill (crear skills con las convenciones de este repo) y skill-creator
   #     (Anthropic: crear, evaluar y mejorar skills).
   #   - Uso: /all:crear-skill, o pedir "crea una skill para X".
+  #   - Vender como servicio (TokensLab): la colección entera como "kit de IA" llave en mano: instalar y configurar
+  #     Claude Code con estas skills en los equipos de un cliente, con capacitación y soporte mensual.
+  #   - A quién ofrecerlo: pymes y agencias que quieren adoptar IA, software factories, equipos de marketing y
+  #     contenido, colegios técnicos y universidades.
   - repo: https://github.com/lnavarroa/claude-skills-collection
     plugins: [all]
   # lemo-opuscar (lemomo-ai, MIT + CC-BY-NC-4.0): cortometrajes hechos 100 % con código en 99 estilos.
@@ -47,6 +51,10 @@ marketplaces:
   #   - Uso: "hazme un video corto en estilo acuarela sobre X", "¿qué estilos de película hay?".
   #   - La primera vez descarga su biblioteca en ~/lemo-opuscar e instala dependencias (varios minutos).
   #   - Requiere Node, ffmpeg y Python. Ojo: la parte CC-BY-NC no permite uso comercial.
+  #   - Vender como servicio (TokensLab): cortometrajes y piezas cinematográficas hechas con código para campañas,
+  #     lanzamientos y redes (ojo: parte del contenido es CC-BY-NC, revisa qué se puede usar comercialmente).
+  #   - A quién ofrecerlo: marcas y agencias creativas, productoras, festivales y eventos, ONG con campañas de
+  #     impacto.
   - repo: https://github.com/lemomo-ai/lemo-opuscar
     plugins: [lemo-opuscar]
   # gstack (Garry Tan, MIT): kit de flujo de trabajo de ingeniería para Claude Code (60+ skills).
@@ -56,6 +64,10 @@ marketplaces:
   #   - Agrega hooks globales en ~/.claude/settings.json (bloqueo de comandos destructivos, entre otros).
   #   - Este plugin solo prepara la instalación: tras instalarlo, en cada equipo ejecutar /gstack:gstack-setup.
   #   - Requiere Bun 1.4+ y git. Se solapa con ECC: conviene usar uno de los dos.
+  #   - Vender como servicio (TokensLab): desarrollo de software ágil con IA siguiendo un flujo profesional
+  #     (planificación, revisión, QA, despliegue): MVPs y productos a medida en menos tiempo.
+  #   - A quién ofrecerlo: startups en etapa temprana, emprendedores con una idea de app, pymes que necesitan sistemas
+  #     internos, agencias que subcontratan.
   - repo: https://github.com/garrytan/gstack
     plugins: [gstack]
   # pixelfx (Patch, MIT): efectos y animaciones de pixel art hechos con código.
@@ -64,6 +76,10 @@ marketplaces:
   #   - Crea efectos nuevos con un ciclo borrador → render → revisión → ajuste.
   #   - Uso: "hazme un frost nova para mi mago", "exporta los efectos de fuego para Godot".
   #   - Requiere Node 18+; ffmpeg opcional (vistas previas GIF/MP4).
+  #   - Vender como servicio (TokensLab): efectos y animaciones pixel art para juegos, sitios y redes (loaders,
+  #     explosiones, transiciones, mascotas).
+  #   - A quién ofrecerlo: estudios indie y desarrolladores de juegos, marcas con estética retro, streamers y
+  #     creadores, apps móviles.
   - repo: https://github.com/patch-gg/pixelfx
     plugins: [pixelfx]
   # ECC (Affaan Mustafa, MIT): sistema de trabajo de ingeniería completo para Claude Code.
@@ -72,6 +88,10 @@ marketplaces:
   #   - Hooks de calidad y seguridad (perfil minimal / standard / strict), memoria y aprendizaje continuo.
   #   - Ojo: es muy grande y se solapa con gstack (ambos traen review, QA y hooks); conviene usar uno de los dos.
   #   - Requiere Node 18+ y git. Alternativa oficial con asistente: npx ecc-universal@latest setup
+  #   - Vender como servicio (TokensLab): desarrollo y mantenimiento de software con un sistema de ingeniería completo
+  #     (seguridad, tests, revisiones), entregando proyectos más robustos.
+  #   - A quién ofrecerlo: software factories, startups con producto en producción, empresas con sistemas críticos,
+  #     fintech y e-commerce.
   - repo: https://github.com/affaan-m/ECC
     plugins: [ecc]
   # FFmpeg skill (kajisho5, MIT): edición de video y audio con FFmpeg sin escribir comandos.
@@ -80,6 +100,10 @@ marketplaces:
   #   - Uso: "toma interview.mp4, deja 0:45–1:20 y 5:00–5:25 y hazlo un Reel de 60 s".
   #   - Requiere FFmpeg y Python 3.10+; subtítulos desde voz: pip install faster-whisper.
   #   - Diagnóstico: npx ffmpeg-skill doctor
+  #   - Vender como servicio (TokensLab): edición y conversión de video/audio por lotes: recortes, formatos para cada
+  #     red, subtítulos quemados, compresión y miniaturas.
+  #   - A quién ofrecerlo: creadores de contenido, productoras, academias online, agencias de redes y empresas con
+  #     archivo de videos.
   - repo: https://github.com/kajisho5/ffmpeg-skill
     plugins: [ffmpeg-skill]
     sparse: [.claude-plugin]
@@ -88,6 +112,10 @@ marketplaces:
   #     rehacer un video existente (reverse-any-video) y portar proyectos de Remotion.
   #   - Uso: "con /hyperframes crea una intro de producto de 10 s con título, video de fondo y música".
   #   - Usa su CLI con npx (Node); el repo pesa ~350 MB, por eso se baja solo .claude-plugin y skills.
+  #   - Vender como servicio (TokensLab): videos de marketing creados como HTML y renderizados a MP4: anuncios, promos
+  #     y videos de producto con plantillas reutilizables y bajo costo.
+  #   - A quién ofrecerlo: e-commerce y clientes de VendeHub, startups y SaaS, agencias de publicidad, inmobiliarias y
+  #     restaurantes.
   - repo: https://github.com/heygen-com/hyperframes
     plugins: [hyperframes]
     sparse: [.claude-plugin, skills]
@@ -100,6 +128,10 @@ marketplaces:
   #     founder-plan (junta todo en un plan de negocio con veredicto: Rentable / Aún no / Incompleto).
   #   - Uso: "valida mi idea de negocio de X", o una por una empezando por founder-board.
   #   - Requiere Python 3.8+; sin API keys ni pip install.
+  #   - Vender como servicio (TokensLab): validación de ideas de negocio antes de invertir: investigación de mercado,
+  #     cliente ideal, precios y plan de lanzamiento, en formato consultoría.
+  #   - A quién ofrecerlo: emprendedores, incubadoras y aceleradoras (Start-Up Chile, Corfo), pymes que lanzan una
+  #     línea nueva, estudiantes de emprendimiento.
   - repo: https://github.com/Jakeschincariol/founder-skill
     plugins: [founder-skill]
   # Remotion (oficial, plugin MIT): crear videos programáticos con React.
@@ -110,6 +142,10 @@ marketplaces:
   #   - Lo usan por debajo claude-shorts y OpenMontage; requiere Node.
   #   - Ojo: la librería Remotion es gratis para personas y empresas de hasta 3 personas;
   #     empresas más grandes necesitan licencia (ver remotion-license).
+  #   - Vender como servicio (TokensLab): videos programáticos y personalizados en serie: videos con datos de cada
+  #     cliente, reportes animados, promos con plantilla y subtítulos.
+  #   - A quién ofrecerlo: e-commerce, fintech y bancos (resúmenes personalizados), agencias de marketing, medios,
+  #     SaaS y eventos.
   - repo: https://github.com/remotion-dev/claude-code-plugin
     plugins: [remotion]
   # motion-video (bestagentkits, MIT): videos de motion graphics sincronizados con el ritmo de la música.
@@ -132,6 +168,10 @@ marketplaces:
   #   - Investiga con búsqueda web. El agente yt-scraper usa Apify (pago, opcional): para cifras reales
   #     de visualizaciones gratis, pídele que use yt-dlp (ver tools:).
   #   - El repo trae 428 plugins; con sparse se baja solo este (~8 MB).
+  #   - Vender como servicio (TokensLab): gestión de canales de YouTube: investigación de nicho, guiones, títulos,
+  #     miniaturas y calendario de publicación.
+  #   - A quién ofrecerlo: creadores y youtubers, marcas con canal, academias y coaches, medios digitales y canales
+  #     sin rostro.
   - repo: https://github.com/jeremylongshore/claude-code-plugins-plus-skills
     plugins: [youtube-strategy]
     sparse: [.claude-plugin, plugins/productivity/youtube-strategy]
@@ -143,6 +183,10 @@ marketplaces:
   #     en lenguaje simple.
   #   - Uso: "diseña la landing de VendeHub con taste-skill" o /taste-skill:design-taste-frontend.
   #   - El repo pesa ~130 MB (biblioteca de imágenes y plantillas dentro de la skill).
+  #   - Vender como servicio (TokensLab): diseño y desarrollo de sitios web con estética cuidada (no genérica de IA),
+  #     como parte de los sitios de VendeHub o proyectos a medida.
+  #   - A quién ofrecerlo: emprendimientos y marcas, restaurantes y cafeterías, estudios profesionales, inmobiliarias,
+  #     portafolios creativos.
   - repo: https://github.com/Leonxlnx/taste-skill
     plugins: [taste-skill]
   # mattpocock-skills (Matt Pocock, MIT): 27 skills de ingeniería "de verdad", no vibe coding. Pequeñas y combinables.
@@ -153,6 +197,10 @@ marketplaces:
   #   - Revisar: code-review (estándares + fidelidad al spec), pr, retro, improve-codebase-architecture.
   #   - Otras: handoff (resume la conversación para seguir en otro chat: útil para ahorrar tokens), teach,
   #     research (investiga con fuentes primarias y deja un .md citado), ask-matt (te dice qué skill usar).
+  #   - Vender como servicio (TokensLab): desarrollo de software con buenas prácticas reales (TypeScript, tests,
+  #     arquitectura limpia) y code reviews para equipos de clientes.
+  #   - A quién ofrecerlo: startups y SaaS, software factories, equipos de TI de pymes, bootcamps y cursos de
+  #     programación.
   - repo: https://github.com/mattpocock/skills
     plugins: [mattpocock-skills]
   # agent-browser (Vercel Labs, Apache-2.0): navegador para que Claude navegue la web desde la terminal.
@@ -162,6 +210,10 @@ marketplaces:
   #   - La skill es un "stub": le dice a Claude que cargue las instrucciones del CLI instalado, así siempre coinciden.
   #   - Necesita el CLI (ver tools: agent-browser). También trae MCP: agent-browser mcp.
   #   - Uso: "con agent-browser entra a vendehub.cl y prueba el formulario de contacto".
+  #   - Vender como servicio (TokensLab): automatización de tareas web repetitivas (llenar formularios, extraer datos,
+  #     revisar portales) con un agente que navega solo.
+  #   - A quién ofrecerlo: estudios contables y jurídicos (portales del SII, Poder Judicial), logística, e-commerce,
+  #     inmobiliarias y RR.HH.
   - repo: https://github.com/vercel-labs/agent-browser
     plugins: [agent-browser]
     sparse: [.claude-plugin, skills/agent-browser]
@@ -175,6 +227,10 @@ marketplaces:
   #   - Uso: /career-ops:career-ops (menú) o pegar el link de una oferta. La primera vez te guía con tu CV y perfil.
   #   - Tus datos (CV, perfil, informes) quedan en ~/career-ops-data, fuera del plugin.
   #   - Requiere Node; Playwright + Chromium para los PDF. Leer cada CV antes de enviarlo.
+  #   - Vender como servicio (TokensLab): búsqueda de empleo asistida: CV adaptado por oferta, cartas, seguimiento de
+  #     postulaciones y preparación de entrevistas, por paquete o mensualidad.
+  #   - A quién ofrecerlo: profesionales en búsqueda de trabajo, oficinas de empleabilidad de universidades e
+  #     institutos, OTEC y outplacement de empresas.
   - repo: https://github.com/career-ops-hq/career-ops
     plugins: [career-ops]
     sparse: [.claude-plugin]
@@ -217,6 +273,10 @@ marketplaces:
   #     plan de validación de 7 días y un informe HTML. Solo investiga: nunca envía mensajes.
   #   - Modos: quick (5), standard (10), deep (20), design-partners, b2b, community. Tarda ~10–15 min.
   #   - Uso: "encuentra 10 primeros clientes potenciales para https://vendehub.cl, modo b2b".
+  #   - Vender como servicio (TokensLab): prospección de primeros clientes para emprendimientos: lista de clientes
+  #     potenciales, mensajes de contacto y plan de acercamiento.
+  #   - A quién ofrecerlo: startups recién lanzadas, emprendedores B2B, consultores independientes, incubadoras y
+  #     aceleradoras.
   - repo: https://github.com/carolinacherry/claude-first-customer-finder-skill
     plugins: [first-customer-finder]
   # CLI-Anything (HKUDS, Apache-2.0): convierte cualquier programa con interfaz gráfica en una CLI para agentes.
@@ -227,6 +287,10 @@ marketplaces:
   #     OBS, LibreOffice, draw.io, Obsidian, n8n, VideoCaptioner...): ver la skill cli-hub-meta-skill.
   #   - Requiere Python 3.10+ y el programa real instalado (la CLI lo controla, no lo reemplaza).
   #   - Uso: /cli-anything:cli-anything https://github.com/GNOME/gimp
+  #   - Vender como servicio (TokensLab): automatizar programas de escritorio sin API (Blender, GIMP, LibreOffice,
+  #     OBS...) convirtiéndolos en flujos controlados por IA: procesos repetitivos por lotes.
+  #   - A quién ofrecerlo: empresas con tareas manuales en software de escritorio, imprentas y diseño gráfico,
+  #     productoras, oficinas administrativas.
   - repo: https://github.com/HKUDS/CLI-Anything
     plugins: [cli-anything]
     sparse: [.claude-plugin, cli-anything-plugin]
@@ -238,6 +302,11 @@ marketplaces:
   #   - posthog: analítica de producto de PostHog desde Claude Code (eventos, insights, feature flags,
   #     experimentos, errores). Requiere cuenta en posthog.com; se autoriza al primer uso.
   #   - Uso: "con firecrawl extrae el texto de esta página", "con playwright prueba el login de mi sitio".
+  #   - Vender como servicio (TokensLab): firecrawl: extracción de datos web y monitoreo de precios/competencia;
+  #     playwright: pruebas automáticas de sitios y apps antes de cada entrega; posthog: implementación de analítica
+  #     de producto con informes mensuales.
+  #   - A quién ofrecerlo: e-commerce y retail, startups y SaaS, agencias web (QA externo), inmobiliarias y portales,
+  #     consultoras de datos.
   #   - unreal-engine-skills-for-claude-code (Epic Games, oficial): controla el editor de Unreal desde Claude Code vía
   #     el MCP que viene DENTRO de Unreal ("Unreal MCP"). Cientos de herramientas en 30+ toolsets: actores, Blueprints,
   #     materiales, Niagara, Control Rig, Sequencer, State Trees, widgets, Gameplay Ability System, tests...
@@ -271,12 +340,20 @@ marketplaces:
   #   - Requiere PERPLEXITY_API_KEY (API de pago, perplexity.ai/settings/api) exportada ANTES de abrir claude:
   #       echo 'export PERPLEXITY_API_KEY="pplx-..."' >> ~/.bashrc
   #   - Uso: "con perplexity investiga las cifras de bajas en Stalingrado y dame las fuentes".
+  #   - Vender como servicio (TokensLab): investigación y reportes con fuentes verificadas: estudios de mercado,
+  #     competencia, normativas y resúmenes de prensa.
+  #   - A quién ofrecerlo: consultoras, startups (due diligence), estudios jurídicos, medios y periodistas, áreas de
+  #     estrategia y marketing.
   - repo: https://github.com/perplexityai/modelcontextprotocol
     plugins: [perplexity]
   # Composio (MIT): un solo conector para actuar en 1.000+ apps (Gmail, Slack, GitHub, Notion, Linear, Calendar...).
   #   - Conecta cada app al primer uso con un link OAuth; no hay que pegar API keys. /composio-connect <app> para adelantarlo.
   #   - Uso: "con composio crea un issue en GitHub con este bug", "resume mis correos de hoy".
   #   - Ojo: le das permisos de escritura en tus cuentas; revisa cada acción antes de aprobarla.
+  #   - Vender como servicio (TokensLab): automatización de procesos entre aplicaciones (Gmail, Slack, Notion, CRM,
+  #     calendarios) sin integraciones a medida: asistentes que ejecutan tareas reales.
+  #   - A quién ofrecerlo: pymes y startups, agencias, equipos comerciales y de soporte, oficinas administrativas y
+  #     estudios profesionales.
   - repo: https://github.com/ComposioHQ/composio-plugin-cc
     plugins: [composio]
   # Codex para Claude Code (OpenAI, oficial, Apache-2.0): usar Codex (el agente de OpenAI) desde Claude Code como
@@ -305,6 +382,10 @@ marketplaces:
   #   - La skill instala sola el CLI (ver tools: higgsfield) y pide: higgsfield auth login.
   #   - Generar imagen/video gasta créditos de Higgsfield; el Virality Predictor no usa créditos.
   #   - Uso: "con higgsfield predice la viralidad de render/001-bastogne.mp4" (recortado a 15 s).
+  #   - Vender como servicio (TokensLab): producción de imágenes y videos con IA para marcas (fotos de producto,
+  #     anuncios, miniaturas) y prueba de viralidad de Shorts antes de publicar.
+  #   - A quién ofrecerlo: e-commerce y clientes de VendeHub, agencias de publicidad, creadores de contenido, marcas
+  #     en TikTok/Reels.
   - repo: https://github.com/higgsfield-ai/skills
     plugins: [higgsfield]
   # AutoClip (zhouxiaoka, MIT): alternativa open source a OpusClip; de un video largo, link o transmisión saca clips listos.
@@ -548,12 +629,20 @@ skills:
   #   - También: video sobre tu canción, uno parecido a un video de referencia o editar tu material.
   #   - Uso: /cinecode modo rápido, un clip de 15 s de un logo apareciendo.
   #   - Requiere Node 22+, Python 3 y ffmpeg. Instala hooks que corren un script de Node en cada mensaje.
+  #   - Vender como servicio (TokensLab): cortos, comerciales y videoclips animados hechos con código, con calidad
+  #     cinematográfica y sin cámaras ni actores.
+  #   - A quién ofrecerlo: marcas y agencias, músicos y sellos independientes (videoclips), startups (videos de
+  #     producto), eventos.
   - repo: https://github.com/sarpstar/cinecode
   # ghost-editor (kurbaitaev, MIT): editor de reels a partir de un video "talking head" grabado con el teléfono.
   #   - Elige la mejor toma de cada frase, recorta pausas, subtítulos que no tapan la cara,
   #     escenas animadas, efectos de sonido y B-roll revisado. Salida vertical 1080x1920.
   #   - 19 estilos: "edita esto en Clean OS", "hazlo estilo Caption News", "make a kinetic doc"...
   #   - Probado en Mac; Linux sin probar. Key de Gemini opcional (gratis) para revisar el B-roll.
+  #   - Vender como servicio (TokensLab): edición de reels desde videos grabados con el celular: mejores tomas,
+  #     cortes, subtítulos y B-roll, en paquetes semanales.
+  #   - A quién ofrecerlo: coaches, consultores y profesionales que graban con el teléfono, médicos y abogados con
+  #     redes, inmobiliarias, creadores.
   - repo: https://github.com/kurbaitaev/ghost-editor
     post_install: bash scripts/doctor.sh && python3 scripts/library_restore.py
   # claude-shorts (AgriciDaniel, MIT): de un video largo a clips cortos virales.
@@ -561,6 +650,10 @@ skills:
   #     subtítulos animados con Remotion, exporta para YouTube Shorts, TikTok y Reels.
   #   - Uso: /shorts video.mp4
   #   - Dependencias pesadas (PyTorch, mediapipe) en ~/.shorts-skill; FFmpeg y jq. En Windows solo vía WSL.
+  #   - Vender como servicio (TokensLab): "clips para redes": convertir videos largos (podcasts, webinars, charlas) en
+  #     Shorts/Reels/TikToks con subtítulos animados.
+  #   - A quién ofrecerlo: podcasts y videopodcasts, coaches y conferencistas, academias online, iglesias, empresas
+  #     que hacen webinars.
   - repo: https://github.com/AgriciDaniel/claude-shorts
     name: shorts
     post_install: bash setup.sh
@@ -570,6 +663,9 @@ skills:
   #   - 106 "recetas" de planos, 161 vistas previas de movimiento y una plantilla lista para producción.
   #   - Uso: describir el video, sin comando: "haz un video promo de 30 s de VendeHub".
   #   - Requiere Node (Remotion). El repo pesa ~57 MB.
+  #   - Vender como servicio (TokensLab): videos promocionales y de lanzamiento de producto con motion design
+  #     profesional (storyboard, animación y sonido).
+  #   - A quién ofrecerlo: startups y SaaS, apps móviles, e-commerce, agencias de marketing y marcas tecnológicas.
   - repo: https://github.com/Vincentwei1021/video-shotcraft
   # claude-animated-shorts (mromidev, MIT): skill cartoon-3d-short: shorts verticales de 55–70 s con historias animadas
   #   estilo "personajes 2D en un mundo 3D" (caricaturas planas con contorno de tinta en un pueblo/mundo 3D pintado,
@@ -633,6 +729,10 @@ projects:
   #   - Uso: cd ~/claude-projects/OpenMontage && claude → "haz un explainer animado de 60 s sobre redes neuronales".
   #   - Requiere Python 3.10+, FFmpeg y Node 22+. Algunas funciones usan APIs de pago (~1–3 USD por video).
   #   - AGPL: si lo modificas y lo ofreces como servicio, debes publicar tu código.
+  #   - Vender como servicio (TokensLab): producción completa de videos con agentes (explainers, documentales cortos,
+  #     videos institucionales) a una fracción del costo de una productora.
+  #   - A quién ofrecerlo: empresas e instituciones, colegios y universidades, ONG, medios digitales y canales de
+  #     YouTube.
   - repo: https://github.com/OpenMontageInc/OpenMontage
     post_install: make setup
   # Paperclip (MIT): "empresa" de agentes de IA. Servidor Node.js + panel web que orquesta un equipo
@@ -645,6 +745,10 @@ projects:
   #     (integrations/assistant-plugins/claude/paperclip): solo sirve con Paperclip corriendo.
   #   - Requiere Node 24.11+ y pnpm 9.15+ (corepack enable). Para usar tu sesión de Claude Code: Python 3 y el CLI de claude.
   #   - Ojo con el consumo: agentes 24/7 con Claude Code gastan el límite del plan Pro muy rápido; fija presupuestos.
+  #   - Vender como servicio (TokensLab): "empresa de agentes" para clientes: equipos de agentes de IA que ejecutan
+  #     procesos (soporte, contenido, ventas) con panel de control y supervisión humana.
+  #   - A quién ofrecerlo: pymes que quieren automatizar áreas completas, agencias de marketing, e-commerce, startups
+  #     con equipo reducido.
   - repo: https://github.com/paperclipai/paperclip
     post_install: corepack enable && pnpm install
   # AI Job Search (Mads Lorentzen, MIT): asistente de postulaciones sobre Claude Code. No es skill: se abre Claude DENTRO de la carpeta.
@@ -658,6 +762,10 @@ projects:
   #   - Requiere Python 3.10+, Bun (portales) y LaTeX mínimo (TinyTeX: lualatex y xelatex); pypdf opcional.
   #   - OJO privacidad: /setup guarda tus datos personales en archivos del repo. Úsalo como copia PRIVADA
   #     (ver README del proyecto); no hagas push a un fork público.
+  #   - Vender como servicio (TokensLab): servicio de postulaciones asistidas con CV y carta adaptados a cada oferta,
+  #     revisión cruzada y preparación de entrevistas.
+  #   - A quién ofrecerlo: profesionales en búsqueda de trabajo, egresados, oficinas de empleabilidad, empresas de
+  #     outplacement.
   - repo: https://github.com/ai-job-search-dev/ai-job-search
   # open-yc-playbook (Clawnify, sin LICENSE declarado): NO es una skill, es una app "war room" para conseguir los
   #   primeros 100 clientes con el playbook de crecimiento de Y Combinator. 7 jugadas, cada una un tablero kanban:
@@ -868,6 +976,9 @@ tools:
   #   - Útil para traer material de referencia o clips para editar con las skills de video.
   #   - Uso: yt-dlp URL  ·  solo audio: yt-dlp -x --audio-format mp3 URL
   #   - Conviene actualizarlo seguido (los sitios cambian): pipx upgrade yt-dlp
+  #   - Vender como servicio (TokensLab): respaldo y recopilación de videos propios o con permiso (archivo de marca,
+  #     material de referencia) como parte de servicios de edición.
+  #   - A quién ofrecerlo: creadores y productoras, agencias, empresas que necesitan respaldar su contenido publicado.
   - repo: https://github.com/yt-dlp/yt-dlp
     command: yt-dlp
     install: pipx install yt-dlp          # Debian: sudo apt install pipx ffmpeg primero
@@ -879,6 +990,10 @@ tools:
   #   - Uso: whisper-ctranslate2 video.mp4 --language es --model medium --output_format srt
   #   - Los modelos se bajan de Hugging Face la primera vez (small ~500 MB, medium ~1.5 GB).
   #     El aviso "unauthenticated requests to the HF Hub" es normal; HF_TOKEN es opcional.
+  #   - Vender como servicio (TokensLab): transcripción y subtitulado local y privado de audios y videos (reuniones,
+  #     entrevistas, clases, podcasts).
+  #   - A quién ofrecerlo: medios y periodistas, investigadores y universidades, estudios jurídicos y médicos,
+  #     podcasts y productoras.
   - repo: https://github.com/openai/whisper
     command: whisper-ctranslate2
     install: pipx install whisper-ctranslate2
@@ -891,6 +1006,10 @@ tools:
   #   - OJO licencias: el motor por defecto (OmniVoice) tiene pesos NO comerciales (CC-BY-NC). Para videos
   #     monetizados elige en el Model Manager un motor con licencia comercial (Kokoro, Apache-2.0, ya lo usas).
   #   - Clonar solo voces propias o con permiso.
+  #   - Vender como servicio (TokensLab): locuciones y voces con IA local: narraciones para videos, audiolibros, cuñas
+  #     de radio y mensajes de espera telefónica.
+  #   - A quién ofrecerlo: creadores y canales de YouTube, editoriales y e-learning, radios y agencias, empresas (IVR
+  #     y capacitación).
   - repo: https://github.com/debpalash/voicestudio
     command: voicestudio
     install: curl -fsSL https://voicestudio.sh/install | sh      # o: sudo snap install voicestudio
@@ -904,6 +1023,10 @@ tools:
   #   - Windows con interfaz gráfica: "Markitdown desktop" en Microsoft Store (app de terceros,
   #     markitdown.neosparkx.com, gratis; usa el motor de Microsoft con OCR local). La CLI hace lo mismo.
   #   - Los PDF escaneados (solo imagen) no traen texto: ahí convertir no ahorra mucho.
+  #   - Vender como servicio (TokensLab): digitalización y extracción de información de documentos (PDF, Word, Excel,
+  #     escaneos) para bases de conocimiento y chatbots.
+  #   - A quién ofrecerlo: estudios contables y jurídicos, aseguradoras, constructoras, organismos públicos y empresas
+  #     con archivo documental.
   - repo: https://github.com/microsoft/markitdown
     command: markitdown
     install: pipx install 'markitdown[all]'
@@ -912,6 +1035,8 @@ tools:
   #   - CLI nativo en Rust; maneja Chrome for Testing por CDP con un daemon que mantiene el navegador abierto.
   #   - Después de instalar: agent-browser install --with-deps   (baja Chrome y sus librerías en Linux; en Windows sin --with-deps)
   #   - Prueba: agent-browser open example.com && agent-browser snapshot -i
+  #   - Vender como servicio (TokensLab): ver la entrada del plugin en marketplaces:.
+  #   - A quién ofrecerlo: ver la entrada del plugin en marketplaces:.
   - repo: https://github.com/vercel-labs/agent-browser
     command: agent-browser
     install: npm install -g agent-browser && agent-browser install --with-deps
@@ -922,6 +1047,9 @@ tools:
   #   - Lo usa la skill find-skills (external-skills.yaml). Funciona con npx sin instalar; requiere Node 22.20+.
   #   - Ojo: lo que instala con "add" queda fuera de esta colección; para tenerlo en todos tus equipos,
   #     regístralo en plugins.yaml o external-skills.yaml.
+  #   - Vender como servicio (TokensLab): instalación y curaduría de skills para equipos que adoptan agentes de IA
+  #     (elegir, revisar seguridad y configurar).
+  #   - A quién ofrecerlo: empresas que adoptan Claude Code o agentes, software factories, áreas de TI.
   - repo: https://github.com/vercel-labs/skills
     command: skills
     install: npm install -g skills
@@ -935,11 +1063,17 @@ tools:
   #   - Modelos: Tauric (API key en tauric.ai), o tu key de Anthropic/OpenAI/Google/DeepSeek, u Ollama local.
   #   - Sus skills dependen de sus propias herramientas de datos: no funcionan dentro de Claude Code.
   #   - Uso: tradingagents → "análisis técnico de NVDA" · Shift+Tab: modo plan.
+  #   - Vender como servicio (TokensLab): informes de investigación financiera con agentes (análisis fundamental,
+  #     sentimiento y técnico) como apoyo a decisiones; no asesoría de inversión.
+  #   - A quién ofrecerlo: traders y family offices pequeños, comunidades de inversión, medios financieros, fintech
+  #     (contenido educativo).
   - repo: https://github.com/TauricResearch/TradingAgents
     command: tradingagents
     install: npm install -g @tauric/tradingagents
     install_windows: npm install -g @tauric/tradingagents
   # Higgsfield CLI (oficial): lo usan las skills de Higgsfield (ver marketplaces:). Login: higgsfield auth login.
+  #   - Vender como servicio (TokensLab): ver la entrada del plugin en marketplaces:.
+  #   - A quién ofrecerlo: ver la entrada del plugin en marketplaces:.
   - repo: https://github.com/higgsfield-ai/cli
     command: higgsfield
     install: curl -fsSL https://raw.githubusercontent.com/higgsfield-ai/cli/main/install.sh | sh

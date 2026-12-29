@@ -7,6 +7,7 @@ Colección personal de skills (formato Agent Skills) de Luis. El mismo `skills/<
 - `skills/<nombre>/SKILL.md` — una carpeta por skill; `references/`, `scripts/` y `assets/` opcionales dentro.
 - `templates/SKILL.template.md` — punto de partida para skills nuevas.
 - `collection.json` — nombre del marketplace y descripción de cada categoría.
+- `CATALOGO.md` — todo lo de la colección clasificado por tema (#Video, #Juegos...) y por tipo (plugin, skill externa, proyecto, herramienta).
 - `.claude-plugin/marketplace.json` — **generado**; no editarlo a mano.
 - `external-skills.yaml` — links de GitHub a skills de terceros; `scripts/sync_external.py` las copia a `external/<nombre>/` y fija el commit en `external-skills.lock.json`.
 - `external/` — **generado** por `sync_external.py`; no editar a mano (los cambios se pierden al sincronizar). Para modificar una skill externa, cópiala a `skills/` con otro nombre.
@@ -23,6 +24,7 @@ Colección personal de skills (formato Agent Skills) de Luis. El mismo `skills/<
 - Al agregar algo de terceros (`plugins.yaml` o `external-skills.yaml`), el comentario explica en español qué hace, uso, requisitos y advertencias, y además dos líneas aparte:
   - `Vender como servicio (TokensLab): ...` — cómo se podría usar para vender un servicio.
   - `A quién ofrecerlo: ...` — qué tipos de negocio serían clientes.
+- Al agregar o quitar algo, actualiza también `CATALOGO.md` (clasificación por tema y tipo).
 
 ## Antes de cada commit
 

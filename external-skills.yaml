@@ -16,6 +16,11 @@
 # de qué commit vino cada una. Revisa la licencia de cada repo antes de publicar.
 
 skills:
+  # skill-creator (Anthropic, Apache-2.0): crea, mejora y prueba skills nuevas (también viene en el plugin example-skills).
+  #   - Vender como servicio (TokensLab): creación de skills a medida para empresas: empaquetar sus procesos, estilo y
+  #     conocimiento para que Claude los siga siempre igual.
+  #   - A quién ofrecerlo: empresas que adoptan Claude, agencias con procesos repetibles, estudios profesionales,
+  #     equipos de soporte y ventas.
   - url: https://github.com/anthropics/skills/tree/main/skills/skill-creator
     category: core
   # Motion Graphics Skill Pack (Charlie Hills, MIT): 15 skills de motion graphics "nivel lanzamiento", todo en código.
@@ -23,6 +28,9 @@ skills:
   #     title-sequence-3d, animated-chart, milestone-reveal, loop-cover, newsletter-promo, model-showdown...
   #   - reel-export exporta en formato para redes; reference-to-motion copia el estilo de un video de referencia.
   #   - Uso: "haz un video de lanzamiento de 15 s para VendeHub" (el autor recomienda Opus).
+  #   - Vender como servicio (TokensLab): motion graphics nivel lanzamiento: títulos animados, gráficos, reveals de
+  #     logos y reels de producto, en paquetes por campaña.
+  #   - A quién ofrecerlo: startups y SaaS, agencias de marketing, marcas tecnológicas, creadores y eventos.
   - url: https://github.com/charlie947/motion-graphics-skills/tree/main/skills
     category: externas
   # VoiceStudio (debpalash, AGPL-3.0): skill para manejar la app VoiceStudio desde Claude.
@@ -30,6 +38,9 @@ skills:
   #     textos largos (audiolibros) llamando a la API local de la app (http://localhost:3900) o a su MCP (/mcp).
   #   - Necesita la app VoiceStudio instalada y abierta (ver tools: en plugins.yaml).
   #   - Uso: "con VoiceStudio narra este guion con mi voz guardada", "dobla este video al inglés".
+  #   - Vender como servicio (TokensLab): locuciones con IA controladas desde Claude (ver VoiceStudio en tools: de
+  #     plugins.yaml).
+  #   - A quién ofrecerlo: creadores, e-learning, radios y agencias.
   - url: https://github.com/debpalash/voicestudio/tree/main/skills/voicestudio
     category: externas
   # find-skills (Vercel Labs, MIT): busca e instala skills del ecosistema abierto (skills.sh).
@@ -37,6 +48,9 @@ skills:
   #     (find, add, update) y muestra opciones con su link.
   #   - Para mantener la colección: cuando encuentre una que te guste, agrégala aquí o a plugins.yaml
   #     en vez de instalarla suelta, así queda en todos tus equipos.
+  #   - Vender como servicio (TokensLab): curaduría de skills para clientes: encontrar la skill adecuada para cada
+  #     proceso y dejarla instalada.
+  #   - A quién ofrecerlo: empresas que adoptan agentes de IA, áreas de TI y consultoras de transformación digital.
   - url: https://github.com/vercel-labs/skills/tree/main/skills/find-skills
     category: externas
   # OpenGame (nexu-io, Apache-2.0): crea, remezcla, prueba y publica juegos de navegador (2D, 3D y verticales 9:16)
@@ -48,12 +62,20 @@ skills:
   #       cd ~/claude-projects/opengame && git lfs install --local --skip-smudge && npm ci && npm run build:studio && npm start
   #   - Uso: "con opengame remezcla Neon Drift con estética de la Segunda Guerra".
   #   - Ojo: varias funciones de medios usan su nube (OpenDesign Cloud) y pueden tener costo.
+  #   - Vender como servicio (TokensLab): juegos de navegador a medida y "advergames" (minijuegos de marca para
+  #     campañas, concursos y eventos), publicables con un link.
+  #   - A quién ofrecerlo: marcas y agencias de publicidad, retail y centros comerciales, colegios (juegos
+  #     educativos), eventos y ferias.
   - url: https://github.com/nexu-io/opengame/tree/skills/skills/opengame
     category: externas
   # cli-hub-meta-skill (HKUDS CLI-Anything, Apache-2.0): catálogo CLI-Hub de ~70 CLIs listas para agentes.
   #   - Claude busca en el catálogo una CLI para el programa que necesitas (Blender, GIMP, Audacity, Kdenlive,
   #     OBS, LibreOffice, draw.io, Obsidian...) y la instala con: pip install cli-anything-hub && cli-hub install <nombre>.
   #   - Uso: "¿hay una CLI para manejar Kdenlive? instálala y corta este video".
+  #   - Vender como servicio (TokensLab): automatización de programas de escritorio usando CLIs ya listas (Blender,
+  #     GIMP, LibreOffice, OBS, Kdenlive...).
+  #   - A quién ofrecerlo: imprentas y diseño, productoras, oficinas administrativas, empresas con tareas repetitivas
+  #     en software de escritorio.
   - url: https://github.com/HKUDS/CLI-Anything/tree/main/cli-hub-meta-skill
     category: externas
   # sprite-stacking (Daniel White, MIT): pixel art "falso 3D" que se puede girar, con la técnica sprite stacking.
@@ -61,6 +83,9 @@ skills:
   #     un giro de 360° nítido para Canvas web, Godot, Unity o Phaser. Incluye visor y scripts en Python/JS.
   #   - Librería relacionada: npm i ply2d (carga .glb, .obj, .vox, .aseprite y los dibuja en un canvas 2D).
   #   - Uso: "haz un tanque Sherman en pixel art que gire, con sprite stacking".
+  #   - Vender como servicio (TokensLab): assets de pixel art 3D giratorio para juegos, mascotas de marca y piezas
+  #     para redes.
+  #   - A quién ofrecerlo: estudios indie, game jams, marcas con estética retro, streamers y creadores.
   - url: https://github.com/danielwh2/sprite-stacking/tree/main/skills/sprite-stacking
     category: externas
   # browser-use (Browser Use, MIT): skill para que Claude use el CLI browser-use: navegar, llenar formularios,
