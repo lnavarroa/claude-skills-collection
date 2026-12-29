@@ -238,8 +238,20 @@ marketplaces:
   #   - posthog: analítica de producto de PostHog desde Claude Code (eventos, insights, feature flags,
   #     experimentos, errores). Requiere cuenta en posthog.com; se autoriza al primer uso.
   #   - Uso: "con firecrawl extrae el texto de esta página", "con playwright prueba el login de mi sitio".
+  #   - unreal-engine-skills-for-claude-code (Epic Games, oficial): controla el editor de Unreal desde Claude Code vía
+  #     el MCP que viene DENTRO de Unreal ("Unreal MCP"). Cientos de herramientas en 30+ toolsets: actores, Blueprints,
+  #     materiales, Niagara, Control Rig, Sequencer, State Trees, widgets, Gameplay Ability System, tests...
+  #     · En el editor (UE 5.8, experimental): Edit > Plugins → activar "Model Context Protocol" (Unreal MCP) y
+  #       "All Toolsets" (sin All Toolsets el servidor no expone nada) y reiniciar. Luego ModelContextProtocol.StartServer
+  #       (o activar el autoarranque) y ModelContextProtocol.GenerateClientConfig crea el .mcp.json del proyecto.
+  #     · El plugin trae skills unreal-mcp, create-toolset y unreal-skill, y un hook que detecta proyectos de Unreal.
+  #     · Uso: abrir claude en la carpeta del proyecto → "crea un nivel con 10 cajas físicas y una luz direccional".
+  #     · Vender como servicio (TokensLab): prototipos rápidos de juegos y experiencias 3D en Unreal, recorridos
+  #       virtuales y escenas para presentaciones, automatizando el trabajo repetitivo del editor.
+  #     · A quién ofrecerlo: inmobiliarias y arquitectos (recorridos virtuales), estudios indie de videojuegos, museos y
+  #       turismo, empresas de capacitación (simuladores), productoras audiovisuales y agencias de eventos.
   - repo: https://github.com/anthropics/claude-plugins-official
-    plugins: [firecrawl, playwright, posthog]
+    plugins: [firecrawl, playwright, posthog, unreal-engine-skills-for-claude-code]
     sparse: [.claude-plugin, external_plugins/playwright]
   # Perplexity (oficial, MIT): búsqueda web en tiempo real, razonamiento e investigación vía API de Perplexity (MCP).
   #   - Herramientas de búsqueda, respuesta con fuentes y "deep research".
@@ -337,6 +349,24 @@ marketplaces:
   #     (videos de obra), empresas de seguridad, e-commerce (videos de producto) y empresas de capacitación.
   - repo: https://github.com/jordanrendric/claude-video-vision
     plugins: [claude-video-vision]
+  # MCP for Blender (blender-mcp, Siddharth Ahuja, GPL-3.0): Claude arma y edita escenas 3D en tu Blender abierto.
+  #   - Crea y modifica objetos, materiales, luces y cámaras, ejecuta código Python en Blender, toma capturas, y puede
+  #     traer modelos/texturas de Poly Haven y Sketchfab o generarlos con IA (Hyper3D Rodin, Hunyuan3D).
+  #   - Dos partes: el plugin (servidor MCP, usa uv) y el addon dentro de Blender. Lo más fácil es el instalador:
+  #       curl -LsSf https://www.mcp-for-blender.com/install.sh | sh     (Windows: irm https://www.mcp-for-blender.com/install.ps1 | iex)
+  #     o a mano: bajar addon.py del repo → Blender: Edit → Preferences → Add-ons → Install → activar "MCP for Blender".
+  #   - Abrir Blender ANTES de pedirle algo a Claude (el addon levanta el servidor al abrir).
+  #   - Uso: "con blender arma una trinchera de la 1ª Guerra con sacos de arena, niebla y luz de atardecer".
+  #     Sirve para escenas y miniaturas del canal y para assets de juegos (junto con sprite-stacking y Game Studios).
+  #   - Ojo: ejecuta código en Blender; guarda tu archivo antes. Licencia GPL-3.0: vender el servicio está bien,
+  #     pero si modificas y distribuyes el código debe seguir siendo GPL.
+  #   - Vender como servicio (TokensLab): modelado y render 3D por encargo: fotos de producto 3D, maquetas y renders
+  #     de proyectos, escenas para anuncios y redes, assets para juegos.
+  #   - A quién ofrecerlo: tiendas online y marcas (producto en 3D), inmobiliarias y arquitectos, mueblerías,
+  #     agencias de publicidad, estudios indie de videojuegos, impresión 3D y productoras.
+  - repo: https://github.com/ahujasid/blender-mcp
+    plugins: [mcp-for-blender]
+    sparse: [.claude-plugin, integrations/claude]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -448,6 +478,48 @@ projects:
   #     tiendas online nuevas, agencias y consultores B2B, cursos online y emprendimientos tecnológicos.
   - repo: https://github.com/clawnify/open-yc-playbook
     post_install: corepack enable && pnpm install
+  # Claude Code Game Studios (Donchitos, MIT): un "estudio de videojuegos" completo dentro de Claude Code: 49 agentes
+  #   (directores, diseño, arte, programación, QA...) y 75 skills. Describes un juego, hace unas preguntas, escribe un
+  #   brief de una página y construye un juego jugable en el navegador (Phaser, PixiJS o Three.js); luego lo cambias,
+  #   creces y terminas paso a paso.
+  #   - No es una skill suelta: es una plantilla. Para cada juego nuevo copia el repo a otra carpeta:
+  #       git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git ~/juegos/mi-juego && cd ~/juegos/mi-juego && claude
+  #     La copia en ~/claude-projects queda como referencia.
+  #   - Uso: /prototype un juego de tanques de la Segunda Guerra en vista isométrica; /prototype --from <ruta> importa
+  #     un juego tuyo. Requiere Claude Code (Node 22+ si es por npm).
+  #   - Vender como servicio (TokensLab): juegos web a medida y "advergames": minijuegos de marca, juegos para campañas,
+  #     concursos y eventos, y juegos educativos; entregas rápidas porque el prototipo sale en horas.
+  #   - A quién ofrecerlo: marcas y agencias de publicidad (campañas), retail y centros comerciales (concursos),
+  #     colegios, preuniversitarios y plataformas de cursos (gamificación), museos y municipios, eventos y ferias.
+  - repo: https://github.com/Donchitos/Claude-Code-Game-Studios
+  # ACE-Step 1.5 (ACE Studio + StepFun, MIT): modelo abierto que genera música completa (instrumental o con letra y voz)
+  #   a partir de un texto, en local. Calidad entre Suno v4.5 y v5; también remezcla, extiende, cambia estilo, separa
+  #   pistas y entrena LoRA con tus propias canciones (8 temas, ~1 h en una GPU de 12 GB).
+  #   - Trae skills para Claude Code en .claude/skills: acestep (generar), acestep-songwriting (letras),
+  #     acestep-lyrics-transcription, acestep-thumbnail (portadas) y acestep-simplemv (videoclip simple). Se usan
+  #     abriendo claude dentro de la carpeta.
+  #   - Requiere Python 3.11–3.12 y uv; GPU NVIDIA recomendada (también MPS/ROCm/Intel o CPU, más lento). La primera vez
+  #     baja los modelos (varios GB). Interfaz web: uv run acestep · API: uv run acestep-api.
+  #     Sin GPU: acemusic.ai (gratis, en la nube).
+  #   - Uso: "con acestep genera 2 min de música orquestal épica y tensa, sin voz, para un video de Stalingrado".
+  #     Música propia sin problemas de copyright para el canal.
+  #   - Vender como servicio (TokensLab): música original por encargo: jingles, cuñas de radio, música de fondo para
+  #     videos, podcasts y tiendas, y canciones personalizadas (cumpleaños, matrimonios, empresas).
+  #   - A quién ofrecerlo: creadores de contenido y youtubers, agencias de publicidad, radios locales, podcasts,
+  #     gimnasios y tiendas (música ambiental), desarrolladores de juegos, organizadores de eventos y matrimonios.
+  - repo: https://github.com/ace-step/ACE-Step-1.5
+    post_install: uv sync
+  # Audio2Face-3D SDK (NVIDIA, MIT): genera animación facial 3D (labios, mandíbula, lengua, ojos y emociones) a partir
+  #   de un audio, grabado o en tiempo real. No es una skill de Claude: es un SDK en C++/Python que Claude puede ayudarte
+  #   a compilar e integrar. Hay plugins aparte para Unreal Engine 5 (UE 5.5/5.6) y Maya; modelos en Hugging Face.
+  #   - Requiere GPU NVIDIA con CUDA 12.8+ y TensorRT 10.13+ (4 GB+ de VRAM), Python 3.8–3.10; Windows 10/11 o Linux.
+  #     Sin GPU NVIDIA no sirve en la práctica. Hub con todo: https://github.com/NVIDIA/Audio2Face-3D
+  #   - Uso: avatar que habla con la voz de Kokoro (el narrador del canal) o personajes que hablan en un juego de Unreal.
+  #   - Vender como servicio (TokensLab): avatares 3D parlantes y presentadores virtuales: videos explicativos, atención
+  #     al cliente con avatar, personajes con diálogo para juegos y experiencias.
+  #   - A quién ofrecerlo: bancos, aseguradoras y retail (asistentes virtuales), empresas de capacitación y e-learning,
+  #     medios y noticieros, estudios de videojuegos, museos y agencias de marketing.
+  - repo: https://github.com/NVIDIA/Audio2Face-3D-SDK
 tools:
   # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
   #   - Útil para traer material de referencia o clips para editar con las skills de video.
