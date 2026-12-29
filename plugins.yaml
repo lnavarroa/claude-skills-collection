@@ -250,8 +250,21 @@ marketplaces:
   #       virtuales y escenas para presentaciones, automatizando el trabajo repetitivo del editor.
   #     · A quién ofrecerlo: inmobiliarias y arquitectos (recorridos virtuales), estudios indie de videojuegos, museos y
   #       turismo, empresas de capacitación (simuladores), productoras audiovisuales y agencias de eventos.
+  #   - superpowers (Jesse Vincent / obra, MIT): biblioteca de "superpoderes" para programar con método. Skills:
+  #     brainstorming (aclara la idea antes de codear), writing-plans y executing-plans (plan por pasos y ejecución),
+  #     subagent-driven-development (subagentes con revisión de código), test-driven-development (TDD rojo/verde),
+  #     systematic-debugging, verification-before-completion (no da algo por terminado sin probarlo),
+  #     requesting/receiving-code-review, using-git-worktrees, dispatching-parallel-agents, writing-skills (crear y
+  #     probar skills nuevas) y más. Un hook al iniciar sesión le recuerda a Claude usarlas solo.
+  #     · Uso: no requiere comando: "quiero agregar pagos con Flow a VendeHub" → primero hace brainstorming y plan.
+  #     · Ojo: hace a Claude más metódico (preguntas, plan, tests) y gasta algo más de tokens por tarea; para cambios
+  #       chicos puedes decirle "sin plan, hazlo directo".
+  #     · Vender como servicio (TokensLab): desarrollo de software con IA de calidad profesional (tests, revisiones y
+  #       planes documentados), entregando código mantenible; también capacitación a equipos en este método.
+  #     · A quién ofrecerlo: startups y pymes que encargan software, agencias que subcontratan desarrollo, equipos de
+  #       TI que adoptan Claude Code, bootcamps y universidades.
   - repo: https://github.com/anthropics/claude-plugins-official
-    plugins: [firecrawl, playwright, posthog, unreal-engine-skills-for-claude-code]
+    plugins: [firecrawl, playwright, posthog, unreal-engine-skills-for-claude-code, superpowers]
     sparse: [.claude-plugin, external_plugins/playwright]
   # Perplexity (oficial, MIT): búsqueda web en tiempo real, razonamiento e investigación vía API de Perplexity (MCP).
   #   - Herramientas de búsqueda, respuesta con fuentes y "deep research".
