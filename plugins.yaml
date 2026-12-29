@@ -472,6 +472,22 @@ marketplaces:
   #     y canales de historia o true crime.
   - repo: https://github.com/Moh4696/cinematic-skill
     plugins: [cinematic-skill]
+  # ===== ROBLOX =====
+  # roblox-dev-kit (Wojciech Jeleń, MIT) — "Roblox Dev Skill": plugin "roblox" que arma el entorno profesional para hacer
+  #   juegos de Roblox con IA: instala la cadena de herramientas (Rokit, Rojo, Wally, StyLua, Selene, luau-lsp, Lune,
+  #   Zap, Asphalt), crea un proyecto con Luau estricto o adopta un juego existente de Studio sin romperlo, registra el
+  #   MCP de Roblox Studio y el de Blender, y un "doctor" que dice qué falta.
+  #   - Skills/comandos: /roblox:setup, /roblox:doctor, /roblox:find-resources (modelos, texturas, sonidos y fuentes
+  #     gratis, revisando licencias y puertas traseras en modelos gratuitos), /roblox:isolate (varios agentes en paralelo)
+  #     y blender-to-roblox (exportar modelos de Blender a Roblox respetando sus límites).
+  #   - Ojo: Roblox Studio solo corre en Windows y macOS: úsalo desde Windows (o el código en Debian y Studio en Windows).
+  #   - Uso: abrir claude en la carpeta del juego → /roblox:setup.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/WojciechJelen/roblox-dev-kit
+    plugins: [roblox]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -744,6 +760,44 @@ projects:
   #   - A quién ofrecerlo: pymes y emprendimientos con poco presupuesto, ONG, colegios, proyectos estudiantiles y MVPs.
   - repo: https://github.com/tashfeenahmed/freellmapi
     post_install: npm install && cp -n .env.example .env
+  # roblox-brain (TabooHarmony, MIT): biblioteca de 23 skills de Roblox Studio para agentes: Luau, arquitectura, datos,
+  #   redes, rendimiento, seguridad, UI, cámara, física, animación/VFX, audio, NPC con IA, construcción, input,
+  #   monetización, crecimiento, analítica, depuración, Rojo/herramientas, Studio MCP, Open Cloud y checklist de publicación.
+  #   - Para no cargar 23 descripciones en todas tus sesiones, se instala SOLO en cada juego de Roblox (en su carpeta):
+  #       cd ~/juegos/mi-juego && npx skills add TabooHarmony/roblox-brain -a claude-code -y
+  #     La copia en ~/claude-projects queda de referencia.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/TabooHarmony/roblox-brain
+  # roblox-project-template (grilme99, MIT) — "Game Boilerplate": plantilla base de juego de Roblox con Rojo, Wally,
+  #   Darklua, Selene y StyLua ya configurados (carpetas client/server/shared, scripts de build). Para cada juego nuevo:
+  #     git clone https://github.com/grilme99/roblox-project-template ~/juegos/mi-juego && cd ~/juegos/mi-juego
+  #   Usa aftman (antiguo); con Rokit: rokit init y rokit add de las mismas herramientas. Alternativa: /roblox:setup
+  #   del roblox-dev-kit crea un proyecto nuevo con Luau estricto.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/grilme99/roblox-project-template
+  # ProfileStore (loleris / MadStudioRoblox, Apache-2.0): librería para guardar datos de jugadores (DataStore) con
+  #   bloqueo de sesión y guardado periódico: evita pérdida y duplicación de ítems. Es el estándar para inventarios,
+  #   monedas y progreso. Se agrega a cada juego con Wally: ProfileStore = "lm-loleris/profilestore@^1" en wally.toml.
+  #   La copia aquí sirve de documentación de referencia para Claude.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/MadStudioRoblox/ProfileStore
+  # Fusion (dphfox / Elttob, MIT): librería de UI reactiva para Roblox (estados, animaciones y componentes en Luau, al
+  #   estilo React pero propio de Roblox). Se agrega con Wally: Fusion = "elttob/fusion@0.3.0" (revisa la última versión).
+  #   La copia aquí sirve de documentación de referencia para Claude.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/dphfox/Fusion
 tools:
   # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
   #   - Útil para traer material de referencia o clips para editar con las skills de video.
@@ -957,3 +1011,87 @@ tools:
     command: skillspector
     install: uv tool install 'skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git'
     install_windows: uv tool install "skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git"
+  # Roblox Studio MCP (Roblox, oficial): conecta Claude Code con Roblox Studio abierto: leer la estructura del juego,
+  #   editar scripts, insertar modelos de la Creator Store, ejecutar Luau y controlar el modo de prueba (play).
+  #   - Hoy viene INCORPORADO en Roblox Studio: Assistant → Settings → MCP Servers → activar "Studio como servidor MCP"
+  #     → Quick connect: Claude Code. El repo (servidor en Rust) queda como implementación de referencia; si lo usas:
+  #     claude mcp add --transport stdio Roblox_Studio -- <ruta al binario rbx-studio-mcp> --stdio
+  #   - Ojo: el cliente MCP puede leer y modificar tus places abiertos; conecta solo herramientas de confianza.
+  #     Studio corre en Windows/macOS. Este chequeo puede marcarlo faltante aunque uses el MCP integrado: es normal.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/Roblox/studio-rust-mcp-server
+    command: rbx-studio-mcp
+    install: Roblox Studio → Assistant → Settings → MCP Servers → activar y Quick connect con Claude Code
+    install_windows: Roblox Studio → Assistant → Settings → MCP Servers → activar y Quick connect con Claude Code
+  # Rokit (Rojo, MPL-2.0): administrador de herramientas de Roblox: instala y fija la versión de rojo, wally, selene,
+  #   stylua, luau-lsp, blink... por proyecto (rokit.toml) o global. Instalar Rokit primero; las de abajo se instalan con él.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/rojo-rbx/rokit
+    command: rokit
+    install: curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+    install_windows: descargar rokit.exe desde github.com/rojo-rbx/rokit/releases y ejecutarlo con doble clic (se autoinstala)
+  # Rojo (MPL-2.0): sincroniza los archivos .luau de tu carpeta (donde trabaja Claude) con Roblox Studio en vivo y
+  #   construye el .rbxl. Imprescindible para usar Claude Code con Roblox. Comandos: rojo serve, rojo build, rojo sourcemap.
+  #   Requiere además el plugin de Rojo dentro de Studio (rojo plugin install).
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/rojo-rbx/rojo
+    command: rojo
+    install: rokit add --global rojo-rbx/rojo
+    install_windows: rokit add --global rojo-rbx/rojo
+  # Wally (MPL-2.0): gestor de paquetes de Roblox (como npm): instala librerías como ProfileStore y Fusion desde
+  #   wally.toml con wally install.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/UpliftGames/wally
+    command: wally
+    install: rokit add --global UpliftGames/wally
+    install_windows: rokit add --global UpliftGames/wally
+  # selene (MPL-2.0): linter de Luau/Roblox: detecta errores y malas prácticas antes de probar (selene src).
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/Kampfkarren/selene
+    command: selene
+    install: rokit add --global Kampfkarren/selene
+    install_windows: rokit add --global Kampfkarren/selene
+  # StyLua (MPL-2.0): formateador de código Luau (stylua src) para mantener un estilo uniforme.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/JohnnyMorganz/StyLua
+    command: stylua
+    install: rokit add --global JohnnyMorganz/StyLua
+    install_windows: rokit add --global JohnnyMorganz/StyLua
+  # luau-lsp (MIT): servidor de lenguaje de Luau: tipos, autocompletado y errores en el editor y para análisis
+  #   (luau-lsp analyze). Usa el sourcemap de Rojo para conocer el árbol del juego.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/JohnnyMorganz/luau-lsp
+    command: luau-lsp
+    install: rokit add --global JohnnyMorganz/luau-lsp
+    install_windows: rokit add --global JohnnyMorganz/luau-lsp
+  # Blink (MIT): lenguaje para definir la red del juego (eventos y funciones remotas) que genera código Luau
+  #   tipado, rápido y con menos ancho de banda que RemoteEvents a mano. Seguridad y rendimiento en multijugador.
+  #   - Vender como servicio (TokensLab): desarrollo de juegos y experiencias en Roblox por encargo (minijuegos, obbys,
+  #     simuladores, tiendas de marca) y mantenimiento de juegos existentes.
+  #   - A quién ofrecerlo: marcas que quieren presencia en Roblox (retail, comida, juguetes), creadores con comunidad,
+  #     colegios y academias (juegos educativos), agencias de publicidad y estudios indie.
+  - repo: https://github.com/1Axen/blink
+    command: blink
+    install: rokit add --global 1Axen/blink
+    install_windows: rokit add --global 1Axen/blink
