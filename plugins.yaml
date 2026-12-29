@@ -367,6 +367,22 @@ marketplaces:
   - repo: https://github.com/ahujasid/blender-mcp
     plugins: [mcp-for-blender]
     sparse: [.claude-plugin, integrations/claude]
+  # SpriteCook (oficial, MIT): arte para videojuegos con IA desde Claude: sprites pixel art o HD, personajes, ítems,
+  #   tilesets, texturas, kits de UI y ANIMACIONES (herramienta MCP animate_game_art: animar un sprite existente en un
+  #   ciclo corto, ej. caminar, atacar, idle; tarda 1-5 min).
+  #   - El plugin trae el servidor MCP (https://mcp.spritecook.ai/mcp/claude) y 10 skills: generate-sprites,
+  #     animate-assets, generate-tilesets, build-ui-kits, polish-sprites, upload-assets (animar tus propias imágenes),
+  #     use-presets, dual-grid-tilesets, use-assets-in-godot (exportar a Godot 4) y workflow-essentials.
+  #   - Requiere cuenta en spritecook.ai; se conecta en el navegador al primer uso (sin API key). Generar y animar
+  #     gasta créditos de SpriteCook (de pago).
+  #   - Uso: "genera un soldado alemán de la 2ª Guerra en pixel art 64x64 y anímalo caminando"; combina con
+  #     sprite-stacking, Claude Code Game Studios y Blender MCP.
+  #   - Vender como servicio (TokensLab): paquetes de arte para juegos (personajes animados, tilesets, íconos y UI) por
+  #     encargo, y assets animados para advergames, apps y redes (stickers, mascotas de marca animadas).
+  #   - A quién ofrecerlo: estudios indie y desarrolladores de juegos, game jams, agencias que hacen advergames,
+  #     apps educativas y de gamificación, marcas que quieren una mascota pixel art, creadores de stickers y streamers.
+  - repo: https://github.com/SpriteCook/claude-plugin
+    plugins: [spritecook]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
