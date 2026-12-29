@@ -162,3 +162,53 @@ skills:
   #   - A quién ofrecerlo: agencias, productoras y creadores (solo contenido propio o con permiso).
   - url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/video-downloader
     category: externas
+  # dropshipping-product-research (Nexscope eCommerce Skills, MIT): encuentra productos rentables para dropshipping: proveedores confiables, buen margen, competencia manejable, tiempos de envío y riesgo de devolución.
+  #   - Vender como servicio (TokensLab): informe de "productos ganadores" para quien parte en dropshipping.
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/dropshipping-product-research
+    category: externas
+  # shopify-dropshipping (Nexscope eCommerce Skills, MIT): montar y escalar dropshipping: integración de proveedores, automatización, precios y experiencia del cliente (aplica a Shopify y sirve de guía para VendeHub).
+  #   - Vender como servicio (TokensLab): instalación llave en mano de tiendas de dropshipping.
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/shopify-dropshipping
+    category: externas
+  # product-description-generator (Nexscope eCommerce Skills, MIT): genera títulos, bullets, descripciones y palabras clave optimizados para cualquier marketplace a partir de la competencia.
+  #   - Vender como servicio (TokensLab): carga y optimización masiva de fichas de producto.
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/product-description-generator
+    category: externas
+  # product-title-optimization (Nexscope eCommerce Skills, MIT): optimiza títulos de producto para búsqueda y clics con las reglas de cada plataforma (Amazon, Etsy, eBay, Walmart...).
+  #   - Vender como servicio (TokensLab): optimización de catálogos en marketplaces (MercadoLibre incluido).
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/product-title-optimization
+    category: externas
+  # competitor-price-analysis (Nexscope eCommerce Skills, MIT): análisis de precios de la competencia: mapa de precios, brechas, señales de elasticidad y posicionamiento.
+  #   - Vender como servicio (TokensLab): informe de precios competitivos mensual.
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/competitor-price-analysis
+    category: externas
+  # product-review-analysis (Nexscope eCommerce Skills, MIT): analiza reseñas: dolores de clientes, elogios, pedidos de mejoras y sentimiento, para mejorar el producto y los textos.
+  #   - Vender como servicio (TokensLab): análisis de reseñas propias y de la competencia para mejorar ventas.
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/product-review-analysis
+    category: externas
+  # ecommerce-landing-page (Nexscope eCommerce Skills, MIT): audita y optimiza landing pages de e-commerce: llamados a la acción, señales de confianza, estructura, textos y pruebas A/B.
+  #   - Vender como servicio (TokensLab): auditoría de conversión de tiendas y landings.
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/ecommerce-landing-page
+    category: externas
+  # tiktok-shop-trending-products (Nexscope eCommerce Skills, MIT): descubre productos virales y tendencias por categoría y temporada en TikTok.
+  #   - Vender como servicio (TokensLab): reporte semanal de productos en tendencia para vender.
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/tiktok-shop-trending-products
+    category: externas
+  # multichannel-ecommerce (Nexscope eCommerce Skills, MIT): estrategia para vender en varios canales a la vez (tienda propia + marketplaces) con inventario y precios coherentes; justo la idea de VendeHub.
+  #   - Vender como servicio (TokensLab): integración y estrategia multicanal (tienda + MercadoLibre + redes).
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/multichannel-ecommerce
+    category: externas
+  # profit-margin-calculator-shopify (Nexscope eCommerce Skills, MIT): calcula el margen real por producto (costos, comisiones, envío, anuncios) en una tienda propia.
+  #   - Vender como servicio (TokensLab): análisis de rentabilidad por producto y canal.
+  #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
+  - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/profit-margin-calculator/profit-margin-calculator-shopify
+    category: externas

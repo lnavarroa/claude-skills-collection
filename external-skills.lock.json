@@ -80,6 +80,15 @@
     "category": "externas",
     "license": null
   },
+  "competitor-price-analysis": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/competitor-price-analysis",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "competitor-price-analysis",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "content-research-writer": {
     "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/content-research-writer",
     "repo": "ComposioHQ/awesome-claude-skills",
@@ -106,6 +115,24 @@
     "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
     "category": "externas",
     "license": null
+  },
+  "dropshipping-product-research": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/dropshipping-product-research",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "dropshipping-product-research",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "ecommerce-landing-page": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/ecommerce-landing-page",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "ecommerce-landing-page",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+    "category": "externas",
+    "license": "LICENSE"
   },
   "find-skills": {
     "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
@@ -206,6 +233,15 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "multichannel-ecommerce": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/multichannel-ecommerce",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "multichannel-ecommerce",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "newsletter-promo": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
     "repo": "charlie947/motion-graphics-skills",
@@ -233,6 +269,42 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "product-description-generator": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/product-description-generator",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "product-description-generator",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "product-review-analysis": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/product-review-analysis",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "product-review-analysis",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "product-title-optimization": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/product-title-optimization",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "product-title-optimization",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "profit-margin-calculator-shopify": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/profit-margin-calculator/profit-margin-calculator-shopify",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "profit-margin-calculator/profit-margin-calculator-shopify",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "reel-export": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
     "repo": "charlie947/motion-graphics-skills",
@@ -248,6 +320,15 @@
     "ref": "main",
     "path_in_repo": "skills/reference-to-motion",
     "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "shopify-dropshipping": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/shopify-dropshipping",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "shopify-dropshipping",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
     "category": "externas",
     "license": "LICENSE"
   },
@@ -277,6 +358,15 @@
     "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
     "category": "externas",
     "license": null
+  },
+  "tiktok-shop-trending-products": {
+    "url": "https://github.com/nexscope-ai/eCommerce-Skills/tree/main/tiktok-shop-trending-products",
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "ref": "main",
+    "path_in_repo": "tiktok-shop-trending-products",
+    "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+    "category": "externas",
+    "license": "LICENSE"
   },
   "title-sequence-3d": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",

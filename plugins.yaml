@@ -616,6 +616,20 @@ projects:
   #     (explicar productos), salud pública y ONG (campañas), creadores de canales sin rostro y agencias.
   - repo: https://github.com/doorlessai/stickman-video-director
     post_install: ln -sfn "$PWD/skills/directing-stickman-videos" ~/.claude/skills/directing-stickman-videos
+  # eCommerce Skills (Nexscope AI, MIT): 162 skills de e-commerce para vender en Shopify, Amazon, eBay, Etsy, TikTok
+  #   Shop, Walmart y WooCommerce: dropshipping (dropshipping-product-research, shopify-dropshipping), investigación de
+  #   productos y tendencias, precios y márgenes, títulos y descripciones, SEO, anuncios, email, reseñas, logística,
+  #   devoluciones, monitoreo de competencia y lanzamientos. Solo instrucciones (markdown): sin API keys.
+  #   - Por cuidar tokens NO se instalan todas: 10 de las más útiles para VendeHub van en external-skills.yaml; el resto
+  #     queda aquí como catálogo (~/claude-projects/eCommerce-Skills). Para instalar otra puntual:
+  #       npx skills add nexscope-ai/eCommerce-Skills --skill <nombre> -g     (todas: sin --skill, ojo con el peso)
+  #   - No incluye una skill "copycat"; para copiar el estilo de una tienda o producto usa product-differentiation y
+  #     ecommerce-competitor-analysis.
+  #   - Vender como servicio (TokensLab): consultoría e-commerce con IA: investigación de productos ganadores para
+  #     dropshipping, fichas de producto optimizadas por marketplace, estrategia de precios y auditoría de tiendas.
+  #   - A quién ofrecerlo: clientes de VendeHub, emprendedores que parten en dropshipping, pymes que venden en
+  #     MercadoLibre, Shopify o TikTok Shop, importadores y marcas que quieren vender en Amazon o Walmart.
+  - repo: https://github.com/nexscope-ai/eCommerce-Skills
 tools:
   # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
   #   - Útil para traer material de referencia o clips para editar con las skills de video.
