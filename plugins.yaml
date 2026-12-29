@@ -118,6 +118,10 @@ marketplaces:
   #   - Para videos de lanzamiento, novedades, explainers o promos; también exporta versión comprimida para redes.
   #   - Uso: /motion-video:motion-video video de lanzamiento de 20 s para mi app.
   #   - Ojo: pensado para subtítulos en vietnamita; revisa el idioma de voz y subtítulos al pedirlo.
+  #   - Vender como servicio (TokensLab): videos promocionales animados por encargo (lanzamientos, ofertas, explainers
+  #     de 15–60 s) con voz y música, en paquete mensual para redes.
+  #   - A quién ofrecerlo: startups y apps, tiendas online, restaurantes y cafeterías, gimnasios, academias y cursos,
+  #     inmobiliarias, productoras de eventos y agencias de marketing que necesitan volumen de piezas.
   - repo: https://github.com/bestagentkits/motion-video-skill
     plugins: [motion-video]
   # youtube-strategy (Jeremy Longshore, MIT): flujo completo de contenido para YouTube; incluye yt-research.
@@ -325,6 +329,10 @@ skills:
   #     Profile y generar una API key. También existe como conector MCP para claude.ai (Settings → Connectors).
   #   - Alternativas (solo conectores, sin repo): Metricool (directorio oficial de Claude),
   #     AdaptlyPost (github.com/adaptlypost/agent) y SocialKit (app.socialk.it/core/mcp).
+  #   - Vender como servicio (TokensLab): gestión de redes "llave en mano": se crea el contenido (con las skills de
+  #     video y marketing) y se publica y programa automáticamente en todas las redes del cliente cada mes.
+  #   - A quién ofrecerlo: pymes y comercios locales, restaurantes, clínicas y centros de estética, inmobiliarias,
+  #     gimnasios, colegios y academias, iglesias y ONG; también como extra para los clientes de VendeHub.
   - repo: https://github.com/Upload-Post/upload-post-skill
     name: upload-post
   # video-use (Browser Use, MIT): editor de video conversacional: dejas el material crudo en una carpeta, abres
