@@ -472,6 +472,42 @@ marketplaces:
   #     y canales de historia o true crime.
   - repo: https://github.com/Moh4696/cinematic-skill
     plugins: [cinematic-skill]
+  # gsap-skills (GreenSock, oficial, MIT): 8 skills para animar con GSAP, la librería de animación web más usada:
+  #   gsap-core, gsap-timeline, gsap-scrolltrigger (animaciones al hacer scroll), gsap-plugins, gsap-utils, gsap-react,
+  #   gsap-frameworks (Vue, Svelte, Next...) y gsap-performance. Evita que Claude use APIs viejas o patrones lentos.
+  #   GSAP hoy es gratis, incluidos los plugins que antes eran pagados. Sirve para webs y también para HyperFrames.
+  #   - Uso: "anima el hero de VendeHub con un timeline de GSAP y ScrollTrigger".
+  #   - Vender como servicio (TokensLab): sitios web y landings con animaciones de alto impacto (scroll storytelling,
+  #     microinteracciones), y lanzamientos de producto "premium".
+  #   - A quién ofrecerlo: startups y SaaS, marcas de lujo y moda, inmobiliarias (proyectos nuevos), agencias creativas,
+  #     portafolios de arquitectos y fotógrafos, eventos y museos.
+  - repo: https://github.com/greensock/gsap-skills
+    plugins: [gsap-skills]
+  # motion-skills (iart-ai, MIT): 10 skills de motion graphics y video con código: animation-principles,
+  #   motion-art-direction, animated-infographic, chart-animation (gráficos animados), javascript-animation, lower-thirds
+  #   (zócalos), explainer-video, remotion-video, repo-launch-video y talking-head-b-roll (b-roll para videos hablados).
+  #   - Su marketplace trae además ~20 packs temáticos (tiktok, youtube, ecommerce, anuncios, mapas animados, manim,
+  #     tipografía cinética, data animation...). Solo se instala el principal; para agregar uno:
+  #       claude plugin install map-animation-skills@motion-skills   (mapas animados: ideal para el canal de guerra)
+  #   - Vender como servicio (TokensLab): infografías y gráficos animados, zócalos y paquetes gráficos para videos,
+  #     videos de lanzamiento y explainers.
+  #   - A quién ofrecerlo: medios y noticieros, consultoras y empresas (reportes animados), canales de YouTube,
+  #     agencias de marketing, startups y gobiernos/municipios (rendición de cuentas).
+  - repo: https://github.com/iart-ai/motion-skills
+    plugins: [motion-skills]
+  # Impeccable (Paul Bakaus, Apache-2.0): el estándar de calidad de diseño para lo que construyes con IA: quita el
+  #   "slop", mejora lo que ya existe, crea lo nuevo y lo revisa. Comandos: /impeccable init (la primera vez, en tu
+  #   proyecto), /impeccable <acción> <objetivo> (ej. "/impeccable bolder the pricing cards"), critique (puntúa la
+  #   usabilidad y prioriza qué arreglar) y audit (accesibilidad, rendimiento, temas y responsive).
+  #   - Más fuerte sobre interfaces existentes. Complementa a anti-ui-slop, taste-skill y frontend-design. Repo pesado
+  #     (~114 MB), por eso se baja solo la carpeta del plugin.
+  #   - Vender como servicio (TokensLab): pulido y rediseño de interfaces ("de aceptable a impecable") con informe de
+  #     crítica y auditoría; control de calidad de cada sitio que entregue VendeHub.
+  #   - A quién ofrecerlo: startups y SaaS, tiendas online, agencias web, apps hechas con IA (Lovable, v0, Bolt) que se
+  #     ven genéricas, y empresas con sistemas internos feos.
+  - repo: https://github.com/pbakaus/impeccable
+    plugins: [impeccable]
+    sparse: [.claude-plugin, plugin]
   # ===== ROBLOX =====
   # roblox-dev-kit (Wojciech Jeleń, MIT) — "Roblox Dev Skill": plugin "roblox" que arma el entorno profesional para hacer
   #   juegos de Roblox con IA: instala la cadena de herramientas (Rokit, Rojo, Wally, StyLua, Selene, luau-lsp, Lune,
@@ -532,6 +568,20 @@ skills:
   #     agencias de contenido y ONG (campañas).
   - repo: https://github.com/mromidev/claude-animated-shorts
     name: cartoon-3d-short
+  # Claude Vision / video-analyzer (Mike Futia): "Gemini para ver videos": manda un video local a Google Gemini (que
+  #   entiende video de forma nativa) y devuelve un informe en markdown: resumen, escena por escena con marcas de
+  #   tiempo, transcripción del audio, detalles visuales y momentos clave, con resguardos para no inventar.
+  #   - Requiere GEMINI_API_KEY (gratis en aistudio.google.com/apikey) y pip install --user --break-system-packages google-genai.
+  #   - Uso: /video-analyzer ~/videos/toma.mp4 [--prompt "..."] [--fps N] [--model gemini-2.5-flash]. Solo se ejecuta
+  #     cuando la llamas (no se activa sola).
+  #   - Ojo: el repo no declara licencia; se clona directo de GitHub para uso personal. La misma key sirve para el modo
+  #     Gemini de claude-video (watch) y claude-video-vision.
+  #   - Vender como servicio (TokensLab): análisis y catalogación de videos (grabaciones de cámaras, reuniones, material de
+  #     archivo) con resúmenes y marcas de tiempo buscables.
+  #   - A quién ofrecerlo: productoras y medios (archivo), empresas de seguridad, capacitación, legal (audiencias
+  #     grabadas) y agencias que revisan anuncios.
+  - repo: https://github.com/mikefutia/claude-vision
+    name: video-analyzer
   # upload-post (Upload-Post): conector para PUBLICAR en redes desde Claude Code.
   #   - Sube videos, fotos, carruseles y texto a TikTok, Instagram, YouTube, LinkedIn, Facebook, X,
   #     Threads, Pinterest, Reddit, Bluesky, Telegram y Google Business; permite programar posts.
