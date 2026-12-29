@@ -383,7 +383,23 @@ projects:
   #   - OJO privacidad: /setup guarda tus datos personales en archivos del repo. Úsalo como copia PRIVADA
   #     (ver README del proyecto); no hagas push a un fork público.
   - repo: https://github.com/ai-job-search-dev/ai-job-search
-
+  # open-yc-playbook (Clawnify, sin LICENSE declarado): NO es una skill, es una app "war room" para conseguir los
+  #   primeros 100 clientes con el playbook de crecimiento de Y Combinator. 7 jugadas, cada una un tablero kanban:
+  #   lanzar en todas las plataformas, copiar los backlinks de la competencia, outbound "tibio", creadores UGC,
+  #   videos de casos de uso, comunidades (Slack/Discord, newsletters, podcasts) y subirse a tendencias. Arriba,
+  #   un "Standup" con el número de clientes vs la meta y las jugadas más importantes del día.
+  #   - API JSON (/api/<jugada>, /api/standup, /api/metrics, /api/settings) pensada para que un agente haga el
+  #     trabajo pesado y el fundador apruebe lo personal y lo pagado; ver AGENT.md.
+  #   - Stack: Preact + Vite, Hono en Cloudflare Workers, base D1 (SQLite). Local: cd ~/claude-projects/open-yc-playbook
+  #     && pnpm dev → UI en http://localhost:5173 y API en :8787. Para publicarlo: cuenta de Cloudflare (o Clawnify).
+  #   - Uso: abrir Claude Code en la carpeta → "llena Settings con VendeHub y su ICP y prepara la jugada de lanzamientos".
+  #   - Ojo: el repo no trae licencia; úsalo para ti, pero no lo revendas como producto propio sin permiso.
+  #   - Vender como servicio (TokensLab): "growth sprint" de 30–90 días: TokensLab opera las 7 jugadas para el cliente
+  #     (lanzamientos, backlinks, outbound, videos, comunidades) y entrega un reporte semanal de clientes nuevos.
+  #   - A quién ofrecerlo: startups y SaaS recién lanzados (incluidos los de Start-Up Chile y Corfo), apps móviles,
+  #     tiendas online nuevas, agencias y consultores B2B, cursos online y emprendimientos tecnológicos.
+  - repo: https://github.com/clawnify/open-yc-playbook
+    post_install: corepack enable && pnpm install
 tools:
   # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
   #   - Útil para traer material de referencia o clips para editar con las skills de video.
