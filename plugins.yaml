@@ -446,6 +446,32 @@ marketplaces:
   #   - A quién ofrecerlo: agencias de marketing y PR, marcas, e-commerce, startups, investigadores y consultoras.
   - repo: https://github.com/Panniantong/Agent-Reach
     plugins: [agent-reach]
+  # explainer-video (doorlessai, MIT): videos explicativos 1080p hechos 100% en código (Three.js, WebGL y Canvas): 132
+  #   plantillas que imitan el estilo de canales virales (tipo Vox, Kurzgesagt, Fern, 3Blue1Brown) con voz neural,
+  #   subtítulos, efectos de sonido, masterización y control de calidad automático; 16:9 o 9:16. Sin costo de API de
+  #   video. Atajo: npx explainer-video <owner/repo> hace un video de lanzamiento de un repo de GitHub.
+  #   - Requiere Node y ffmpeg; la primera vez instala su motor 3D (npm install, o lo clona en ~/.cache/doorlessai).
+  #   - Uso: "haz un explainer estilo documental de 90 s sobre el Desembarco de Normandía, vertical".
+  #   - Ojo: los estilos IMITAN canales conocidos; para vender, adapta colores, tipografía y nombre (no uses su marca).
+  #   - Vender como servicio (TokensLab): videos explicativos 3D/animados de calidad "YouTube premium" a costo casi cero:
+  #     lanzamientos de producto, explicar un servicio, contenido educativo.
+  #   - A quién ofrecerlo: startups y SaaS, fintech y seguros, colegios y universidades, ONG, medios digitales,
+  #     agencias de marketing y canales de YouTube sin rostro.
+  - repo: https://github.com/doorlessai/explainer-video
+    plugins: [explainer-video]
+  # cinematic-skill (Moh4696, MIT): películas narradas "cinematográficas" hechas desde código sobre cualquier tema: una
+  #   cámara continua recorre un mundo diseñado con fotos, documentos, tarjetas, mapas con rutas y cifras grandes, y
+  #   cada sello, resaltado o número cae justo en la palabra del narrador; con efectos de sonido y banda sonora opcional.
+  #   Estilo documental: ideal para el canal de guerras mundiales (mapas de frentes, documentos, fotos de archivo).
+  #   - Requiere Python con skia-python, numpy y pillow (pip install -r requirements.txt en la carpeta del plugin) y
+  #     ffmpeg; su check_setup.py dice qué falta.
+  #   - Uso: "haz una película cinematográfica de 3 min sobre la Operación Barbarroja con mapa de avance".
+  #   - Vender como servicio (TokensLab): documentales cortos y videos de historia de marca/empresa, aniversarios,
+  #     informes anuales narrados y videos institucionales.
+  #   - A quién ofrecerlo: empresas (historia y aniversarios), municipios y museos, universidades, fundaciones, medios
+  #     y canales de historia o true crime.
+  - repo: https://github.com/Moh4696/cinematic-skill
+    plugins: [cinematic-skill]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -478,6 +504,18 @@ skills:
   #   - Uso: describir el video, sin comando: "haz un video promo de 30 s de VendeHub".
   #   - Requiere Node (Remotion). El repo pesa ~57 MB.
   - repo: https://github.com/Vincentwei1021/video-shotcraft
+  # claude-animated-shorts (mromidev, MIT): skill cartoon-3d-short: shorts verticales de 55–70 s con historias animadas
+  #   estilo "personajes 2D en un mundo 3D" (caricaturas planas con contorno de tinta en un pueblo/mundo 3D pintado,
+  #   cámaras que se deslizan, narración, efectos y música). Hecho con three.js + Remotion; trae ejemplos y plantillas.
+  #   - Requiere Remotion con @remotion/three, Node, Python 3 y ffmpeg. Ojo con el disco: cada render copia public/
+  #     (~1,3 GB) a la carpeta temporal; define REMOTION_TMP en un disco con espacio.
+  #   - Uso: "haz un short animado de 60 s: un soldado aliado que se pierde en un pueblo francés en 1944".
+  #   - Vender como servicio (TokensLab): shorts animados de historias para redes (cuentos de marca, mascotas animadas,
+  #     historias educativas) en paquetes semanales.
+  #   - A quién ofrecerlo: marcas en TikTok/Reels, colegios y editoriales infantiles, canales de historias y curiosidades,
+  #     agencias de contenido y ONG (campañas).
+  - repo: https://github.com/mromidev/claude-animated-shorts
+    name: cartoon-3d-short
   # upload-post (Upload-Post): conector para PUBLICAR en redes desde Claude Code.
   #   - Sube videos, fotos, carruseles y texto a TikTok, Instagram, YouTube, LinkedIn, Facebook, X,
   #     Threads, Pinterest, Reddit, Bluesky, Telegram y Google Business; permite programar posts.
