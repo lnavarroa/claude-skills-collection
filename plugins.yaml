@@ -508,6 +508,21 @@ marketplaces:
   - repo: https://github.com/pbakaus/impeccable
     plugins: [impeccable]
     sparse: [.claude-plugin, plugin]
+  # earshot (Leon Lin / Leonxlnx, MIT): "oídos" para agentes: Claude no puede escuchar, earshot sí. Dos skills:
+  #   - earshot: crea efectos de sonido desde palabras con un catálogo de 922 diseños (interfaz, objetos, ambiente...)
+  #     renderizados en código y libres de usar; si no existe, lo construye (earshot build). También escucha cualquier
+  #     archivo de audio y lo describe en palabras y números (volumen, si suena real, qué le falta), elige y recorta SFX.
+  #   - real-sound: reemplaza los sonidos sintéticos de relleno de videos hechos con código (Remotion, HyperFrames,
+  #     cinematic-skill...) por grabaciones reales con licencia: whooshes, risers, clics, ambiente y música, con
+  #     reglas de mezcla y control de calidad.
+  #   - Requiere Python 3.10+ y ffmpeg; solo CPU. El CLI/MCP se instala aparte (ver tools: earshot). Uso:
+  #     earshot make "pasos sobre grava, tres variaciones" -o pasos.ogg, o "pon sonido real a este video".
+  #   - Vender como servicio (TokensLab): diseño sonoro para videos, apps y juegos (sonidos de interfaz, efectos y
+  #     mezcla), y "sonorización" de videos promocionales para que suenen profesionales.
+  #   - A quién ofrecerlo: productoras y editores de video, estudios de juegos (incluido Roblox), apps móviles,
+  #     agencias de publicidad, creadores de contenido y podcasts.
+  - repo: https://github.com/Leonxlnx/earshot
+    plugins: [earshot]
   # ===== ROBLOX =====
   # roblox-dev-kit (Wojciech Jeleń, MIT) — "Roblox Dev Skill": plugin "roblox" que arma el entorno profesional para hacer
   #   juegos de Roblox con IA: instala la cadena de herramientas (Rokit, Rojo, Wally, StyLua, Selene, luau-lsp, Lune,
@@ -1145,3 +1160,12 @@ tools:
     command: blink
     install: rokit add --global 1Axen/blink
     install_windows: rokit add --global 1Axen/blink
+  # earshot CLI/MCP (MIT): la herramienta que usan las skills earshot y real-sound (hacer, escuchar y revisar sonidos).
+  #   Instalar desde GitHub (el nombre "earshot" en PyPI es de otro proyecto). Pesa ~350 MB (numpy, scipy, numba).
+  #   Revisión: earshot doctor. Para que Claude "escuche" con modelo: instala antes torch CPU y el extra [listen].
+  #   - Vender como servicio (TokensLab): ver la entrada del plugin earshot.
+  #   - A quién ofrecerlo: ver la entrada del plugin earshot.
+  - repo: https://github.com/Leonxlnx/earshot
+    command: earshot
+    install: uv tool install "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"
+    install_windows: uv tool install "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"

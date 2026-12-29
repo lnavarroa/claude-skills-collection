@@ -260,6 +260,15 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "openverse-sfx": {
+    "url": "https://github.com/Varnan-Tech/opendirectory/tree/main/skills/openverse-sfx",
+    "repo": "Varnan-Tech/opendirectory",
+    "ref": "main",
+    "path_in_repo": "skills/openverse-sfx",
+    "commit": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "openwhispr-cli": {
     "url": "https://github.com/OpenWhispr/openwhispr/tree/main/agent-skills/openwhispr-cli",
     "repo": "OpenWhispr/openwhispr",

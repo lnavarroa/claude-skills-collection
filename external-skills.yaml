@@ -267,3 +267,14 @@ skills:
   #   - A quién ofrecerlo: equipos de TI y seguridad, fintech, salud y empresas que adoptan agentes.
   - url: https://github.com/NVIDIA/SkillSpector/tree/main/skills/skill-inspector
     category: externas
+  # openverse-sfx (Varnan-Tech opendirectory, MIT): banda sonora con licencia para cualquier video, gratis: busca entre
+  #   5,2 millones de audios libres de Openverse (CC0, CC-BY, dominio público; sin API key), cuadra la música al ritmo
+  #   de los cortes (librosa), pone un efecto por cada movimiento importante, baja la música bajo la voz, masteriza a
+  #   -16 LUFS y verifica la mezcla con ffmpeg. Guarda los créditos/licencias de cada audio.
+  #   - Requiere ffmpeg y Python con librosa (pip install --user --break-system-packages librosa).
+  #   - Uso: "ponle música épica y efectos con licencia a este video de la batalla de Kursk".
+  #   - Vender como servicio (TokensLab): musicalización y efectos con licencia verificada para videos de clientes
+  #     (sin riesgo de reclamos de copyright en YouTube o Meta).
+  #   - A quién ofrecerlo: creadores y canales de YouTube, agencias, productoras, marcas en redes, ONG y colegios.
+  - url: https://github.com/Varnan-Tech/opendirectory/tree/main/skills/openverse-sfx
+    category: externas
