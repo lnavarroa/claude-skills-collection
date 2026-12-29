@@ -587,6 +587,35 @@ projects:
   #     profesores particulares, talleres mecánicos, gimnasios y coaches.
   - repo: https://github.com/calcom/cal.diy
     post_install: yarn
+  # Agent Video Toolkit (Digital Samba, MIT; antes "claude-code-video-toolkit"): estudio de producción de video para
+  #   Claude Code: guion, voz en off con IA, música, imágenes y clips generados, y render a MP4 con Remotion.
+  #   - Trae 20+ skills en .claude/skills (remotion, elevenlabs, ffmpeg, moviepy, blender, acestep, ltx2, qwen-edit,
+  #     playwright-recording, parody-short...) y comandos /setup, /video y /template. Se usa abriendo claude en la carpeta.
+  #   - Modelos abiertos (Qwen3-TTS para voz, FLUX.2 para imágenes, ACE-Step para música) corriendo en TU cuenta de GPU
+  #     en la nube: Modal (recomendado, US$30/mes gratis en el plan Starter) o RunPod. Un video de 90 s costó ~US$0,33.
+  #   - Requiere Node 22+ (24 LTS), uv y ffmpeg. Después de clonar: uv sync, luego claude → /setup → /video.
+  #   - Uso: "/video explainer de 60 s sobre la batalla de Midway con mapa animado y narración épica".
+  #   - Vender como servicio (TokensLab): producción de videos explicativos, promocionales y de producto con IA a
+  #     costo muy bajo (centavos por video) y margen alto; paquetes mensuales para redes o YouTube.
+  #   - A quién ofrecerlo: startups y SaaS (demos y explainers), academias y cursos online, inmobiliarias, ONG y
+  #     organismos públicos (campañas), marcas en redes, canales de YouTube sin rostro y agencias que subcontratan.
+  - repo: https://github.com/digitalsamba/agent-video-toolkit
+    post_install: uv sync
+  # Stickman Video Director (doorlessai, antes kaomei; MIT): convierte un tema, artículo o guion en un video de "monitos
+  #   de palitos" (stickman) para YouTube, Shorts o TikTok sin rostro, con 20+ estilos.
+  #   - Modo Director: plan de dirección, storyboard y prompts escena por escena para modelos de video (Gemini Omni
+  #     Flash, etc.), antes de gastar créditos. Modo Autopilot: video terminado con voz en off, subtítulos, movimiento y
+  #     efectos de sonido, animando capas en código. "Channel Autopilot": una semana de videos con miniaturas y títulos.
+  #   - La skill (skills/directing-stickman-videos) es enorme (~2.800 archivos con librería de audio y estilos), por eso
+  #     va como proyecto y se enlaza a ~/.claude/skills con el post_install. La primera vez revisa y te ayuda a instalar
+  #     lo que falte (Node, Python, ffmpeg y, según el modo, keys de modelos de video/imagen/voz).
+  #   - Uso: "haz un video stickman de 60 s, estilo humor histórico, sobre por qué la Línea Maginot falló".
+  #   - Vender como servicio (TokensLab): videos explicativos animados de bajo costo (stickman/whiteboard) para
+  #     capacitación, marketing y redes; paquete semanal para canales sin rostro.
+  #   - A quién ofrecerlo: empresas (inducción y capacitación), colegios y preuniversitarios, fintech y seguros
+  #     (explicar productos), salud pública y ONG (campañas), creadores de canales sin rostro y agencias.
+  - repo: https://github.com/doorlessai/stickman-video-director
+    post_install: ln -sfn "$PWD/skills/directing-stickman-videos" ~/.claude/skills/directing-stickman-videos
 tools:
   # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
   #   - Útil para traer material de referencia o clips para editar con las skills de video.
@@ -765,3 +794,18 @@ tools:
     command: cap
     install: descargar Cap Desktop desde https://cap.so/download (Linux/Windows/macOS)
     install_windows: descargar Cap Desktop desde https://cap.so/download
+  # claude-code-templates (davila7, MIT): CLI y catálogo web (aitmpl.com) con cientos de componentes listos para Claude
+  #   Code: agentes, comandos, configuraciones, hooks, servidores MCP, settings y skills. Los instalas en tu proyecto con
+  #   un comando; también trae analítica de tus sesiones (--analytics), monitor de chats (--chats) y chequeo de salud.
+  #   - Uso: npx claude-code-templates@latest (menú interactivo), o directo:
+  #       npx claude-code-templates@latest --agent development-team/frontend-developer --yes
+  #       npx claude-code-templates@latest --mcp database/supabase --yes
+  #   - Ojo: lo que instala queda en .claude/ del proyecto; revisa hooks y MCP de terceros antes de aceptarlos.
+  #   - Vender como servicio (TokensLab): configurar Claude Code para equipos de desarrollo de clientes (agentes,
+  #     comandos, hooks y MCP a medida) y capacitarlos; "kit de IA para programadores" llave en mano.
+  #   - A quién ofrecerlo: software factories y agencias de desarrollo, startups con equipo técnico, áreas de TI de
+  #     pymes y empresas medianas, bootcamps y universidades (cursos de programación con IA).
+  - repo: https://github.com/davila7/claude-code-templates
+    command: claude-code-templates
+    install: npm install -g claude-code-templates   (o usar npx claude-code-templates@latest sin instalar)
+    install_windows: npm install -g claude-code-templates

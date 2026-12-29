@@ -122,3 +122,43 @@ skills:
   #   - A quién ofrecerlo: clínicas, peluquerías, estudios profesionales, gimnasios y servicios a domicilio.
   - url: https://github.com/calcom/cal.diy/tree/main/agents/skills/calcom-api
     category: externas
+  # lead-research-assistant (Composio awesome-claude-skills, Apache-2.0): encuentra clientes potenciales: analiza tu negocio, busca empresas objetivo y propone cómo contactarlas.
+  #   - Vender como servicio (TokensLab): prospección B2B: listas de clientes calificados con contacto sugerido.
+  #   - A quién ofrecerlo: consultoras, agencias, software factories, distribuidores y empresas de servicios B2B.
+  - url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/lead-research-assistant
+    category: externas
+  # competitive-ads-extractor (Composio awesome-claude-skills, Apache-2.0): extrae y analiza los anuncios de la competencia (bibliotecas de anuncios de Facebook, LinkedIn, etc.): mensajes, problemas que atacan y creatividades.
+  #   - Vender como servicio (TokensLab): informe mensual de anuncios de la competencia con ideas de campañas.
+  #   - A quién ofrecerlo: agencias de marketing, e-commerce, inmobiliarias, clínicas estéticas y marcas que pautan en Meta.
+  - url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/competitive-ads-extractor
+    category: externas
+  # content-research-writer (Composio awesome-claude-skills, Apache-2.0): escribe contenido investigado: busca fuentes, agrega citas, mejora ganchos y esquemas, y da feedback mientras escribes. Útil para guiones del canal.
+  #   - Vender como servicio (TokensLab): artículos de blog y guiones con fuentes verificadas para SEO y redes.
+  #   - A quién ofrecerlo: pymes con blog, clínicas, estudios profesionales, medios digitales y agencias de contenido.
+  - url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/content-research-writer
+    category: externas
+  # domain-name-brainstormer (Composio awesome-claude-skills, Apache-2.0): genera ideas de nombres de dominio y revisa disponibilidad en varios TLD (.com, .io, .ai, .cl...).
+  #   - Vender como servicio (TokensLab): naming y registro de dominio como parte del paquete de sitio web (VendeHub).
+  #   - A quién ofrecerlo: emprendedores, startups y pymes que lanzan marca o sitio nuevo.
+  - url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/domain-name-brainstormer
+    category: externas
+  # meeting-insights-analyzer (Composio awesome-claude-skills, Apache-2.0): analiza transcripciones de reuniones y encuentra patrones de comunicación (quién habla más, evasivas, muletillas) con consejos concretos. Combina con OpenWhispr.
+  #   - Vender como servicio (TokensLab): coaching de reuniones de ventas y de liderazgo basado en grabaciones.
+  #   - A quién ofrecerlo: equipos comerciales, gerentes, consultoras y empresas de capacitación.
+  - url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer
+    category: externas
+  # tailored-resume-generator (Composio awesome-claude-skills, Apache-2.0): adapta el currículum a cada oferta de trabajo resaltando la experiencia que pide. Complementa career-ops y AI Job Search.
+  #   - Vender como servicio (TokensLab): CV y carta adaptados por postulación, en paquete.
+  #   - A quién ofrecerlo: profesionales buscando trabajo, OTEC, oficinas de empleabilidad de universidades e institutos.
+  - url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/tailored-resume-generator
+    category: externas
+  # invoice-organizer (Composio awesome-claude-skills, Apache-2.0): ordena facturas y boletas para impuestos: lee archivos desordenados, extrae los datos, los renombra y los clasifica en carpetas.
+  #   - Vender como servicio (TokensLab): orden documental contable mensual (facturas, boletas, gastos) antes de enviarlas al contador.
+  #   - A quién ofrecerlo: pymes, emprendedores, independientes que emiten boletas de honorarios y estudios contables.
+  - url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/invoice-organizer
+    category: externas
+  # video-downloader → skill "youtube-downloader" (Composio awesome-claude-skills, Apache-2.0): descarga videos de YouTube con la calidad y formato que elijas (usa yt-dlp). Útil para investigar referencias del canal.
+  #   - Vender como servicio (TokensLab): recopilación de material de referencia y respaldos de videos propios del cliente.
+  #   - A quién ofrecerlo: agencias, productoras y creadores (solo contenido propio o con permiso).
+  - url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/video-downloader
+    category: externas

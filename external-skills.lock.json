@@ -71,6 +71,24 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "competitive-ads-extractor": {
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/competitive-ads-extractor",
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "ref": "master",
+    "path_in_repo": "competitive-ads-extractor",
+    "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+    "category": "externas",
+    "license": null
+  },
+  "content-research-writer": {
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/content-research-writer",
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "ref": "master",
+    "path_in_repo": "content-research-writer",
+    "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+    "category": "externas",
+    "license": null
+  },
   "docling": {
     "url": "https://github.com/docling-project/docling/tree/main/docling/.agents/skills/docling",
     "repo": "docling-project/docling",
@@ -79,6 +97,15 @@
     "commit": "97a0c7a8d44d70c7a57103433ed3e74f0e2aa81a",
     "category": "externas",
     "license": "LICENSE"
+  },
+  "domain-name-brainstormer": {
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/domain-name-brainstormer",
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "ref": "master",
+    "path_in_repo": "domain-name-brainstormer",
+    "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+    "category": "externas",
+    "license": null
   },
   "find-skills": {
     "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
@@ -89,6 +116,15 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "invoice-organizer": {
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/invoice-organizer",
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "ref": "master",
+    "path_in_repo": "invoice-organizer",
+    "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+    "category": "externas",
+    "license": null
+  },
   "launch-video": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
     "repo": "charlie947/motion-graphics-skills",
@@ -98,6 +134,15 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "lead-research-assistant": {
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/lead-research-assistant",
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "ref": "master",
+    "path_in_repo": "lead-research-assistant",
+    "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+    "category": "externas",
+    "license": null
+  },
   "loop-cover": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
     "repo": "charlie947/motion-graphics-skills",
@@ -106,6 +151,15 @@
     "commit": "229022ebca76972e119e36ada23a1648d51665ab",
     "category": "externas",
     "license": "LICENSE"
+  },
+  "meeting-insights-analyzer": {
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/meeting-insights-analyzer",
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "ref": "master",
+    "path_in_repo": "meeting-insights-analyzer",
+    "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+    "category": "externas",
+    "license": null
   },
   "milestone-reveal": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
@@ -215,6 +269,15 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "tailored-resume-generator": {
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/tailored-resume-generator",
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "ref": "master",
+    "path_in_repo": "tailored-resume-generator",
+    "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+    "category": "externas",
+    "license": null
+  },
   "title-sequence-3d": {
     "url": "https://github.com/charlie947/motion-graphics-skills/tree/main/skills",
     "repo": "charlie947/motion-graphics-skills",
@@ -257,6 +320,15 @@
     "ref": "main",
     "path_in_repo": "skills/web-design-guidelines",
     "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "category": "externas",
+    "license": null
+  },
+  "youtube-downloader": {
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/video-downloader",
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "ref": "master",
+    "path_in_repo": "video-downloader",
+    "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
     "category": "externas",
     "license": null
   }
