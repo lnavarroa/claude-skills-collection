@@ -212,3 +212,58 @@ skills:
   #   - A quién ofrecerlo: clientes de VendeHub, tiendas online, emprendedores en dropshipping y vendedores de marketplaces.
   - url: https://github.com/nexscope-ai/eCommerce-Skills/tree/main/profit-margin-calculator/profit-margin-calculator-shopify
     category: externas
+  # youtube-trending-scanner (youtube-data-skills de nikhilbhansali, MIT): qué está en tendencia ahora en un nicho: videos que despegan (outliers por velocidad), canales que crecen y temas nuevos. Uso: /youtube-trending-scanner "WW2 history" --days 14.
+  #   Requiere YT_API_KEY (YouTube Data API v3, gratis en Google Cloud Console): echo 'export YT_API_KEY=...' >> ~/.bashrc
+  #   - Vender como servicio (TokensLab): investigación de nicho y competencia en YouTube con plan de contenidos mensual.
+  #   - A quién ofrecerlo: youtubers y creadores, marcas con canal, academias, agencias de marketing y medios.
+  - url: https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-trending-scanner
+    category: externas
+  # youtube-competitor-analyzer (youtube-data-skills de nikhilbhansali, MIT): encuentra y analiza canales competidores (búsqueda, categoría, contenido similar y canales relacionados).
+  #   Requiere YT_API_KEY (YouTube Data API v3, gratis en Google Cloud Console): echo 'export YT_API_KEY=...' >> ~/.bashrc
+  #   - Vender como servicio (TokensLab): investigación de nicho y competencia en YouTube con plan de contenidos mensual.
+  #   - A quién ofrecerlo: youtubers y creadores, marcas con canal, academias, agencias de marketing y medios.
+  - url: https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-competitor-analyzer
+    category: externas
+  # youtube-topic-researcher (youtube-data-skills de nikhilbhansali, MIT): investiga un tema o nicho: videos top, vacíos de contenido, outliers y saturación del nicho.
+  #   Requiere YT_API_KEY (YouTube Data API v3, gratis en Google Cloud Console): echo 'export YT_API_KEY=...' >> ~/.bashrc
+  #   - Vender como servicio (TokensLab): investigación de nicho y competencia en YouTube con plan de contenidos mensual.
+  #   - A quién ofrecerlo: youtubers y creadores, marcas con canal, academias, agencias de marketing y medios.
+  - url: https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-topic-researcher
+    category: externas
+  # youtube-comment-miner (youtube-data-skills de nikhilbhansali, MIT): saca ideas, preguntas del público, dolores y señales de monetización de los comentarios.
+  #   Requiere YT_API_KEY (YouTube Data API v3, gratis en Google Cloud Console): echo 'export YT_API_KEY=...' >> ~/.bashrc
+  #   - Vender como servicio (TokensLab): investigación de nicho y competencia en YouTube con plan de contenidos mensual.
+  #   - A quién ofrecerlo: youtubers y creadores, marcas con canal, academias, agencias de marketing y medios.
+  - url: https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-comment-miner
+    category: externas
+  # youtube-title-tag-optimizer (youtube-data-skills de nikhilbhansali, MIT): optimiza título, tags y descripción antes de publicar, imitando los patrones de los videos que mejor rankean.
+  #   Requiere YT_API_KEY (YouTube Data API v3, gratis en Google Cloud Console): echo 'export YT_API_KEY=...' >> ~/.bashrc
+  #   - Vender como servicio (TokensLab): investigación de nicho y competencia en YouTube con plan de contenidos mensual.
+  #   - A quién ofrecerlo: youtubers y creadores, marcas con canal, academias, agencias de marketing y medios.
+  - url: https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-title-tag-optimizer
+    category: externas
+  # youtube-thumbnail-analyzer (youtube-data-skills de nikhilbhansali, MIT): descarga y analiza visualmente las miniaturas de los videos top de un tema o canal.
+  #   Requiere YT_API_KEY (YouTube Data API v3, gratis en Google Cloud Console): echo 'export YT_API_KEY=...' >> ~/.bashrc
+  #   - Vender como servicio (TokensLab): investigación de nicho y competencia en YouTube con plan de contenidos mensual.
+  #   - A quién ofrecerlo: youtubers y creadores, marcas con canal, academias, agencias de marketing y medios.
+  - url: https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-thumbnail-analyzer
+    category: externas
+  # youtube-channel-breakdown (youtube-data-skills de nikhilbhansali, MIT): desarma un canal completo: qué publica, qué le funciona y por qué.
+  #   Requiere YT_API_KEY (YouTube Data API v3, gratis en Google Cloud Console): echo 'export YT_API_KEY=...' >> ~/.bashrc
+  #   - Vender como servicio (TokensLab): investigación de nicho y competencia en YouTube con plan de contenidos mensual.
+  #   - A quién ofrecerlo: youtubers y creadores, marcas con canal, academias, agencias de marketing y medios.
+  - url: https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-channel-breakdown
+    category: externas
+  # youtube-content-strategist (youtube-data-skills de nikhilbhansali, MIT): estrategia y calendario de contenido de 30 días cruzando tu canal con los datos del nicho.
+  #   Requiere YT_API_KEY (YouTube Data API v3, gratis en Google Cloud Console): echo 'export YT_API_KEY=...' >> ~/.bashrc
+  #   - Vender como servicio (TokensLab): investigación de nicho y competencia en YouTube con plan de contenidos mensual.
+  #   - A quién ofrecerlo: youtubers y creadores, marcas con canal, academias, agencias de marketing y medios.
+  - url: https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-content-strategist
+    category: externas
+  # skill-inspector (NVIDIA SkillSpector, Apache-2.0): revisa una skill antes de instalarla (¿es segura, confiable,
+  #   tiene permisos de más o algo malicioso?) usando el CLI skillspector más una lectura del código fuente.
+  #   Requiere el CLI skillspector (ver tools: en plugins.yaml). Uso: "¿es segura esta skill? <link>".
+  #   - Vender como servicio (TokensLab): auditoría de skills, plugins y MCP para empresas.
+  #   - A quién ofrecerlo: equipos de TI y seguridad, fintech, salud y empresas que adoptan agentes.
+  - url: https://github.com/NVIDIA/SkillSpector/tree/main/skills/skill-inspector
+    category: externas

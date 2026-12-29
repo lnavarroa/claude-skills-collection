@@ -341,6 +341,15 @@
     "category": "core",
     "license": "LICENSE.txt"
   },
+  "skill-inspector": {
+    "url": "https://github.com/NVIDIA/SkillSpector/tree/main/skills/skill-inspector",
+    "repo": "NVIDIA/SkillSpector",
+    "ref": "main",
+    "path_in_repo": "skills/skill-inspector",
+    "commit": "ce87116417b034365eca9e9b06a1ba6d185d35b0",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "sprite-stacking": {
     "url": "https://github.com/danielwh2/sprite-stacking/tree/main/skills/sprite-stacking",
     "repo": "danielwh2/sprite-stacking",
@@ -413,6 +422,42 @@
     "category": "externas",
     "license": null
   },
+  "youtube-channel-breakdown": {
+    "url": "https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-channel-breakdown",
+    "repo": "nikhilbhansali/youtube-data-skills",
+    "ref": "master",
+    "path_in_repo": "skills/youtube-channel-breakdown",
+    "commit": "efd8a46da51bf7929b81569db414b91356457e2d",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "youtube-comment-miner": {
+    "url": "https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-comment-miner",
+    "repo": "nikhilbhansali/youtube-data-skills",
+    "ref": "master",
+    "path_in_repo": "skills/youtube-comment-miner",
+    "commit": "efd8a46da51bf7929b81569db414b91356457e2d",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "youtube-competitor-analyzer": {
+    "url": "https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-competitor-analyzer",
+    "repo": "nikhilbhansali/youtube-data-skills",
+    "ref": "master",
+    "path_in_repo": "skills/youtube-competitor-analyzer",
+    "commit": "efd8a46da51bf7929b81569db414b91356457e2d",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "youtube-content-strategist": {
+    "url": "https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-content-strategist",
+    "repo": "nikhilbhansali/youtube-data-skills",
+    "ref": "master",
+    "path_in_repo": "skills/youtube-content-strategist",
+    "commit": "efd8a46da51bf7929b81569db414b91356457e2d",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "youtube-downloader": {
     "url": "https://github.com/ComposioHQ/awesome-claude-skills/tree/master/video-downloader",
     "repo": "ComposioHQ/awesome-claude-skills",
@@ -421,5 +466,41 @@
     "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
     "category": "externas",
     "license": null
+  },
+  "youtube-thumbnail-analyzer": {
+    "url": "https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-thumbnail-analyzer",
+    "repo": "nikhilbhansali/youtube-data-skills",
+    "ref": "master",
+    "path_in_repo": "skills/youtube-thumbnail-analyzer",
+    "commit": "efd8a46da51bf7929b81569db414b91356457e2d",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "youtube-title-tag-optimizer": {
+    "url": "https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-title-tag-optimizer",
+    "repo": "nikhilbhansali/youtube-data-skills",
+    "ref": "master",
+    "path_in_repo": "skills/youtube-title-tag-optimizer",
+    "commit": "efd8a46da51bf7929b81569db414b91356457e2d",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "youtube-topic-researcher": {
+    "url": "https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-topic-researcher",
+    "repo": "nikhilbhansali/youtube-data-skills",
+    "ref": "master",
+    "path_in_repo": "skills/youtube-topic-researcher",
+    "commit": "efd8a46da51bf7929b81569db414b91356457e2d",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "youtube-trending-scanner": {
+    "url": "https://github.com/nikhilbhansali/youtube-data-skills/tree/master/skills/youtube-trending-scanner",
+    "repo": "nikhilbhansali/youtube-data-skills",
+    "ref": "master",
+    "path_in_repo": "skills/youtube-trending-scanner",
+    "commit": "efd8a46da51bf7929b81569db414b91356457e2d",
+    "category": "externas",
+    "license": "LICENSE"
   }
 }

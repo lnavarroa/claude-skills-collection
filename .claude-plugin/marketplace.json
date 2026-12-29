@@ -60,6 +60,7 @@
         "./external/reel-export",
         "./external/reference-to-motion",
         "./external/shopify-dropshipping",
+        "./external/skill-inspector",
         "./external/sprite-stacking",
         "./external/tailored-resume-generator",
         "./external/tiktok-shop-trending-products",
@@ -68,7 +69,15 @@
         "./external/voicestudio",
         "./external/vox-explainer",
         "./external/web-design-guidelines",
-        "./external/youtube-downloader"
+        "./external/youtube-channel-breakdown",
+        "./external/youtube-comment-miner",
+        "./external/youtube-competitor-analyzer",
+        "./external/youtube-content-strategist",
+        "./external/youtube-downloader",
+        "./external/youtube-thumbnail-analyzer",
+        "./external/youtube-title-tag-optimizer",
+        "./external/youtube-topic-researcher",
+        "./external/youtube-trending-scanner"
       ]
     },
     {
@@ -124,6 +133,7 @@
         "./external/reference-to-motion",
         "./external/shopify-dropshipping",
         "./external/skill-creator",
+        "./external/skill-inspector",
         "./external/sprite-stacking",
         "./external/tailored-resume-generator",
         "./external/tiktok-shop-trending-products",
@@ -132,7 +142,15 @@
         "./external/voicestudio",
         "./external/vox-explainer",
         "./external/web-design-guidelines",
+        "./external/youtube-channel-breakdown",
+        "./external/youtube-comment-miner",
+        "./external/youtube-competitor-analyzer",
+        "./external/youtube-content-strategist",
         "./external/youtube-downloader",
+        "./external/youtube-thumbnail-analyzer",
+        "./external/youtube-title-tag-optimizer",
+        "./external/youtube-topic-researcher",
+        "./external/youtube-trending-scanner",
         "./skills/buscar-nichos",
         "./skills/crear-skill"
       ]

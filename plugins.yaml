@@ -396,6 +396,56 @@ marketplaces:
   #     apps educativas y de gamificación, marcas que quieren una mascota pixel art, creadores de stickers y streamers.
   - repo: https://github.com/SpriteCook/claude-plugin
     plugins: [spritecook]
+  # last30days (Matt Van Horn, MIT): "espía de nicho": investiga qué se dijo de un tema en los últimos 30 días en Reddit,
+  #   X, YouTube, TikTok, Instagram, Hacker News, Polymarket, GitHub y más, y lo ordena por votos, likes y dinero real
+  #   (no por lo que eligen los editores). Ideal para validar qué está pegando antes de escribir un guion o un post.
+  #   - Reddit, HN, Polymarket y GitHub funcionan sin configurar nada; la primera vez un asistente activa X, YouTube,
+  #     TikTok, etc. (algunas fuentes piden keys, p. ej. SCRAPECREATORS_API_KEY).
+  #   - Uso: /last30days "World War 2 documentaries", /last30days "dropshipping Chile".
+  #   - Vender como servicio (TokensLab): reporte mensual de tendencias y "escucha social" de un nicho o una marca, con
+  #     ideas de contenido y de productos basadas en lo que la gente realmente comenta.
+  #   - A quién ofrecerlo: agencias de marketing, creadores de contenido, marcas y e-commerce, startups (validar
+  #     ideas), medios y consultoras.
+  - repo: https://github.com/mvanhorn/last30days-skill
+    plugins: [last30days]
+  # claude-mem (Alex Newman / thedotmack, Apache-2.0): memoria persistente para Claude Code entre sesiones: registra lo
+  #   que Claude hace (observaciones), lo comprime con IA y al abrir una sesión nueva en el mismo proyecto le inyecta el
+  #   contexto relevante, así no hay que volver a explicar el proyecto. Búsqueda en tu historial con skills/MCP.
+  #   - La memoria queda local en ~/.claude-mem; sincronizar a la nube (cmem.ai) es opcional. Ojo: la analítica de uso
+  #     viene activada por defecto; para no compartir nada: export CLAUDE_MEM_ONLINE_OPTIN=false. Corre un worker local.
+  #     Lo que pongas entre <private>...</private> no se guarda.
+  #   - Requiere Node 20.19+ (o 22.12+). Alternativa al plugin: npx claude-mem install.
+  #   - Uso: automático; "¿qué hicimos ayer en el bot de Bitget?" para buscar en la memoria.
+  #   - Vender como servicio (TokensLab): configurar entornos de Claude Code con memoria de proyecto para equipos, para
+  #     que los agentes conserven el contexto del cliente entre sesiones (menos tokens y menos repetir).
+  #   - A quién ofrecerlo: software factories y agencias con varios proyectos, consultores freelance, equipos de TI que
+  #     adoptan Claude Code.
+  - repo: https://github.com/thedotmack/claude-mem
+    plugins: [claude-mem]
+  # ponytail (Dietrich Gebert, MIT): hace que Claude escriba el cambio MÁS CHICO que resuelve la tarea completa:
+  #   reutiliza el código que ya existe, la librería estándar y lo que trae la plataforma antes de agregar dependencias
+  #   (ej. <input type="date"> en vez de instalar un date picker). Según sus pruebas: mucho menos código, menos costo y
+  #   más rapidez, sin dejar de poner tests a la lógica riesgosa.
+  #   - Comandos: /ponytail (activar o nivel), /ponytail-review (revisa tus cambios), /ponytail-audit (revisa el repo),
+  #     /ponytail-debt (lista los atajos pendientes marcados con "ponytail:"), /ponytail-gain (cuánto ahorraste), /ponytail-help.
+  #     "stop ponytail" lo apaga. En Claude Code 2.1.290+ muestra una barra con el ahorro.
+  #   - Ojo: choca un poco con superpowers (que pide más planificación); úsalos según la tarea.
+  #   - Vender como servicio (TokensLab): desarrollo "lean" con IA: entregas más rápidas y baratas de mantener, y
+  #     auditorías de código para recortar complejidad y dependencias innecesarias.
+  #   - A quién ofrecerlo: startups con poco presupuesto, pymes con sistemas inflados, agencias web, proyectos
+  #     heredados que nadie entiende.
+  - repo: https://github.com/DietrichGebert/ponytail
+    plugins: [ponytail]
+  # Agent Reach (Neo Reid / Panniantong, MIT): le da a Claude ojos sobre redes y sitios difíciles, solo lectura:
+  #   subtítulos y transcripción de YouTube (y Bilibili), hilos y comentarios de Reddit, posts de X/Twitter, GitHub,
+  #   podcasts, páginas web, LinkedIn/empleos, Xiaohongshu (RedNote) y cotizaciones. Plugin + CLI/MCP agent-reach.
+  #   - Requiere el CLI (ver tools: agent-reach). La mayoría de las fuentes es gratis; transcribir audio pide key de Groq
+  #     u OpenAI; X requiere iniciar sesión (experimental). Uso: "con agent reach lee los comentarios de este video".
+  #   - Vender como servicio (TokensLab): monitoreo de conversaciones sobre una marca o competencia en Reddit, YouTube
+  #     y X, con informes de opinión y oportunidades.
+  #   - A quién ofrecerlo: agencias de marketing y PR, marcas, e-commerce, startups, investigadores y consultoras.
+  - repo: https://github.com/Panniantong/Agent-Reach
+    plugins: [agent-reach]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
@@ -643,6 +693,19 @@ projects:
   #   - A quién ofrecerlo: clientes de VendeHub, emprendedores que parten en dropshipping, pymes que venden en
   #     MercadoLibre, Shopify o TikTok Shop, importadores y marcas que quieren vender en Amazon o Walmart.
   - repo: https://github.com/nexscope-ai/eCommerce-Skills
+  # FreeLLMAPI (Tashfeen Ahmed, MIT): proxy que junta los planes gratis de muchos proveedores de IA (Groq, Cerebras,
+  #   SambaNova, Mistral, OpenRouter, GitHub Models, Gemini, Cloudflare, Cohere...) detrás de UN endpoint compatible con
+  #   OpenAI (/v1), con failover automático cuando uno se agota. Miles de millones de tokens gratis al mes en total.
+  #   - Útil para tus propios scripts y apps (bot de trading, pipeline del canal, chatbots de clientes) con modelos
+  #     baratos; NO reemplaza a Claude en Claude Code. Cada proveedor tiene sus límites y términos de uso del plan gratis.
+  #   - Requiere Node 20+. Después de clonar: npm install && cp .env.example .env, poner ENCRYPTION_KEY
+  #     (openssl rand -hex 32) y npm run dev → dashboard en :5173 y API en :3001; ahí agregas las keys de cada proveedor.
+  #     También hay app de escritorio (.exe/.dmg) en Releases e imagen Docker.
+  #   - Vender como servicio (TokensLab): chatbots y automatizaciones con IA a costo casi cero para clientes pequeños
+  #     (prototipos, bots de FAQ), con la opción de pasar a modelos pagados cuando crezcan.
+  #   - A quién ofrecerlo: pymes y emprendimientos con poco presupuesto, ONG, colegios, proyectos estudiantiles y MVPs.
+  - repo: https://github.com/tashfeenahmed/freellmapi
+    post_install: npm install && cp -n .env.example .env
 tools:
   # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
   #   - Útil para traer material de referencia o clips para editar con las skills de video.
@@ -836,3 +899,23 @@ tools:
     command: claude-code-templates
     install: npm install -g claude-code-templates   (o usar npx claude-code-templates@latest sin instalar)
     install_windows: npm install -g claude-code-templates
+  # Agent Reach CLI (MIT): el programa que usa el plugin agent-reach para leer YouTube, Reddit, X, GitHub, podcasts y web.
+  #   Revisa la instalación con: agent-reach doctor. Si no aparece tras instalar: uv tool update-shell y abre otra terminal.
+  #   - Vender como servicio (TokensLab): ver la entrada del plugin Agent Reach.
+  #   - A quién ofrecerlo: ver la entrada del plugin Agent Reach.
+  - repo: https://github.com/Panniantong/Agent-Reach
+    command: agent-reach
+    install: uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+    install_windows: uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+  # SkillSpector (NVIDIA, Apache-2.0): escáner de seguridad para skills de agentes ANTES de instalarlas: detecta
+  #   vulnerabilidades, patrones maliciosos, inyección de instrucciones en el SKILL.md y permisos excesivos. Revisión
+  #   estática rápida y gratis (--no-llm) más una revisión semántica opcional con un LLM (Anthropic, OpenAI u Ollama local).
+  #   - Uso: skillspector scan https://github.com/usuario/skill  ·  skillspector scan ./external/<skill> --no-llm
+  #     Ojo: la parte estática da bastantes falsos positivos; lee el detalle antes de descartar una skill.
+  #   - Con la skill skill-inspector (external/) basta decirle a Claude "¿es segura esta skill?" antes de agregarla.
+  #   - Vender como servicio (TokensLab): auditoría de seguridad de skills, plugins y MCP antes de usarlos en una empresa.
+  #   - A quién ofrecerlo: empresas que adoptan agentes de IA, equipos de TI y seguridad, bancos, fintech y salud.
+  - repo: https://github.com/NVIDIA/SkillSpector
+    command: skillspector
+    install: uv tool install 'skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git'
+    install_windows: uv tool install "skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git"
