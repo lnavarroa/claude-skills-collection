@@ -289,6 +289,36 @@ marketplaces:
   - repo: https://github.com/uizze/uizze
     plugins: [uizze]
     sparse: [.claude-plugin, skills]
+  # claude-video / watch (Brad Bonanno, MIT): le da a Claude la capacidad de "ver" un video (link o archivo local).
+  #   - Baja el video con yt-dlp, saca frames con ffmpeg y la transcripción de los subtítulos (o WhisperX local /
+  #     Whisper en la nube como respaldo) y Claude responde preguntas sobre lo que pasa en el video.
+  #   - Con una GEMINI_API_KEY (gratis en Google AI Studio) el modelo de video de Google ve el video completo;
+  #     sin key o con videos privados usa el modo local (--engine local), que no sale de tu equipo.
+  #   - Requiere Python 3.10+, ffmpeg y yt-dlp al día. Debian: sudo apt install ffmpeg pipx &&
+  #     pipx install "yt-dlp[default,curl-cffi]" (+ Deno para YouTube). Trae un hook al iniciar sesión que revisa la instalación.
+  #   - Uso: /watch:watch https://youtu.be/... "¿qué estrategia de edición usa este video?". Para el canal: analizar
+  #     videos exitosos de la competencia (ritmo, ganchos, estructura).
+  #   - Vender como servicio (TokensLab): análisis de videos con IA: auditoría de anuncios y reels del cliente y de su
+  #     competencia (qué funciona, ganchos, mensajes) y resúmenes de reuniones, clases o capacitaciones grabadas.
+  #   - A quién ofrecerlo: agencias de marketing y de performance, marcas con publicidad en video, creadores de
+  #     contenido, academias y universidades, áreas de RR.HH. y capacitación, medios y productoras.
+  - repo: https://github.com/bradautomates/claude-video
+    plugins: [watch]
+  # claude-video-vision (Jordan Vasconcelos, MIT): otra forma de que Claude "vea" videos, vía un servidor MCP.
+  #   - Extrae frames con ffmpeg (Claude los ve como imágenes) y procesa el audio con Gemini (entiende voz y
+  #     también sonidos), Whisper local (gratis y sin internet) u OpenAI. Incluye un agente frame-describer.
+  #   - Se activa solo al mencionar un .mp4/.mov/.mkv o un link de YouTube. Comandos: /setup-video-vision
+  #     (elige backend y revisa dependencias, hacerlo la primera vez) y /watch-video.
+  #   - Requiere Node 24+ (el MCP corre con npx claude-video-vision@latest), ffmpeg y, según backend, GEMINI_API_KEY,
+  #     whisper.cpp u OPENAI_API_KEY.
+  #   - Diferencia con claude-video: este analiza mejor el audio (efectos, música); claude-video es más liviano y con
+  #     Gemini ve el video entero. Basta con usar uno; si tienes ambos, pide cuál usar.
+  #   - Vender como servicio (TokensLab): revisión de calidad de videos antes de publicar (cortes, audio, subtítulos)
+  #     y extracción de información de grabaciones: cámaras, inspecciones, demos de producto, tutoriales.
+  #   - A quién ofrecerlo: productoras y editores freelance, agencias de contenido, constructoras e inspectores
+  #     (videos de obra), empresas de seguridad, e-commerce (videos de producto) y empresas de capacitación.
+  - repo: https://github.com/jordanrendric/claude-video-vision
+    plugins: [claude-video-vision]
 
 skills:
   # cinecode (sarpstar, MIT): cortos, animaciones, comerciales y videoclips hechos con código, junto contigo.
