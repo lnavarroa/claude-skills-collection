@@ -254,6 +254,24 @@ marketplaces:
   #   - Ojo: le das permisos de escritura en tus cuentas; revisa cada acción antes de aprobarla.
   - repo: https://github.com/ComposioHQ/composio-plugin-cc
     plugins: [composio]
+  # Codex para Claude Code (OpenAI, oficial, Apache-2.0): usar Codex (el agente de OpenAI) desde Claude Code como
+  #   "segunda opinión" sobre tu código o para delegarle tareas.
+  #   - /codex:review: revisión de código normal de tus cambios sin commitear o de una rama (--base main). Solo lee, no
+  #     cambia nada. Para cambios grandes conviene --background y luego /codex:status y /codex:result.
+  #   - /codex:adversarial-review: revisión "abogado del diablo": cuestiona el diseño, los supuestos y busca fallas;
+  #     acepta texto de enfoque, ej: /codex:adversarial-review busca condiciones de carrera y problemas de seguridad.
+  #   - /codex:rescue: le pasa a Codex una tarea o un bug en que Claude se trabó (--resume para seguir el hilo,
+  #     --fresh para empezar de cero). También /codex:transfer, /codex:status, /codex:result y /codex:cancel.
+  #   - Opcional: /codex:setup --enable-review-gate hace que Codex revise cada respuesta de Claude antes de terminar
+  #     (gasta bastante más; desactívalo con --disable-review-gate).
+  #   - Requiere Node 18.18+, npm install -g @openai/codex y codex login con una cuenta de ChatGPT (sirve hasta la
+  #     gratis) o una API key de OpenAI. Primero corre /codex:setup. El uso descuenta de tus límites de Codex, no de Claude.
+  #   - Vender como servicio (TokensLab): auditoría de código con doble revisión de IA (Claude + Codex) antes de salir
+  #     a producción, con informe de hallazgos y su corrección; también rescate de proyectos trabados o heredados.
+  #   - A quién ofrecerlo: startups y SaaS con código hecho a la rápida o con IA, pymes con sistemas heredados,
+  #     agencias de desarrollo que quieren QA externo, fintech y e-commerce (pagos y datos sensibles).
+  - repo: https://github.com/openai/codex-plugin-cc
+    plugins: [codex]
   # Higgsfield (oficial, MIT): generación de imagen y video con IA + Virality Predictor, vía su CLI.
   #   - Virality Predictor: puntúa un clip de hasta 15 s ANTES de publicarlo: virality score (0-100), hook score,
   #     hold rate y "mapa cerebral" de atención. Ideal para probar los Shorts del canal. Requiere plan pagado de Higgsfield.
