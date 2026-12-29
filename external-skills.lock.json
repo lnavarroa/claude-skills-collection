@@ -35,6 +35,33 @@
     "category": "externas",
     "license": "LICENSE"
   },
+  "calcom-api": {
+    "url": "https://github.com/calcom/cal.diy/tree/main/agents/skills/calcom-api",
+    "repo": "calcom/cal.diy",
+    "ref": "main",
+    "path_in_repo": "agents/skills/calcom-api",
+    "commit": "f54cedca20f59de526c432f06d26e26ecd71b9ee",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "cap": {
+    "url": "https://github.com/CapSoftware/Cap/tree/main/apps/cli/skill/cap",
+    "repo": "CapSoftware/Cap",
+    "ref": "main",
+    "path_in_repo": "apps/cli/skill/cap",
+    "commit": "a3a85a7d1f93090df619d071c09b207d936f2201",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "cap-demo": {
+    "url": "https://github.com/CapSoftware/Cap/tree/main/apps/cli/skill/cap-demo",
+    "repo": "CapSoftware/Cap",
+    "ref": "main",
+    "path_in_repo": "apps/cli/skill/cap-demo",
+    "commit": "a3a85a7d1f93090df619d071c09b207d936f2201",
+    "category": "externas",
+    "license": "LICENSE"
+  },
   "cli-hub-meta-skill": {
     "url": "https://github.com/HKUDS/CLI-Anything/tree/main/cli-hub-meta-skill",
     "repo": "HKUDS/CLI-Anything",
@@ -140,6 +167,15 @@
     "ref": "skills",
     "path_in_repo": "skills/opengame",
     "commit": "f4beff78d0287705ce9acc9a4d405d41a0d2f35c",
+    "category": "externas",
+    "license": "LICENSE"
+  },
+  "openwhispr-cli": {
+    "url": "https://github.com/OpenWhispr/openwhispr/tree/main/agent-skills/openwhispr-cli",
+    "repo": "OpenWhispr/openwhispr",
+    "ref": "main",
+    "path_in_repo": "agent-skills/openwhispr-cli",
+    "commit": "2de8469db82c9fe6705e88946a08f7d62a67f137",
     "category": "externas",
     "license": "LICENSE"
   },

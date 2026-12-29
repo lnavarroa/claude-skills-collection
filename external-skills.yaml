@@ -96,3 +96,29 @@ skills:
   #     y preuniversitarios, y empresas que hacen capacitaciones en video.
   - url: https://github.com/kar2phi/video-lens/tree/main/skills/video-lens
     category: externas
+  # openwhispr-cli (OpenWhispr, MIT): enseña a Claude a usar el CLI openwhispr para manejar tus notas, carpetas,
+  #   transcripciones y audios (de la app local o la nube). Necesita OpenWhispr (ver tools: en plugins.yaml).
+  #   - Uso: "con openwhispr busca la nota de la reunión del lunes y saca las tareas".
+  #   - Vender como servicio (TokensLab): actas y seguimiento automático de reuniones.
+  #   - A quién ofrecerlo: consultoras, estudios jurídicos, directorios, equipos comerciales.
+  - url: https://github.com/OpenWhispr/openwhispr/tree/main/agent-skills/openwhispr-cli
+    category: externas
+  # cap (Cap Software, AGPL-3.0): hace que Claude use el CLI o el MCP de Cap para grabaciones, transcripciones,
+  #   capítulos, comentarios, compartir y analítica, sin abrir el navegador. Necesita Cap (ver tools: en plugins.yaml).
+  #   - Vender como servicio (TokensLab): gestión de bibliotecas de videos de capacitación y soporte.
+  #   - A quién ofrecerlo: SaaS, soporte técnico, RR.HH. y academias online.
+  - url: https://github.com/CapSoftware/Cap/tree/main/apps/cli/skill/cap
+    category: externas
+  # cap-demo (Cap Software, AGPL-3.0): genera un video demo 3D cinematográfico de cualquier URL: recorre la página, la
+  #   graba con un cursor virtual y le pone cámara 3D, fondo de marca y música.
+  #   - Uso: "haz un cap-demo de vendehub.cl". Necesita Cap Desktop.
+  #   - Vender como servicio (TokensLab): videos demo de sitios y apps para lanzamientos, landing y redes.
+  #   - A quién ofrecerlo: startups y SaaS, agencias web, tiendas online y apps recién lanzadas.
+  - url: https://github.com/CapSoftware/Cap/tree/main/apps/cli/skill/cap-demo
+    category: externas
+  # calcom-api (Cal.diy, MIT): guía para usar la API v2 de Cal.diy/Cal.com: reservas, tipos de evento, disponibilidad
+  #   y calendarios. Para integrar agendas en VendeHub o en sitios de clientes (ver Cal.diy en plugins.yaml).
+  #   - Vender como servicio (TokensLab): integración de reservas online en sitios web y WhatsApp.
+  #   - A quién ofrecerlo: clínicas, peluquerías, estudios profesionales, gimnasios y servicios a domicilio.
+  - url: https://github.com/calcom/cal.diy/tree/main/agents/skills/calcom-api
+    category: externas

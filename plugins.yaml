@@ -520,6 +520,57 @@ projects:
   #   - A quién ofrecerlo: bancos, aseguradoras y retail (asistentes virtuales), empresas de capacitación y e-learning,
   #     medios y noticieros, estudios de videojuegos, museos y agencias de marketing.
   - repo: https://github.com/NVIDIA/Audio2Face-3D-SDK
+  # Open Generative AI (Anil Matcha, MIT): estudio abierto para generar imágenes y videos con IA (600+ modelos en 14
+  #   "estudios": imagen, video, audio, lip sync, cine, flujos de trabajo), alternativa a Higgsfield/Freepik.
+  #   - Ojo: casi todos los modelos se usan a través de MuAPI (muapi.ai), con API key y pago por uso; hay opción de
+  #     modelos locales. "Sin filtros de contenido": úsalo con criterio.
+  #   - App de escritorio lista (.deb / .AppImage) en Releases; o desde el código: npm run setup && npm run dev
+  #     (web) o npm run electron:dev (escritorio). Requiere Node.
+  #   - Uso: abrir claude en la carpeta para adaptarla o generar en lote; o usar la app directamente.
+  #   - Vender como servicio (TokensLab): estudio de contenido visual con IA (fotos de producto, anuncios, videos cortos)
+  #     y también montar un "estudio de IA" con marca propia para un cliente (MuAPI ofrece marca blanca, desde US$49/mes).
+  #   - A quién ofrecerlo: tiendas online y marcas, agencias de marketing, inmobiliarias, restaurantes, creadores de
+  #     contenido y emprendedores que quieren su propio servicio de IA para revender.
+  - repo: https://github.com/Anil-matcha/Open-Generative-AI
+    post_install: npm run setup
+  # Chatwoot (MIT, salvo la carpeta enterprise/): plataforma de atención al cliente autoalojada, alternativa a
+  #   Intercom/Zendesk. Una sola bandeja para chat web, WhatsApp, Instagram, Facebook, Telegram, correo y más; centro de
+  #   ayuda (FAQ), y Captain, un agente de IA que responde las preguntas frecuentes.
+  #   - Se instala con Docker (servidor o VPS; pesa varios GB). Después de clonar:
+  #       cp .env.example .env   (editar SECRET_KEY_BASE, dominio, correo)
+  #       docker compose -f docker-compose.production.yaml run --rm rails bundle exec rails db:chatwoot_prepare
+  #       docker compose -f docker-compose.production.yaml up -d      → http://localhost:3000
+  #   - Uso: abrir claude en la carpeta para configurarlo, integrarlo con VendeHub o crear bots/flujos con su API.
+  #   - Vender como servicio (TokensLab): implementación y administración mensual de un centro de atención
+  #     omnicanal con WhatsApp + bot de IA, alojado por TokensLab (sin pagar licencias por agente como Zendesk).
+  #   - A quién ofrecerlo: tiendas online (clientes de VendeHub), clínicas y centros médicos, inmobiliarias, colegios,
+  #     servicios técnicos, municipios, ISP y cualquier pyme que atiende por WhatsApp e Instagram.
+  - repo: https://github.com/chatwoot/chatwoot
+    post_install: cp -n .env.example .env
+  # OpenProject (GPL-3.0): gestión de proyectos web autoalojada: proyectos y portafolios, tareas, Gantt, tableros
+  #   ágiles (Kanban/Scrum), hojas de tiempo y costos, wiki y foros. Se clona el repo oficial de instalación con Docker.
+  #   - Después de clonar: cp .env.example .env && OPENPROJECT_HTTPS=false docker compose up -d --build --pull always
+  #     → http://localhost:8080 (usuario admin / clave admin, cámbiala). Cambia SECRET_KEY_BASE y
+  #     COLLABORATIVE_SERVER_SECRET en .env. El código fuente completo está en github.com/opf/openproject.
+  #   - Uso: gestionar los proyectos de TokensLab y de clientes; con claude en la carpeta para configurarlo o usar su API.
+  #   - Vender como servicio (TokensLab): instalación, migración y soporte de OpenProject alojado (alternativa a Jira o
+  #     MS Project sin licencias por usuario), con capacitación al equipo.
+  #   - A quién ofrecerlo: constructoras e ingenierías (Gantt de obras), municipios y organismos públicos (soberanía de
+  #     datos), universidades, consultoras, ONG y equipos de desarrollo.
+  - repo: https://github.com/opf/openproject-docker-compose
+    post_install: cp -n .env.example .env
+  # Cal.diy (MIT): edición comunitaria y 100% abierta de Cal.com para agendar reuniones: páginas de reserva, tipos de
+  #   evento, disponibilidad y sincronización con Google/Outlook. Sin las funciones pagadas de Cal.com.
+  #   - Ojo: sus autores lo recomiendan para uso personal o de pruebas, no producción. Repo grande (monorepo).
+  #   - Requiere Node 18+, Yarn y Docker (Postgres). Prueba rápida: yarn && yarn dx (levanta Postgres con usuarios de
+  #     prueba). También hay imagen Docker calcom/cal.diy. Trae la skill calcom-api (ver external-skills.yaml).
+  #   - Uso: agenda propia de TokensLab o integrarlo con VendeHub (reservas para restaurantes, clínicas, servicios).
+  #   - Vender como servicio (TokensLab): sistema de reservas y agenda online con marca propia, integrado al sitio y a
+  #     WhatsApp, por mensualidad (alternativa a Calendly/AgendaPro).
+  #   - A quién ofrecerlo: clínicas, dentistas y psicólogos, peluquerías y centros de estética, abogados y contadores,
+  #     profesores particulares, talleres mecánicos, gimnasios y coaches.
+  - repo: https://github.com/calcom/cal.diy
+    post_install: yarn
 tools:
   # yt-dlp (Unlicense): descarga video y audio de YouTube y más de 1.000 sitios.
   #   - Útil para traer material de referencia o clips para editar con las skills de video.
@@ -662,3 +713,39 @@ tools:
     command: hermes
     install: curl -fsSL https://hermesagent.com/install.sh | bash
     install_windows: iex (irm https://hermesagent.com/install.ps1)
+  # OpenWhispr (MIT): dictado por voz privado (alternativa gratis a Wispr Flow y Granola): aprietas un atajo, hablas y el
+  #   texto aparece donde está el cursor, en cualquier programa. También transcribe reuniones, toma notas y tiene
+  #   agentes de IA. Modelos locales (sin internet) o en la nube. Útil para dictarle a Claude en vez de escribir.
+  #   - App de escritorio: .deb / .AppImage (Linux), .exe (Windows) en github.com/OpenWhispr/openwhispr/releases.
+  #   - CLI (lo que se revisa aquí) para que Claude maneje tus notas y transcripciones; skill openwhispr-cli en external/.
+  #   - Vender como servicio (TokensLab): transcripción y actas automáticas de reuniones con resumen y tareas, instalado
+  #     y configurado en los equipos de la empresa sin mandar audio a la nube.
+  #   - A quién ofrecerlo: estudios de abogados, médicos y psicólogos (fichas dictadas), consultoras, periodistas,
+  #     directorios y juntas, municipios y personas con dificultades para escribir.
+  - repo: https://github.com/OpenWhispr/openwhispr
+    command: openwhispr
+    install: npm install -g @openwhispr/cli   (y la app de escritorio .deb desde Releases)
+    install_windows: npm install -g @openwhispr/cli   (y el .exe desde Releases)
+  # AppFlowy (AGPL-3.0): alternativa abierta a Notion: documentos, bases de datos, tableros Kanban, calendario y
+  #   wiki, con IA. Funciona sin conexión y tus datos quedan en tu equipo; se puede autoalojar para equipos.
+  #   - Aplicación de escritorio y móvil. Si la instalas con Flatpak, este chequeo puede marcarla como faltante.
+  #   - Uso: segundo cerebro para TokensLab, el canal y la tesis, sin depender de Notion.
+  #   - Vender como servicio (TokensLab): implementación de una intranet/wiki y gestión de tareas autoalojada
+  #     (documentación, procedimientos, base de conocimiento) para empresas que no quieren sus datos en la nube.
+  #   - A quién ofrecerlo: pymes y startups, colegios, estudios profesionales, clínicas, ONG y organismos públicos.
+  - repo: https://github.com/AppFlowy-IO/AppFlowy
+    command: appflowy
+    install: flatpak install -y flathub io.appflowy.AppFlowy   (o el .deb desde github.com/AppFlowy-IO/AppFlowy/releases)
+    install_windows: descargar el instalador desde github.com/AppFlowy-IO/AppFlowy/releases
+  # Cap (AGPL-3.0): alternativa abierta a Loom para grabar pantalla: graba pantalla, cámara y micrófono; modo
+  #   Instantáneo (link para compartir al terminar) o Studio (edición con fondos, zooms, recortes y subtítulos).
+  #   Transcripción, capítulos y resúmenes con IA; nube de Cap, tu propio S3 o autoalojado.
+  #   - Cap Desktop (https://cap.so/download) trae un MCP local; las skills cap y cap-demo (external/) le dicen a Claude
+  #     que use el CLI/MCP de Cap. cap-demo hace un video demo 3D "de cine" de cualquier URL (ideal para VendeHub).
+  #   - Vender como servicio (TokensLab): videos demo y tutoriales de producto, onboarding grabado y manuales en video.
+  #   - A quién ofrecerlo: SaaS y startups, agencias web (entregas a clientes), soporte técnico, academias online,
+  #     equipos de RR.HH. (inducciones) y empresas que capacitan en sistemas.
+  - repo: https://github.com/CapSoftware/Cap
+    command: cap
+    install: descargar Cap Desktop desde https://cap.so/download (Linux/Windows/macOS)
+    install_windows: descargar Cap Desktop desde https://cap.so/download
